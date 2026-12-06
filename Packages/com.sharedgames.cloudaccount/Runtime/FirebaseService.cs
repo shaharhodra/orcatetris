@@ -58,6 +58,13 @@ namespace GameCloud
                     return false;
                 }
 
+#if UNITY_EDITOR || UNITY_STANDALONE
+                // Every game of the series shares one Firebase project, so on a PC they would share one
+                // Firestore disk cache (%LOCALAPPDATA%\firestore\...\<project>). Its LevelDB file lock makes the
+                // second game / Play session hard-crash Unity ("Failed to open LevelDB ... LOCK"). Games save
+                // locally anyway, so skip the cache on desktop. Must run before the first Firestore use.
+                Firebase.Firestore.FirebaseFirestore.DefaultInstance.Settings.PersistenceEnabled = false;
+#endif
                 auth = FirebaseAuth.DefaultInstance;
                 if (auth.CurrentUser == null)
                     await auth.SignInAnonymouslyAsync();
