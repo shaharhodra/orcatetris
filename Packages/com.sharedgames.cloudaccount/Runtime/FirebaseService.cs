@@ -88,7 +88,7 @@ namespace GameCloud
             try
             {
                 var credential = EmailAuthProvider.GetCredential(email, password);
-                var user = await auth.CurrentUser.LinkWithCredentialAsync(credential);
+                var user = (await auth.CurrentUser.LinkWithCredentialAsync(credential)).User;
                 ApplyUser(user);
                 return AuthResult.Ok();
             }
@@ -110,7 +110,7 @@ namespace GameCloud
             if (auth == null) return AuthResult.Fail("not_ready");
             try
             {
-                var user = await auth.SignInWithEmailAndPasswordAsync(email, password);
+                var user = (await auth.SignInWithEmailAndPasswordAsync(email, password)).User;
                 ApplyUser(user);
                 return AuthResult.Ok();
             }
