@@ -80,3 +80,6 @@ Assets/art/firebase-crashlytics-unity.meta
 
 # Regenerated automatically by the External Dependency Manager (EDM4U)
 ProjectSettings/AndroidResolverDependencies.xml
+
+# Unity Android build temp
+.utmp/

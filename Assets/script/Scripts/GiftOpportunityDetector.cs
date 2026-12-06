@@ -17,6 +17,13 @@ public class GiftOpportunityDetector
     public const int MaxEmptyLines = 3;
     private const int MaxComboShapes = 3;
 
+    // Everything below is a greedy, fully-deterministic solve: same board shape, same pool
+    // order in, same combo out every time. Left alone, that made every gift look identical
+    // whenever it fired from a similar board state. This Random is used purely to break ties
+    // (equally-good runs, equally-good covering shapes, which orientation to try first) so the
+    // *quality* of the gift stays optimal but *which* equally-good option gets offered varies.
+    private readonly System.Random random = new System.Random();
+
     /// <summary>
     /// Returns the shapes to offer (2-3 entries) if a combo was found that exactly
     /// fills a run of empty rows/columns, or null if no such opportunity exists.
@@ -33,8 +40,11 @@ public class GiftOpportunityDetector
         if (pool.Count == 0)
             return null;
 
-        return TryFindComboForOrientation(grid, width, height, pool, cellSize, horizontal: true)
-            ?? TryFindComboForOrientation(grid, width, height, pool, cellSize, horizontal: false);
+        // Randomize which orientation is tried first — otherwise a horizontal gift always
+        // wins over an equally valid vertical one whenever a board offers both.
+        bool horizontalFirst = random.Next(2) == 0;
+        return TryFindComboForOrientation(grid, width, height, pool, cellSize, horizontal: horizontalFirst)
+            ?? TryFindComboForOrientation(grid, width, height, pool, cellSize, horizontal: !horizontalFirst);
     }
 
     private List<Shape> TryFindComboForOrientation(bool[,] grid, int width, int height, List<Shape> pool, float cellSize, bool horizontal)
@@ -62,8 +72,10 @@ public class GiftOpportunityDetector
     {
         int lineCount = horizontal ? height : width;
 
-        start = -1;
-        length = 0;
+        // Collect every run instead of keeping only the first-seen longest one, so that when
+        // two runs tie for longest (e.g. empty rows at both the top and bottom of the board)
+        // the gift doesn't always land on the same one.
+        var runs = new List<(int start, int length)>();
 
         int runStart = -1;
         for (int i = 0; i <= lineCount; i++)
@@ -75,15 +87,19 @@ public class GiftOpportunityDetector
             }
             else if (runStart >= 0)
             {
-                int len = i - runStart;
-                if (len > length)
-                {
-                    length = len;
-                    start = runStart;
-                }
+                runs.Add((runStart, i - runStart));
                 runStart = -1;
             }
         }
+
+        start = -1;
+        length = 0;
+        if (runs.Count == 0)
+            return;
+
+        int maxLength = runs.Max(r => r.length);
+        var longestRuns = runs.Where(r => r.length == maxLength).ToList();
+        (start, length) = longestRuns[random.Next(longestRuns.Count)];
     }
 
     private bool IsLineEmpty(bool[,] grid, int width, int height, bool horizontal, int index)
@@ -142,6 +158,11 @@ public class GiftOpportunityDetector
         bestGain = 0;
         int bestScore = 0;
 
+        // Every (shape, anchor) tied for the best score so far — picked from at random at the
+        // end instead of always keeping the first one scanned, which is what made the same
+        // pieces show up for the same board shape every time.
+        var ties = new List<(Shape shape, Vector2Int anchor, Vector2Int[] offsets, int gain)>();
+
         foreach (var prefab in pool)
         {
             var offsets = prefab.GetCells(cellSize);
@@ -174,20 +195,32 @@ public class GiftOpportunityDetector
                     // Prefer combos that don't spill outside the target run (keeps the
                     // clear clean); spillover is still allowed as a last resort.
                     int score = touchesOutsideRun ? gain - 1 : gain;
+                    if (score <= 0)
+                        continue;
 
                     if (score > bestScore)
                     {
                         bestScore = score;
-                        bestGain = gain;
-                        bestShape = prefab;
-                        bestAnchor = anchor;
-                        bestOffsets = offsets;
+                        ties.Clear();
+                        ties.Add((prefab, anchor, offsets, gain));
+                    }
+                    else if (score == bestScore)
+                    {
+                        ties.Add((prefab, anchor, offsets, gain));
                     }
                 }
             }
         }
 
-        return bestShape != null;
+        if (ties.Count == 0)
+            return false;
+
+        var pick = ties[random.Next(ties.Count)];
+        bestShape = pick.shape;
+        bestAnchor = pick.anchor;
+        bestOffsets = pick.offsets;
+        bestGain = pick.gain;
+        return true;
     }
 
     private static bool CanPlaceOffsetsAtGrid(bool[,] grid, int width, int height, Vector2Int anchor, Vector2Int[] offsets)
