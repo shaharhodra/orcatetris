@@ -9,7 +9,7 @@
   "DifficultyLevel": 3,
   "DifficultyThreshold": 10,
   "ScorePerCoinThreshold": 1000,
-  "CoinsPerThreshold": 5,
+  "CoinsPerThreshold": 1,
   "LevelType": "classic"
 
 }
