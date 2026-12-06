@@ -1,6 +1,7 @@
 ﻿<Solution>
   <Project Path="Unity.Windsurf.Editor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="GameCloud.csproj" />
   <Project Path="OrcaTetris.Config.csproj" />
   <Project Path="Assembly-CSharp-firstpass.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />

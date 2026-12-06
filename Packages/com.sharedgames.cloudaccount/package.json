@@ -1,0 +1,9 @@
+{
+  "name": "com.sharedgames.cloudaccount",
+  "version": "1.0.0",
+  "displayName": "Cross-Game Cloud Account",
+  "description": "Shared Firebase Auth + Firestore backend so multiple Unity games on one Firebase project can share one player account: email/password sign-in (on top of an anonymous guest), a per-game cloud save slot, a small cross-game profile (avatar + a shared currency every game can read/write), and a per-game leaderboard. Compiles with or without the Firebase Unity SDK imported (falls back to offline no-ops).",
+  "unity": "6000.3",
+  "keywords": ["firebase", "auth", "firestore", "cloud save", "cross-game"],
+  "dependencies": {}
+}

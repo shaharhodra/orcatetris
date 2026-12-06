@@ -5268,6 +5268,7 @@ GameObject:
   - component: {fileID: 1872564983}
   - component: {fileID: 1872564984}
   - component: {fileID: 1872564985}
+  - component: {fileID: 1872564986}
   m_Layer: 0
   m_Name: AppManager
   m_TagString: Untagged
@@ -5386,6 +5387,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AdsManager
   IsDestroyOnLoad: 0
+--- !u!114 &1872564986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872564979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d86bcf93bc5ad464db30e92e64d26955, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AccountManager
+  IsDestroyOnLoad: 1
+  cloudSyncInterval: 20
+  coinsPerSharedPoint: 10
+  promptLoginIfGuest: 1
+  promptLoginDelay: 2
 --- !u!1 &1887066881
 GameObject:
   m_ObjectHideFlags: 0

@@ -46,6 +46,7 @@ public class PlayerManeger : Singleton<PlayerManeger>
         public string LastBonusDate; // yyyy-MM-dd of last daily bonus grant
         public string LastLoginStreakDate; // yyyy-MM-dd of the last daily-login streak check-in
         public int LoginStreak; // consecutive days checked in via the daily-login popup
+        public long UpdatedAtUtcTicks; // set on every save; lets AccountManager tell local vs. cloud progress apart
     }
 
     public bool IsDailyBonusAvailable()
@@ -223,6 +224,7 @@ public class PlayerManeger : Singleton<PlayerManeger>
 
         try
         {
+            PlayerProgress.UpdatedAtUtcTicks = DateTime.UtcNow.Ticks;
             var json = JsonUtility.ToJson(PlayerProgress);
             Debug.Log($"Saving player progress to: {path} | json: {json}");
             File.WriteAllText(path, json);
