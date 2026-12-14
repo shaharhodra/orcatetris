@@ -81,6 +81,8 @@ public class BlockArmadaArtImporter : AssetPostprocessor
         string rel = path.StartsWith(Png, StringComparison.Ordinal) ? path.Substring(Png.Length) : "";
         if (rel == "ui/hud/hud_box_blank.png" || rel.StartsWith("ui/buttons/blank/"))
             return new Vector4(10, 10, 10, 10);
+        if (rel == "ui/panels/panel_pause.png" || rel == "ui/panels/panel_end.png")
+            return new Vector4(16, 16, 16, 16);   // stretched to fit the Adventure popups
         return Vector4.zero;
     }
 
