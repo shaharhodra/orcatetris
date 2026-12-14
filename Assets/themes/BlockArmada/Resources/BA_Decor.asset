@@ -309,3 +309,9 @@ MonoBehaviour:
   iconSkull: {fileID: 21300000, guid: a254c408b7c5fe845bd56e3561694565, type: 3}
   pirateHatDanger: {fileID: 21300000, guid: 84a2cbe8e0f66104485a117ebced1d8c, type: 3}
   pirateHat: {fileID: 21300000, guid: 22adcdd7159b3b8478adb1d89a926d29, type: 3}
+  lobbyBackground: {fileID: 21300000, guid: 4184b5458f2642a29225b73736c9175d, type: 3}
+  lobbySlot: {fileID: 21300000, guid: 797f352bef58f9547b95e1b58fcc9f04, type: 3}
+  lobbyGemDone: {fileID: 21300000, guid: b1542c21164bc6c439a8b582b4b0cdd7, type: 3}
+  lobbyGemCurrent: {fileID: 21300000, guid: 87b627bbb8e6f5b44b9dd6608b05fe28, type: 3}
+  iconLock: {fileID: 21300000, guid: 7e701cb33fce8a8498e8c7fe46818327, type: 3}
+  iconPlay: {fileID: 21300000, guid: f07ad304f6c7bd24eade0764320b08a8, type: 3}

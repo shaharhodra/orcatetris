@@ -17,8 +17,12 @@ public class LobbyLevelManager : MonoBehaviour
     [SerializeField] private float coverAnimDelay = 0.12f;
     [SerializeField] private TextMeshProUGUI currentLevelLabel;
 
+    [Tooltip("Block Armada's look for the lobby (graphics only). Off: the original look.")]
+    [SerializeField] private bool useBlockArmada = true;
+
     private void Start()
     {
+        if (useBlockArmada) BlockArmadaLobby.Attach(levelCells, pointer);
         GiftPopupController.OnGiftClosed += RefreshAfterGift;
         StartCoroutine(Init());
     }

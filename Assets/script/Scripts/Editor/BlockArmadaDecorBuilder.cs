@@ -110,6 +110,12 @@ public static class BlockArmadaDecorBuilder
         decor.iconSkull = LoadSprite(Png + "ui/icons/icon_skull.png");
         decor.pirateHatDanger = LoadSprite(Png + "ui/time_bar/pirate_hat_danger_eyes.png");
         decor.pirateHat = LoadSprite(Png + "ui/time_bar/pirate_hat.png");
+        decor.lobbyBackground = LoadSprite(Background);
+        decor.lobbySlot = LoadSprite(Png + "board/slots/board_slot_wave_1.png");
+        decor.lobbyGemDone = LoadSprite(Png + "board/gems/gem_yellow/gem_yellow_00.png");
+        decor.lobbyGemCurrent = LoadSprite(Png + "board/gems/gem_cyan/gem_cyan_00.png");
+        decor.iconLock = LoadSprite(Png + "ui/icons/icon_lock.png");
+        decor.iconPlay = LoadSprite(Png + "ui/icons/icon_play.png");
 
         if (EditorJsonUtility.ToJson(decor) == before) return;
         EditorUtility.SetDirty(decor);

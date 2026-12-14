@@ -74,6 +74,11 @@ public class BlockArmadaDecor : ScriptableObject
     public Sprite iconClock, iconCombo, iconPower, iconSkull;   // ui/icons
     public Sprite pirateHatDanger;   // ui/time_bar/pirate_hat_danger_eyes: the hat in the porthole when time runs low
     public Sprite pirateHat;         // ui/time_bar/pirate_hat: the same hat, eyes dark
+    public Sprite lobbyBackground;   // backgrounds/game_background_clean: behind the Adventure lobby
+    public Sprite lobbySlot;         // board/slots/board_slot_wave_1: a locked level
+    public Sprite lobbyGemDone;      // board/gems/gem_yellow_00: a finished level
+    public Sprite lobbyGemCurrent;   // board/gems/gem_cyan_00: the level to play
+    public Sprite iconLock, iconPlay;// ui/icons
 
     public Sprite[] SpecialFrames(BlockArmadaSpecial type)
     {

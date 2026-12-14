@@ -105,7 +105,7 @@ public static class BlockArmadaPopupSkin
 
     // A 9-slice art drawn at Block Armada's scale: its border shows `gamePx` game pixels wide
     // (the art is 2x, so its border is 2 * gamePx pixels).
-    private static void Slice(Image img, float gamePx)
+    public static void Slice(Image img, float gamePx)
     {
         if (img.sprite == null) return;
         img.type = Image.Type.Sliced;
