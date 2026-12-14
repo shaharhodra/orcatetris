@@ -192,6 +192,7 @@ public class BlockArmadaHold : MonoBehaviour
         hovered = false;
         if (root == null) return;
         root.DOKill();
+        if (poof) BlockArmadaSound.Play("boxPoof");
         if (poof)
             root.DOScale(0f, 0.25f).SetEase(Ease.InBack).SetLink(root.gameObject)
                 .OnComplete(() => { if (!IsOpen) root.gameObject.SetActive(false); });

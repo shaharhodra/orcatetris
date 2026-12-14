@@ -18,8 +18,9 @@ namespace OrcaTetris.Adventure.Tests
                     Assert.IsFalse(float.IsNaN(v), pair.Key);
                     peak = System.Math.Max(peak, System.Math.Abs(v));
                 }
-                Assert.LessOrEqual(peak, 1f, pair.Key);
-                Assert.Greater(peak, 0.01f, pair.Key + " is silent");
+                Assert.Less(peak, 0.99f, pair.Key + " clips");
+                // The game's own clips peak around 0.6-0.75; even the softest tick must be heard next to them.
+                Assert.Greater(peak, 0.09f, pair.Key + " is too quiet next to the game's sounds");
             }
         }
 

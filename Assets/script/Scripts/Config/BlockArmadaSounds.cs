@@ -21,7 +21,10 @@ public static class BlockArmadaSounds
         }
     }
 
-    private const Wave Sin = Wave.Sine, Tri = Wave.Triangle, Sq = Wave.Square, Saw = Wave.Sawtooth;
+    /// <summary>How much louder than the web version the tones are made (before the soft limit).</summary>
+    public const float Drive = 5f;
+
+    private const Wave Sin =Wave.Sine, Tri = Wave.Triangle, Sq = Wave.Square, Saw = Wave.Sawtooth;
 
     private static Tone T(float f0, float f1, float d, Wave w, float v, float delay = 0f) => new Tone(f0, f1, d, w, v, delay);
 
@@ -106,9 +109,11 @@ public static class BlockArmadaSounds
     {
         var buf = new float[Math.Max(1, (int)Math.Ceiling(Length(tones) * sampleRate))];
         foreach (Tone t in tones) Add(buf, sampleRate, t);
-        // The web version adds every tone straight to the speakers; a soft limit keeps loud
-        // ones (the bomb) from clipping once they are mixed.
-        for (int i = 0; i < buf.Length; i++) buf[i] = (float)Math.Tanh(buf[i] * 1.6f);
+        // The web version's tones are quiet (volumes 0.02-0.34) because they are the only
+        // sounds it has. Here they play next to the game's own clips, which peak around 0.6-0.75,
+        // so they are driven up to sit near them, and a soft limit keeps loud ones (the bomb)
+        // from clipping once they are mixed.
+        for (int i = 0; i < buf.Length; i++) buf[i] = (float)Math.Tanh(buf[i] * Drive);
         return buf;
     }
 
