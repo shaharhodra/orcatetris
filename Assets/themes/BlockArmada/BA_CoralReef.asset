@@ -14,16 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeData
   themeName: Coral Reef
   cameraBackgroundColor: {r: 0.023529412, g: 0.078431375, b: 0.16470589, a: 1}
-  backgroundSprite: {fileID: 21300000, guid: dac3400adc57c5b499d5a1cfc92efd21, type: 3}
+  backgroundSprite: {fileID: 21300000, guid: 4184b5458f2642a29225b73736c9175d, type: 3}
   backgroundTint: {r: 1, g: 1, b: 1, a: 1}
   gridCellEmptyColor: {r: 1, g: 1, b: 1, a: 1}
   gridCellOccupiedColor: {r: 1, g: 1, b: 1, a: 0}
   blockSprite: {fileID: 21300000, guid: ed0be970f6a3d394099181be01499cd1, type: 3}
   blockColor: {r: 1, g: 1, b: 1, a: 1}
   blockSpriteVariants: []
-  matchOriginalSpriteSize: 1
-  blockSizeMultiplier: 1
-  gridCellSizeMultiplier: 1
   squareColor: {r: 1, g: 1, b: 1, a: 1}
   gridCellSprite: {fileID: 21300000, guid: af13e85b84aa3984e8776fcd30496949, type: 3}
   previewClearParticlePrefab: {fileID: 4715996153622213367, guid: ae20b07969868bc489a9bf8ee9ce4697, type: 3}

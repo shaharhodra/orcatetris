@@ -61,6 +61,12 @@ public class ThemeManager : MonoBehaviour
 
         ApplyTheme(ActiveDefault, instant: true);
 
+        if (UsingBlockArmada && ActiveDefault.backgroundSprite == null)
+            Debug.LogWarning("[Block Armada] Theme " + ActiveDefault.name + " has no background sprite; the old background stays.");
+
+        if (UsingBlockArmada && backgroundImage != null)
+            BlockArmadaShips.Attach(backgroundImage.rectTransform, gridBoard);
+
         if (GameManager.instance != null)
             GameManager.instance.OnLevelRestartedEvent += HandleOnLevelRestartedEvent;
     }
@@ -91,7 +97,7 @@ public class ThemeManager : MonoBehaviour
         foreach (var cell in gridCells)
         {
             if (currentTheme.gridCellSprite != null)
-                cell.ApplyTheme(currentTheme.gridCellSprite, currentTheme.gridCellEmptyColor, currentTheme.matchOriginalSpriteSize, currentTheme.gridCellSizeMultiplier);
+                cell.ApplyTheme(currentTheme.gridCellSprite, currentTheme.gridCellEmptyColor);
             else
                 cell.ApplyThemeColor(currentTheme.gridCellEmptyColor);
 
@@ -219,7 +225,7 @@ public class ThemeManager : MonoBehaviour
                 Color targetColor = isOccupied ? theme.gridCellOccupiedColor : theme.gridCellEmptyColor;
                 
                 if (theme.gridCellSprite != null)
-                    cell.ApplyTheme(theme.gridCellSprite, targetColor, theme.matchOriginalSpriteSize, theme.gridCellSizeMultiplier);
+                    cell.ApplyTheme(theme.gridCellSprite, targetColor);
                 else
                     cell.ApplyThemeColor(targetColor);
 

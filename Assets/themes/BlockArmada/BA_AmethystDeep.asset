@@ -14,16 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeData
   themeName: Amethyst Deep
   cameraBackgroundColor: {r: 0.023529412, g: 0.078431375, b: 0.16470589, a: 1}
-  backgroundSprite: {fileID: 21300000, guid: dac3400adc57c5b499d5a1cfc92efd21, type: 3}
+  backgroundSprite: {fileID: 21300000, guid: 4184b5458f2642a29225b73736c9175d, type: 3}
   backgroundTint: {r: 1, g: 1, b: 1, a: 1}
   gridCellEmptyColor: {r: 1, g: 1, b: 1, a: 1}
   gridCellOccupiedColor: {r: 1, g: 1, b: 1, a: 0}
   blockSprite: {fileID: 21300000, guid: f580db6bff2737e4498bfa66d50296a9, type: 3}
   blockColor: {r: 1, g: 1, b: 1, a: 1}
   blockSpriteVariants: []
-  matchOriginalSpriteSize: 1
-  blockSizeMultiplier: 1
-  gridCellSizeMultiplier: 1
   squareColor: {r: 1, g: 1, b: 1, a: 1}
   gridCellSprite: {fileID: 21300000, guid: a96fb1eea96b16a4581c67f0a1bde6d9, type: 3}
   previewClearParticlePrefab: {fileID: 4715996153622213367, guid: ae20b07969868bc489a9bf8ee9ce4697, type: 3}

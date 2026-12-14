@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemeData
   themeName: Open Sea
   cameraBackgroundColor: {r: 0.023529412, g: 0.078431375, b: 0.16470589, a: 1}
-  backgroundSprite: {fileID: 21300000, guid: dac3400adc57c5b499d5a1cfc92efd21, type: 3}
+  backgroundSprite: {fileID: 21300000, guid: 4184b5458f2642a29225b73736c9175d, type: 3}
   backgroundTint: {r: 1, g: 1, b: 1, a: 1}
   gridCellEmptyColor: {r: 1, g: 1, b: 1, a: 1}
   gridCellOccupiedColor: {r: 1, g: 1, b: 1, a: 0}
@@ -26,9 +26,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b1542c21164bc6c439a8b582b4b0cdd7, type: 3}
   - {fileID: 21300000, guid: 2bf1990b17ba4a946a0ecc7c2524e948, type: 3}
   - {fileID: 21300000, guid: 690542ee06875f544bd432e5bf4618eb, type: 3}
-  matchOriginalSpriteSize: 1
-  blockSizeMultiplier: 1
-  gridCellSizeMultiplier: 1
   squareColor: {r: 1, g: 1, b: 1, a: 1}
   gridCellSprite: {fileID: 21300000, guid: 797f352bef58f9547b95e1b58fcc9f04, type: 3}
   previewClearParticlePrefab: {fileID: 4715996153622213367, guid: ae20b07969868bc489a9bf8ee9ce4697, type: 3}

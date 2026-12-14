@@ -20,6 +20,9 @@ public class BlockArmadaArtImporter : AssetPostprocessor
     [Serializable] private class SheetFrame { public int x, y, w, h, ms; }
     [Serializable] private class SheetData { public string image; public SheetFrame[] frames; public int density = 2; public float[] pivot; }
 
+    // Bump when the settings below change, so Unity reimports the pack with them.
+    public override uint GetVersion() => 2;
+
     private void OnPreprocessTexture()
     {
         string path = assetPath.Replace('\\', '/');
@@ -31,7 +34,7 @@ public class BlockArmadaArtImporter : AssetPostprocessor
 
         importer.textureType = TextureImporterType.Sprite;
         importer.spriteImportMode = sheet != null ? SpriteImportMode.Multiple : SpriteImportMode.Single;
-        importer.spritePixelsPerUnit = 100 * density;
+        importer.spritePixelsPerUnit = BoardPixelsPerUnit(path) ?? 100 * density;
         importer.filterMode = FilterMode.Point;
         importer.textureCompression = TextureImporterCompression.Uncompressed;
         importer.mipmapEnabled = false;
@@ -46,6 +49,27 @@ public class BlockArmadaArtImporter : AssetPostprocessor
         importer.SetTextureSettings(settings);
 
         if (sheet != null) SliceSheet(importer, path, sheet);
+    }
+
+    // Board pieces are sized for this game's board, not the pack's FBX scale: in Block Armada a
+    // cell is 22 game px, and here a cell is 0.5 world units (GridBoard.cellSize), so one game px
+    // is 0.5 / 22 world units and the art (2 PNG px per game px) is 88 PNG px per world unit.
+    // The sprites sit under prefab scales, which the PPU divides out: blocks are 0.62 in the
+    // shape prefabs, the cell sprite is 0.47 in GridCell.prefab. A gem (19 game px) then takes
+    // 19/22 of a cell and a slot (21 game px) 21/22, as in Block Armada.
+    private const float WorldPxPerUnit = 2f * 22f / 0.5f;          // 88
+    private const float BlockPrefabScale = 0.62f;
+    private const float CellSpritePrefabScale = 0.47f;
+
+    private static float? BoardPixelsPerUnit(string path)
+    {
+        bool sheet = path.StartsWith(SheetsRoot, StringComparison.Ordinal);
+        string rel = path.Substring((sheet ? SheetsRoot : Root + "png/").Length);
+        if (rel.StartsWith("board/gems/") || rel.StartsWith("board/special/"))
+            return WorldPxPerUnit * BlockPrefabScale;
+        if (rel.StartsWith("board/slots/"))
+            return WorldPxPerUnit * CellSpritePrefabScale;
+        return null;
     }
 
     /// <summary>The home-screen ships carry 4 PNG pixels per game pixel, everything else 2.</summary>

@@ -61,11 +61,6 @@ public class ThemeBlock : MonoBehaviour
     // and kept after the block is moved onto the board.
     private int variantSeed = -1;
 
-    // The scale factor this component last applied on top of the block's own scale, so it can
-    // be swapped for another without disturbing the scale that the tray, drag and placement
-    // code (and re-parenting) give the block. 1 = untouched, which is all old themes ever use.
-    private float appliedSizeFactor = 1f;
-
     private Sprite PickThemeSprite(ThemeData theme)
     {
         var variants = theme.blockSpriteVariants;
@@ -88,24 +83,6 @@ public class ThemeBlock : MonoBehaviour
                 return pick;
         }
         return theme.blockSprite;
-    }
-
-    private void ApplySizeFactor(ThemeData theme)
-    {
-        float factor = 1f;
-        if (theme.matchOriginalSpriteSize && originalSprite != null && sr.sprite != null)
-        {
-            float from = Mathf.Max(sr.sprite.bounds.size.x, sr.sprite.bounds.size.y);
-            float to = Mathf.Max(originalSprite.bounds.size.x, originalSprite.bounds.size.y);
-            if (from > 0.0001f)
-                factor = to / from * Mathf.Max(0.01f, theme.blockSizeMultiplier);
-        }
-
-        if (Mathf.Approximately(factor, appliedSizeFactor))
-            return;
-
-        transform.localScale *= factor / appliedSizeFactor;
-        appliedSizeFactor = factor;
     }
 
     private void ApplyTheme(ThemeData theme, bool instant)
@@ -131,8 +108,6 @@ public class ThemeBlock : MonoBehaviour
             if (originalSprite != null)
                 sr.sprite = originalSprite;
         }
-
-        ApplySizeFactor(theme);
 
         // Choose color based on whether this block is placed on grid or still in shape tray
         Color targetColor = theme.blockColor;

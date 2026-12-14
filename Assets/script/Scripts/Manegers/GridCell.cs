@@ -23,8 +23,6 @@ public class GridCell : MonoBehaviour
 
     private Sprite originalSprite;
     private Vector3 originalSpriteScale;
-    // Scale factor a theme last applied on top of the sprite's own scale (1 = untouched).
-    private float appliedSizeFactor = 1f;
 
     private GameObject previewClearParticleInstance;
     private ParticleSystem[] previewClearParticleSystems;
@@ -103,30 +101,11 @@ public class GridCell : MonoBehaviour
         previewClearParticleInstance.SetActive(false);
     }
 
-    public void ApplyTheme(Sprite sprite, Color color, bool matchOriginalSize = false, float sizeMultiplier = 1f)
+    public void ApplyTheme(Sprite sprite, Color color)
     {
         if (_sprite != null && sprite != null)
         {
             _sprite.sprite = sprite;
-
-            // A theme sprite of another pixel size / PPU is scaled to take the original cell's
-            // space. The collider is synced from the sprite renderer's transform, so it is set
-            // back to its original size first and stays the size of a cell.
-            // Old themes never asked for this, and then the scale is left exactly as it was.
-            float factor = 1f;
-            if (matchOriginalSize && originalSprite != null && sprite != originalSprite)
-            {
-                float from = Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y);
-                float to = Mathf.Max(originalSprite.bounds.size.x, originalSprite.bounds.size.y);
-                if (from > 0.0001f)
-                    factor = to / from * Mathf.Max(0.01f, sizeMultiplier);
-            }
-            if (!Mathf.Approximately(factor, appliedSizeFactor))
-            {
-                _sprite.transform.localScale *= factor / appliedSizeFactor;
-                appliedSizeFactor = factor;
-            }
-
             SyncBoxColliderToSprite();
         }
 
