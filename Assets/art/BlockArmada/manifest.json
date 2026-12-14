@@ -1,0 +1,3629 @@
+[
+ {
+  "name": "game_background",
+  "group": "backgrounds",
+  "png": "png/backgrounds/game_background.png",
+  "px": [
+   390,
+   844
+  ],
+  "density": 2,
+  "game_px": [
+   195.0,
+   422.0
+  ],
+  "frames": 1,
+  "note": "gameplay background, full screen (195 x 422 game px)",
+  "fbx": "fbx/backgrounds/game_background.fbx"
+ },
+ {
+  "name": "home_background",
+  "group": "backgrounds",
+  "png": "png/backgrounds/home_background.png",
+  "px": [
+   390,
+   844
+  ],
+  "density": 2,
+  "game_px": [
+   195.0,
+   422.0
+  ],
+  "frames": 1,
+  "note": "home screen background, full screen; the sea below row 222 is animated (home_sea)",
+  "fbx": "fbx/backgrounds/home_background.fbx"
+ },
+ {
+  "name": "home_sea",
+  "group": "backgrounds",
+  "png": "png/backgrounds/home_sea/home_sea_00.png",
+  "png_frames": [
+   "png/backgrounds/home_sea/home_sea_00.png",
+   "png/backgrounds/home_sea/home_sea_01.png",
+   "png/backgrounds/home_sea/home_sea_02.png",
+   "png/backgrounds/home_sea/home_sea_03.png",
+   "png/backgrounds/home_sea/home_sea_04.png",
+   "png/backgrounds/home_sea/home_sea_05.png",
+   "png/backgrounds/home_sea/home_sea_06.png",
+   "png/backgrounds/home_sea/home_sea_07.png",
+   "png/backgrounds/home_sea/home_sea_08.png",
+   "png/backgrounds/home_sea/home_sea_09.png",
+   "png/backgrounds/home_sea/home_sea_10.png",
+   "png/backgrounds/home_sea/home_sea_11.png",
+   "png/backgrounds/home_sea/home_sea_12.png",
+   "png/backgrounds/home_sea/home_sea_13.png",
+   "png/backgrounds/home_sea/home_sea_14.png",
+   "png/backgrounds/home_sea/home_sea_15.png",
+   "png/backgrounds/home_sea/home_sea_16.png",
+   "png/backgrounds/home_sea/home_sea_17.png",
+   "png/backgrounds/home_sea/home_sea_18.png",
+   "png/backgrounds/home_sea/home_sea_19.png",
+   "png/backgrounds/home_sea/home_sea_20.png",
+   "png/backgrounds/home_sea/home_sea_21.png",
+   "png/backgrounds/home_sea/home_sea_22.png",
+   "png/backgrounds/home_sea/home_sea_23.png",
+   "png/backgrounds/home_sea/home_sea_24.png",
+   "png/backgrounds/home_sea/home_sea_25.png",
+   "png/backgrounds/home_sea/home_sea_26.png",
+   "png/backgrounds/home_sea/home_sea_27.png",
+   "png/backgrounds/home_sea/home_sea_28.png",
+   "png/backgrounds/home_sea/home_sea_29.png",
+   "png/backgrounds/home_sea/home_sea_30.png",
+   "png/backgrounds/home_sea/home_sea_31.png"
+  ],
+  "sheet": "sheets/backgrounds/home_sea_sheet.png",
+  "sheet_json": "sheets/backgrounds/home_sea_sheet.json",
+  "px": [
+   390,
+   400
+  ],
+  "density": 2,
+  "game_px": [
+   195.0,
+   200.0
+  ],
+  "frames": 32,
+  "frame_ms": 120,
+  "loop": "loop",
+  "note": "home screen sea, game rows 222-421 (y 222 from the top of the screen), 32 frames that loop with no jump",
+  "fbx": "fbx/backgrounds/home_sea.fbx"
+ },
+ {
+  "name": "hero_ship",
+  "group": "ships",
+  "png": "png/ships/hero_ship/hero_ship_00.png",
+  "png_frames": [
+   "png/ships/hero_ship/hero_ship_00.png",
+   "png/ships/hero_ship/hero_ship_01.png",
+   "png/ships/hero_ship/hero_ship_02.png",
+   "png/ships/hero_ship/hero_ship_03.png",
+   "png/ships/hero_ship/hero_ship_04.png",
+   "png/ships/hero_ship/hero_ship_05.png",
+   "png/ships/hero_ship/hero_ship_06.png",
+   "png/ships/hero_ship/hero_ship_07.png"
+  ],
+  "sheet": "sheets/ships/hero_ship_sheet.png",
+  "sheet_json": "sheets/ships/hero_ship_sheet.json",
+  "px": [
+   156,
+   174
+  ],
+  "density": 2,
+  "game_px": [
+   78.0,
+   87.0
+  ],
+  "frames": 8,
+  "frame_ms": 110,
+  "loop": "loop",
+  "note": "our ship in the game; the hull meets the water at about 3/4 of its height",
+  "fbx": "fbx/ships/hero_ship.fbx"
+ },
+ {
+  "name": "pirate_ship",
+  "group": "ships",
+  "png": "png/ships/pirate_ship/pirate_ship_00.png",
+  "png_frames": [
+   "png/ships/pirate_ship/pirate_ship_00.png",
+   "png/ships/pirate_ship/pirate_ship_01.png",
+   "png/ships/pirate_ship/pirate_ship_02.png",
+   "png/ships/pirate_ship/pirate_ship_03.png",
+   "png/ships/pirate_ship/pirate_ship_04.png",
+   "png/ships/pirate_ship/pirate_ship_05.png",
+   "png/ships/pirate_ship/pirate_ship_06.png",
+   "png/ships/pirate_ship/pirate_ship_07.png"
+  ],
+  "sheet": "sheets/ships/pirate_ship_sheet.png",
+  "sheet_json": "sheets/ships/pirate_ship_sheet.json",
+  "px": [
+   152,
+   154
+  ],
+  "density": 2,
+  "game_px": [
+   76.0,
+   77.0
+  ],
+  "frames": 8,
+  "frame_ms": 110,
+  "loop": "loop",
+  "note": "the pirate ship in the game",
+  "fbx": "fbx/ships/pirate_ship.fbx"
+ },
+ {
+  "name": "pirate_ship_far",
+  "group": "ships",
+  "png": "png/ships/pirate_ship_far/pirate_ship_far_00.png",
+  "png_frames": [
+   "png/ships/pirate_ship_far/pirate_ship_far_00.png",
+   "png/ships/pirate_ship_far/pirate_ship_far_01.png",
+   "png/ships/pirate_ship_far/pirate_ship_far_02.png",
+   "png/ships/pirate_ship_far/pirate_ship_far_03.png",
+   "png/ships/pirate_ship_far/pirate_ship_far_04.png",
+   "png/ships/pirate_ship_far/pirate_ship_far_05.png",
+   "png/ships/pirate_ship_far/pirate_ship_far_06.png",
+   "png/ships/pirate_ship_far/pirate_ship_far_07.png"
+  ],
+  "sheet": "sheets/ships/pirate_ship_far_sheet.png",
+  "sheet_json": "sheets/ships/pirate_ship_far_sheet.json",
+  "px": [
+   80,
+   82
+  ],
+  "density": 2,
+  "game_px": [
+   40.0,
+   41.0
+  ],
+  "frames": 8,
+  "frame_ms": 110,
+  "loop": "loop",
+  "note": "the pirate ship far away on the horizon",
+  "fbx": "fbx/ships/pirate_ship_far.fbx"
+ },
+ {
+  "name": "hero_ship_home",
+  "group": "ships",
+  "png": "png/ships/hero_ship_home/hero_ship_home_00.png",
+  "png_frames": [
+   "png/ships/hero_ship_home/hero_ship_home_00.png",
+   "png/ships/hero_ship_home/hero_ship_home_01.png",
+   "png/ships/hero_ship_home/hero_ship_home_02.png",
+   "png/ships/hero_ship_home/hero_ship_home_03.png",
+   "png/ships/hero_ship_home/hero_ship_home_04.png",
+   "png/ships/hero_ship_home/hero_ship_home_05.png",
+   "png/ships/hero_ship_home/hero_ship_home_06.png",
+   "png/ships/hero_ship_home/hero_ship_home_07.png"
+  ],
+  "sheet": "sheets/ships/hero_ship_home_sheet.png",
+  "sheet_json": "sheets/ships/hero_ship_home_sheet.json",
+  "px": [
+   312,
+   348
+  ],
+  "density": 4,
+  "game_px": [
+   78.0,
+   87.0
+  ],
+  "frames": 8,
+  "frame_ms": 110,
+  "loop": "loop",
+  "note": "our ship on the home screen, 4 px per game px (twice the detail of the game ship)",
+  "fbx": "fbx/ships/hero_ship_home.fbx"
+ },
+ {
+  "name": "pirate_ship_home",
+  "group": "ships",
+  "png": "png/ships/pirate_ship_home/pirate_ship_home_00.png",
+  "png_frames": [
+   "png/ships/pirate_ship_home/pirate_ship_home_00.png",
+   "png/ships/pirate_ship_home/pirate_ship_home_01.png",
+   "png/ships/pirate_ship_home/pirate_ship_home_02.png",
+   "png/ships/pirate_ship_home/pirate_ship_home_03.png",
+   "png/ships/pirate_ship_home/pirate_ship_home_04.png",
+   "png/ships/pirate_ship_home/pirate_ship_home_05.png",
+   "png/ships/pirate_ship_home/pirate_ship_home_06.png",
+   "png/ships/pirate_ship_home/pirate_ship_home_07.png"
+  ],
+  "sheet": "sheets/ships/pirate_ship_home_sheet.png",
+  "sheet_json": "sheets/ships/pirate_ship_home_sheet.json",
+  "px": [
+   160,
+   164
+  ],
+  "density": 4,
+  "game_px": [
+   40.0,
+   41.0
+  ],
+  "frames": 8,
+  "frame_ms": 130,
+  "loop": "loop",
+  "note": "the pirate ship on the home screen, 4 px per game px",
+  "fbx": "fbx/ships/pirate_ship_home.fbx"
+ },
+ {
+  "name": "orca_big",
+  "group": "orca",
+  "png": "png/orca/orca_big.png",
+  "px": [
+   152,
+   164
+  ],
+  "density": 2,
+  "game_px": [
+   76.0,
+   82.0
+  ],
+  "frames": 1,
+  "note": "the orca rising for her power",
+  "fbx": "fbx/orca/orca_big.fbx"
+ },
+ {
+  "name": "orca_front",
+  "group": "orca",
+  "png": "png/orca/orca_front.png",
+  "px": [
+   158,
+   164
+  ],
+  "density": 2,
+  "game_px": [
+   79.0,
+   82.0
+  ],
+  "frames": 1,
+  "note": "the orca facing the player",
+  "fbx": "fbx/orca/orca_front.fbx"
+ },
+ {
+  "name": "orca_front_small",
+  "group": "orca",
+  "png": "png/orca/orca_front_small.png",
+  "px": [
+   78,
+   82
+  ],
+  "density": 2,
+  "game_px": [
+   39.0,
+   41.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/orca/orca_front_small.fbx"
+ },
+ {
+  "name": "orca_swim",
+  "group": "orca",
+  "png": "png/orca/orca_swim.png",
+  "px": [
+   76,
+   82
+  ],
+  "density": 2,
+  "game_px": [
+   38.0,
+   41.0
+  ],
+  "frames": 1,
+  "note": "the orca in the water",
+  "fbx": "fbx/orca/orca_swim.fbx"
+ },
+ {
+  "name": "orca_medal",
+  "group": "orca",
+  "png": "png/orca/orca_medal.png",
+  "px": [
+   60,
+   60
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   30.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/orca/orca_medal.fbx"
+ },
+ {
+  "name": "orca_button_icon",
+  "group": "orca",
+  "png": "png/orca/orca_button_icon.png",
+  "px": [
+   60,
+   60
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   30.0
+  ],
+  "frames": 1,
+  "note": "icon on the orca power button",
+  "fbx": "fbx/orca/orca_button_icon.fbx"
+ },
+ {
+  "name": "orca_icon",
+  "group": "orca",
+  "png": "png/orca/orca_icon.png",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13.0,
+   13.0
+  ],
+  "frames": 1,
+  "note": "small icon",
+  "fbx": "fbx/orca/orca_icon.fbx"
+ },
+ {
+  "name": "orca_fin",
+  "group": "orca",
+  "png": "png/orca/orca_fin.png",
+  "px": [
+   22,
+   18
+  ],
+  "density": 2,
+  "game_px": [
+   11.0,
+   9.0
+  ],
+  "frames": 1,
+  "note": "the fin of the intro",
+  "fbx": "fbx/orca/orca_fin.fbx"
+ },
+ {
+  "name": "gem_red",
+  "group": "board/gems",
+  "png": "png/board/gems/gem_red/gem_red_00.png",
+  "png_frames": [
+   "png/board/gems/gem_red/gem_red_00.png",
+   "png/board/gems/gem_red/gem_red_01.png",
+   "png/board/gems/gem_red/gem_red_02.png",
+   "png/board/gems/gem_red/gem_red_03.png",
+   "png/board/gems/gem_red/gem_red_04.png",
+   "png/board/gems/gem_red/gem_red_05.png",
+   "png/board/gems/gem_red/gem_red_06.png",
+   "png/board/gems/gem_red/gem_red_07.png",
+   "png/board/gems/gem_red/gem_red_08.png",
+   "png/board/gems/gem_red/gem_red_09.png",
+   "png/board/gems/gem_red/gem_red_10.png",
+   "png/board/gems/gem_red/gem_red_11.png",
+   "png/board/gems/gem_red/gem_red_12.png",
+   "png/board/gems/gem_red/gem_red_13.png",
+   "png/board/gems/gem_red/gem_red_14.png",
+   "png/board/gems/gem_red/gem_red_15.png"
+  ],
+  "sheet": "sheets/board/gems/gem_red_sheet.png",
+  "sheet_json": "sheets/board/gems/gem_red_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   2520
+  ],
+  "loop": "loop",
+  "note": "board gem, 19 x 19 game px; frames: the shine",
+  "fbx": "fbx/board/gems/gem_red.fbx"
+ },
+ {
+  "name": "gem_cyan",
+  "group": "board/gems",
+  "png": "png/board/gems/gem_cyan/gem_cyan_00.png",
+  "png_frames": [
+   "png/board/gems/gem_cyan/gem_cyan_00.png",
+   "png/board/gems/gem_cyan/gem_cyan_01.png",
+   "png/board/gems/gem_cyan/gem_cyan_02.png",
+   "png/board/gems/gem_cyan/gem_cyan_03.png",
+   "png/board/gems/gem_cyan/gem_cyan_04.png",
+   "png/board/gems/gem_cyan/gem_cyan_05.png",
+   "png/board/gems/gem_cyan/gem_cyan_06.png",
+   "png/board/gems/gem_cyan/gem_cyan_07.png",
+   "png/board/gems/gem_cyan/gem_cyan_08.png",
+   "png/board/gems/gem_cyan/gem_cyan_09.png",
+   "png/board/gems/gem_cyan/gem_cyan_10.png",
+   "png/board/gems/gem_cyan/gem_cyan_11.png",
+   "png/board/gems/gem_cyan/gem_cyan_12.png",
+   "png/board/gems/gem_cyan/gem_cyan_13.png",
+   "png/board/gems/gem_cyan/gem_cyan_14.png",
+   "png/board/gems/gem_cyan/gem_cyan_15.png"
+  ],
+  "sheet": "sheets/board/gems/gem_cyan_sheet.png",
+  "sheet_json": "sheets/board/gems/gem_cyan_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   2520
+  ],
+  "loop": "loop",
+  "note": "board gem, 19 x 19 game px; frames: the shine",
+  "fbx": "fbx/board/gems/gem_cyan.fbx"
+ },
+ {
+  "name": "gem_yellow",
+  "group": "board/gems",
+  "png": "png/board/gems/gem_yellow/gem_yellow_00.png",
+  "png_frames": [
+   "png/board/gems/gem_yellow/gem_yellow_00.png",
+   "png/board/gems/gem_yellow/gem_yellow_01.png",
+   "png/board/gems/gem_yellow/gem_yellow_02.png",
+   "png/board/gems/gem_yellow/gem_yellow_03.png",
+   "png/board/gems/gem_yellow/gem_yellow_04.png",
+   "png/board/gems/gem_yellow/gem_yellow_05.png",
+   "png/board/gems/gem_yellow/gem_yellow_06.png",
+   "png/board/gems/gem_yellow/gem_yellow_07.png",
+   "png/board/gems/gem_yellow/gem_yellow_08.png",
+   "png/board/gems/gem_yellow/gem_yellow_09.png",
+   "png/board/gems/gem_yellow/gem_yellow_10.png",
+   "png/board/gems/gem_yellow/gem_yellow_11.png",
+   "png/board/gems/gem_yellow/gem_yellow_12.png",
+   "png/board/gems/gem_yellow/gem_yellow_13.png",
+   "png/board/gems/gem_yellow/gem_yellow_14.png",
+   "png/board/gems/gem_yellow/gem_yellow_15.png"
+  ],
+  "sheet": "sheets/board/gems/gem_yellow_sheet.png",
+  "sheet_json": "sheets/board/gems/gem_yellow_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   2520
+  ],
+  "loop": "loop",
+  "note": "board gem, 19 x 19 game px; frames: the shine",
+  "fbx": "fbx/board/gems/gem_yellow.fbx"
+ },
+ {
+  "name": "gem_purple",
+  "group": "board/gems",
+  "png": "png/board/gems/gem_purple/gem_purple_00.png",
+  "png_frames": [
+   "png/board/gems/gem_purple/gem_purple_00.png",
+   "png/board/gems/gem_purple/gem_purple_01.png",
+   "png/board/gems/gem_purple/gem_purple_02.png",
+   "png/board/gems/gem_purple/gem_purple_03.png",
+   "png/board/gems/gem_purple/gem_purple_04.png",
+   "png/board/gems/gem_purple/gem_purple_05.png",
+   "png/board/gems/gem_purple/gem_purple_06.png",
+   "png/board/gems/gem_purple/gem_purple_07.png",
+   "png/board/gems/gem_purple/gem_purple_08.png",
+   "png/board/gems/gem_purple/gem_purple_09.png",
+   "png/board/gems/gem_purple/gem_purple_10.png",
+   "png/board/gems/gem_purple/gem_purple_11.png",
+   "png/board/gems/gem_purple/gem_purple_12.png",
+   "png/board/gems/gem_purple/gem_purple_13.png",
+   "png/board/gems/gem_purple/gem_purple_14.png",
+   "png/board/gems/gem_purple/gem_purple_15.png"
+  ],
+  "sheet": "sheets/board/gems/gem_purple_sheet.png",
+  "sheet_json": "sheets/board/gems/gem_purple_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   2520
+  ],
+  "loop": "loop",
+  "note": "board gem, 19 x 19 game px; frames: the shine",
+  "fbx": "fbx/board/gems/gem_purple.fbx"
+ },
+ {
+  "name": "gem_green",
+  "group": "board/gems",
+  "png": "png/board/gems/gem_green/gem_green_00.png",
+  "png_frames": [
+   "png/board/gems/gem_green/gem_green_00.png",
+   "png/board/gems/gem_green/gem_green_01.png",
+   "png/board/gems/gem_green/gem_green_02.png",
+   "png/board/gems/gem_green/gem_green_03.png",
+   "png/board/gems/gem_green/gem_green_04.png",
+   "png/board/gems/gem_green/gem_green_05.png",
+   "png/board/gems/gem_green/gem_green_06.png",
+   "png/board/gems/gem_green/gem_green_07.png",
+   "png/board/gems/gem_green/gem_green_08.png",
+   "png/board/gems/gem_green/gem_green_09.png",
+   "png/board/gems/gem_green/gem_green_10.png",
+   "png/board/gems/gem_green/gem_green_11.png",
+   "png/board/gems/gem_green/gem_green_12.png",
+   "png/board/gems/gem_green/gem_green_13.png",
+   "png/board/gems/gem_green/gem_green_14.png",
+   "png/board/gems/gem_green/gem_green_15.png"
+  ],
+  "sheet": "sheets/board/gems/gem_green_sheet.png",
+  "sheet_json": "sheets/board/gems/gem_green_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   2520
+  ],
+  "loop": "loop",
+  "note": "board gem, 19 x 19 game px; frames: the shine",
+  "fbx": "fbx/board/gems/gem_green.fbx"
+ },
+ {
+  "name": "gem_wave_theme_1",
+  "group": "board/gems",
+  "png": "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_00.png",
+  "png_frames": [
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_00.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_01.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_02.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_03.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_04.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_05.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_06.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_07.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_08.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_09.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_10.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_11.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_12.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_13.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_14.png",
+   "png/board/gems/gem_wave_theme_1/gem_wave_theme_1_15.png"
+  ],
+  "sheet": "sheets/board/gems/gem_wave_theme_1_sheet.png",
+  "sheet_json": "sheets/board/gems/gem_wave_theme_1_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   2520
+  ],
+  "loop": "loop",
+  "note": "gems of the waves after the first: every gem takes this colour (GOLDEN SEA, CORAL REEF, EMERALD BAY, AMETHYST DEEP, ICE WATERS)",
+  "fbx": "fbx/board/gems/gem_wave_theme_1.fbx"
+ },
+ {
+  "name": "gem_wave_theme_2",
+  "group": "board/gems",
+  "png": "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_00.png",
+  "png_frames": [
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_00.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_01.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_02.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_03.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_04.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_05.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_06.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_07.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_08.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_09.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_10.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_11.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_12.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_13.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_14.png",
+   "png/board/gems/gem_wave_theme_2/gem_wave_theme_2_15.png"
+  ],
+  "sheet": "sheets/board/gems/gem_wave_theme_2_sheet.png",
+  "sheet_json": "sheets/board/gems/gem_wave_theme_2_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   2520
+  ],
+  "loop": "loop",
+  "note": "gems of the waves after the first: every gem takes this colour (GOLDEN SEA, CORAL REEF, EMERALD BAY, AMETHYST DEEP, ICE WATERS)",
+  "fbx": "fbx/board/gems/gem_wave_theme_2.fbx"
+ },
+ {
+  "name": "gem_wave_theme_3",
+  "group": "board/gems",
+  "png": "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_00.png",
+  "png_frames": [
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_00.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_01.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_02.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_03.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_04.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_05.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_06.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_07.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_08.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_09.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_10.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_11.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_12.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_13.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_14.png",
+   "png/board/gems/gem_wave_theme_3/gem_wave_theme_3_15.png"
+  ],
+  "sheet": "sheets/board/gems/gem_wave_theme_3_sheet.png",
+  "sheet_json": "sheets/board/gems/gem_wave_theme_3_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   2520
+  ],
+  "loop": "loop",
+  "note": "gems of the waves after the first: every gem takes this colour (GOLDEN SEA, CORAL REEF, EMERALD BAY, AMETHYST DEEP, ICE WATERS)",
+  "fbx": "fbx/board/gems/gem_wave_theme_3.fbx"
+ },
+ {
+  "name": "gem_wave_theme_4",
+  "group": "board/gems",
+  "png": "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_00.png",
+  "png_frames": [
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_00.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_01.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_02.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_03.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_04.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_05.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_06.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_07.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_08.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_09.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_10.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_11.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_12.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_13.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_14.png",
+   "png/board/gems/gem_wave_theme_4/gem_wave_theme_4_15.png"
+  ],
+  "sheet": "sheets/board/gems/gem_wave_theme_4_sheet.png",
+  "sheet_json": "sheets/board/gems/gem_wave_theme_4_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   2520
+  ],
+  "loop": "loop",
+  "note": "gems of the waves after the first: every gem takes this colour (GOLDEN SEA, CORAL REEF, EMERALD BAY, AMETHYST DEEP, ICE WATERS)",
+  "fbx": "fbx/board/gems/gem_wave_theme_4.fbx"
+ },
+ {
+  "name": "gem_wave_theme_5",
+  "group": "board/gems",
+  "png": "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_00.png",
+  "png_frames": [
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_00.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_01.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_02.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_03.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_04.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_05.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_06.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_07.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_08.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_09.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_10.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_11.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_12.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_13.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_14.png",
+   "png/board/gems/gem_wave_theme_5/gem_wave_theme_5_15.png"
+  ],
+  "sheet": "sheets/board/gems/gem_wave_theme_5_sheet.png",
+  "sheet_json": "sheets/board/gems/gem_wave_theme_5_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   2520
+  ],
+  "loop": "loop",
+  "note": "gems of the waves after the first: every gem takes this colour (GOLDEN SEA, CORAL REEF, EMERALD BAY, AMETHYST DEEP, ICE WATERS)",
+  "fbx": "fbx/board/gems/gem_wave_theme_5.fbx"
+ },
+ {
+  "name": "gem_flash",
+  "group": "board/gems",
+  "png": "png/board/gems/gem_flash.png",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19,
+   19
+  ],
+  "frames": 1,
+  "note": "white flash laid over a gem when it clears",
+  "fbx": "fbx/board/gems/gem_flash.fbx"
+ },
+ {
+  "name": "gem_small_red",
+  "group": "board/gems_small",
+  "png": "png/board/gems_small/gem_small_red.png",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13,
+   13
+  ],
+  "frames": 1,
+  "note": "gem of the pieces waiting below the board",
+  "fbx": "fbx/board/gems_small/gem_small_red.fbx"
+ },
+ {
+  "name": "gem_small_wave_theme_1",
+  "group": "board/gems_small",
+  "png": "png/board/gems_small/gem_small_wave_theme_1.png",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13,
+   13
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/gems_small/gem_small_wave_theme_1.fbx"
+ },
+ {
+  "name": "gem_small_cyan",
+  "group": "board/gems_small",
+  "png": "png/board/gems_small/gem_small_cyan.png",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13,
+   13
+  ],
+  "frames": 1,
+  "note": "gem of the pieces waiting below the board",
+  "fbx": "fbx/board/gems_small/gem_small_cyan.fbx"
+ },
+ {
+  "name": "gem_small_wave_theme_2",
+  "group": "board/gems_small",
+  "png": "png/board/gems_small/gem_small_wave_theme_2.png",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13,
+   13
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/gems_small/gem_small_wave_theme_2.fbx"
+ },
+ {
+  "name": "gem_small_yellow",
+  "group": "board/gems_small",
+  "png": "png/board/gems_small/gem_small_yellow.png",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13,
+   13
+  ],
+  "frames": 1,
+  "note": "gem of the pieces waiting below the board",
+  "fbx": "fbx/board/gems_small/gem_small_yellow.fbx"
+ },
+ {
+  "name": "gem_small_wave_theme_3",
+  "group": "board/gems_small",
+  "png": "png/board/gems_small/gem_small_wave_theme_3.png",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13,
+   13
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/gems_small/gem_small_wave_theme_3.fbx"
+ },
+ {
+  "name": "gem_small_purple",
+  "group": "board/gems_small",
+  "png": "png/board/gems_small/gem_small_purple.png",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13,
+   13
+  ],
+  "frames": 1,
+  "note": "gem of the pieces waiting below the board",
+  "fbx": "fbx/board/gems_small/gem_small_purple.fbx"
+ },
+ {
+  "name": "gem_small_wave_theme_4",
+  "group": "board/gems_small",
+  "png": "png/board/gems_small/gem_small_wave_theme_4.png",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13,
+   13
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/gems_small/gem_small_wave_theme_4.fbx"
+ },
+ {
+  "name": "gem_small_green",
+  "group": "board/gems_small",
+  "png": "png/board/gems_small/gem_small_green.png",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13,
+   13
+  ],
+  "frames": 1,
+  "note": "gem of the pieces waiting below the board",
+  "fbx": "fbx/board/gems_small/gem_small_green.fbx"
+ },
+ {
+  "name": "gem_small_wave_theme_5",
+  "group": "board/gems_small",
+  "png": "png/board/gems_small/gem_small_wave_theme_5.png",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13,
+   13
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/gems_small/gem_small_wave_theme_5.fbx"
+ },
+ {
+  "name": "special_powder_keg",
+  "group": "board/special",
+  "png": "png/board/special/special_powder_keg/special_powder_keg_00.png",
+  "png_frames": [
+   "png/board/special/special_powder_keg/special_powder_keg_00.png",
+   "png/board/special/special_powder_keg/special_powder_keg_01.png",
+   "png/board/special/special_powder_keg/special_powder_keg_02.png",
+   "png/board/special/special_powder_keg/special_powder_keg_03.png",
+   "png/board/special/special_powder_keg/special_powder_keg_04.png",
+   "png/board/special/special_powder_keg/special_powder_keg_05.png",
+   "png/board/special/special_powder_keg/special_powder_keg_06.png",
+   "png/board/special/special_powder_keg/special_powder_keg_07.png",
+   "png/board/special/special_powder_keg/special_powder_keg_08.png",
+   "png/board/special/special_powder_keg/special_powder_keg_09.png",
+   "png/board/special/special_powder_keg/special_powder_keg_10.png",
+   "png/board/special/special_powder_keg/special_powder_keg_11.png",
+   "png/board/special/special_powder_keg/special_powder_keg_12.png",
+   "png/board/special/special_powder_keg/special_powder_keg_13.png",
+   "png/board/special/special_powder_keg/special_powder_keg_14.png",
+   "png/board/special/special_powder_keg/special_powder_keg_15.png"
+  ],
+  "sheet": "sheets/board/special/special_powder_keg_sheet.png",
+  "sheet_json": "sheets/board/special/special_powder_keg_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "special piece, 19 x 19 game px, 16 frame loop",
+  "fbx": "fbx/board/special/special_powder_keg.fbx"
+ },
+ {
+  "name": "special_small_powder_keg",
+  "group": "board/special_small",
+  "png": "png/board/special_small/special_small_powder_keg/special_small_powder_keg_00.png",
+  "png_frames": [
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_00.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_01.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_02.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_03.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_04.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_05.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_06.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_07.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_08.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_09.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_10.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_11.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_12.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_13.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_14.png",
+   "png/board/special_small/special_small_powder_keg/special_small_powder_keg_15.png"
+  ],
+  "sheet": "sheets/board/special_small/special_small_powder_keg_sheet.png",
+  "sheet_json": "sheets/board/special_small/special_small_powder_keg_sheet.json",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13.0,
+   13.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "the same piece in the waiting pieces below the board",
+  "fbx": "fbx/board/special_small/special_small_powder_keg.fbx"
+ },
+ {
+  "name": "special_anchor",
+  "group": "board/special",
+  "png": "png/board/special/special_anchor/special_anchor_00.png",
+  "png_frames": [
+   "png/board/special/special_anchor/special_anchor_00.png",
+   "png/board/special/special_anchor/special_anchor_01.png",
+   "png/board/special/special_anchor/special_anchor_02.png",
+   "png/board/special/special_anchor/special_anchor_03.png",
+   "png/board/special/special_anchor/special_anchor_04.png",
+   "png/board/special/special_anchor/special_anchor_05.png",
+   "png/board/special/special_anchor/special_anchor_06.png",
+   "png/board/special/special_anchor/special_anchor_07.png",
+   "png/board/special/special_anchor/special_anchor_08.png",
+   "png/board/special/special_anchor/special_anchor_09.png",
+   "png/board/special/special_anchor/special_anchor_10.png",
+   "png/board/special/special_anchor/special_anchor_11.png",
+   "png/board/special/special_anchor/special_anchor_12.png",
+   "png/board/special/special_anchor/special_anchor_13.png",
+   "png/board/special/special_anchor/special_anchor_14.png",
+   "png/board/special/special_anchor/special_anchor_15.png"
+  ],
+  "sheet": "sheets/board/special/special_anchor_sheet.png",
+  "sheet_json": "sheets/board/special/special_anchor_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "special piece, 19 x 19 game px, 16 frame loop",
+  "fbx": "fbx/board/special/special_anchor.fbx"
+ },
+ {
+  "name": "special_small_anchor",
+  "group": "board/special_small",
+  "png": "png/board/special_small/special_small_anchor/special_small_anchor_00.png",
+  "png_frames": [
+   "png/board/special_small/special_small_anchor/special_small_anchor_00.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_01.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_02.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_03.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_04.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_05.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_06.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_07.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_08.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_09.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_10.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_11.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_12.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_13.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_14.png",
+   "png/board/special_small/special_small_anchor/special_small_anchor_15.png"
+  ],
+  "sheet": "sheets/board/special_small/special_small_anchor_sheet.png",
+  "sheet_json": "sheets/board/special_small/special_small_anchor_sheet.json",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13.0,
+   13.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "the same piece in the waiting pieces below the board",
+  "fbx": "fbx/board/special_small/special_small_anchor.fbx"
+ },
+ {
+  "name": "special_tide",
+  "group": "board/special",
+  "png": "png/board/special/special_tide/special_tide_00.png",
+  "png_frames": [
+   "png/board/special/special_tide/special_tide_00.png",
+   "png/board/special/special_tide/special_tide_01.png",
+   "png/board/special/special_tide/special_tide_02.png",
+   "png/board/special/special_tide/special_tide_03.png",
+   "png/board/special/special_tide/special_tide_04.png",
+   "png/board/special/special_tide/special_tide_05.png",
+   "png/board/special/special_tide/special_tide_06.png",
+   "png/board/special/special_tide/special_tide_07.png",
+   "png/board/special/special_tide/special_tide_08.png",
+   "png/board/special/special_tide/special_tide_09.png",
+   "png/board/special/special_tide/special_tide_10.png",
+   "png/board/special/special_tide/special_tide_11.png",
+   "png/board/special/special_tide/special_tide_12.png",
+   "png/board/special/special_tide/special_tide_13.png",
+   "png/board/special/special_tide/special_tide_14.png",
+   "png/board/special/special_tide/special_tide_15.png"
+  ],
+  "sheet": "sheets/board/special/special_tide_sheet.png",
+  "sheet_json": "sheets/board/special/special_tide_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "special piece, 19 x 19 game px, 16 frame loop",
+  "fbx": "fbx/board/special/special_tide.fbx"
+ },
+ {
+  "name": "special_small_tide",
+  "group": "board/special_small",
+  "png": "png/board/special_small/special_small_tide/special_small_tide_00.png",
+  "png_frames": [
+   "png/board/special_small/special_small_tide/special_small_tide_00.png",
+   "png/board/special_small/special_small_tide/special_small_tide_01.png",
+   "png/board/special_small/special_small_tide/special_small_tide_02.png",
+   "png/board/special_small/special_small_tide/special_small_tide_03.png",
+   "png/board/special_small/special_small_tide/special_small_tide_04.png",
+   "png/board/special_small/special_small_tide/special_small_tide_05.png",
+   "png/board/special_small/special_small_tide/special_small_tide_06.png",
+   "png/board/special_small/special_small_tide/special_small_tide_07.png",
+   "png/board/special_small/special_small_tide/special_small_tide_08.png",
+   "png/board/special_small/special_small_tide/special_small_tide_09.png",
+   "png/board/special_small/special_small_tide/special_small_tide_10.png",
+   "png/board/special_small/special_small_tide/special_small_tide_11.png",
+   "png/board/special_small/special_small_tide/special_small_tide_12.png",
+   "png/board/special_small/special_small_tide/special_small_tide_13.png",
+   "png/board/special_small/special_small_tide/special_small_tide_14.png",
+   "png/board/special_small/special_small_tide/special_small_tide_15.png"
+  ],
+  "sheet": "sheets/board/special_small/special_small_tide_sheet.png",
+  "sheet_json": "sheets/board/special_small/special_small_tide_sheet.json",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13.0,
+   13.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "the same piece in the waiting pieces below the board",
+  "fbx": "fbx/board/special_small/special_small_tide.fbx"
+ },
+ {
+  "name": "special_hourglass",
+  "group": "board/special",
+  "png": "png/board/special/special_hourglass/special_hourglass_00.png",
+  "png_frames": [
+   "png/board/special/special_hourglass/special_hourglass_00.png",
+   "png/board/special/special_hourglass/special_hourglass_01.png",
+   "png/board/special/special_hourglass/special_hourglass_02.png",
+   "png/board/special/special_hourglass/special_hourglass_03.png",
+   "png/board/special/special_hourglass/special_hourglass_04.png",
+   "png/board/special/special_hourglass/special_hourglass_05.png",
+   "png/board/special/special_hourglass/special_hourglass_06.png",
+   "png/board/special/special_hourglass/special_hourglass_07.png",
+   "png/board/special/special_hourglass/special_hourglass_08.png",
+   "png/board/special/special_hourglass/special_hourglass_09.png",
+   "png/board/special/special_hourglass/special_hourglass_10.png",
+   "png/board/special/special_hourglass/special_hourglass_11.png",
+   "png/board/special/special_hourglass/special_hourglass_12.png",
+   "png/board/special/special_hourglass/special_hourglass_13.png",
+   "png/board/special/special_hourglass/special_hourglass_14.png",
+   "png/board/special/special_hourglass/special_hourglass_15.png"
+  ],
+  "sheet": "sheets/board/special/special_hourglass_sheet.png",
+  "sheet_json": "sheets/board/special/special_hourglass_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "special piece, 19 x 19 game px, 16 frame loop",
+  "fbx": "fbx/board/special/special_hourglass.fbx"
+ },
+ {
+  "name": "special_small_hourglass",
+  "group": "board/special_small",
+  "png": "png/board/special_small/special_small_hourglass/special_small_hourglass_00.png",
+  "png_frames": [
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_00.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_01.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_02.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_03.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_04.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_05.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_06.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_07.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_08.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_09.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_10.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_11.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_12.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_13.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_14.png",
+   "png/board/special_small/special_small_hourglass/special_small_hourglass_15.png"
+  ],
+  "sheet": "sheets/board/special_small/special_small_hourglass_sheet.png",
+  "sheet_json": "sheets/board/special_small/special_small_hourglass_sheet.json",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13.0,
+   13.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "the same piece in the waiting pieces below the board",
+  "fbx": "fbx/board/special_small/special_small_hourglass.fbx"
+ },
+ {
+  "name": "special_starfish",
+  "group": "board/special",
+  "png": "png/board/special/special_starfish/special_starfish_00.png",
+  "png_frames": [
+   "png/board/special/special_starfish/special_starfish_00.png",
+   "png/board/special/special_starfish/special_starfish_01.png",
+   "png/board/special/special_starfish/special_starfish_02.png",
+   "png/board/special/special_starfish/special_starfish_03.png",
+   "png/board/special/special_starfish/special_starfish_04.png",
+   "png/board/special/special_starfish/special_starfish_05.png",
+   "png/board/special/special_starfish/special_starfish_06.png",
+   "png/board/special/special_starfish/special_starfish_07.png",
+   "png/board/special/special_starfish/special_starfish_08.png",
+   "png/board/special/special_starfish/special_starfish_09.png",
+   "png/board/special/special_starfish/special_starfish_10.png",
+   "png/board/special/special_starfish/special_starfish_11.png",
+   "png/board/special/special_starfish/special_starfish_12.png",
+   "png/board/special/special_starfish/special_starfish_13.png",
+   "png/board/special/special_starfish/special_starfish_14.png",
+   "png/board/special/special_starfish/special_starfish_15.png"
+  ],
+  "sheet": "sheets/board/special/special_starfish_sheet.png",
+  "sheet_json": "sheets/board/special/special_starfish_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "special piece, 19 x 19 game px, 16 frame loop",
+  "fbx": "fbx/board/special/special_starfish.fbx"
+ },
+ {
+  "name": "special_small_starfish",
+  "group": "board/special_small",
+  "png": "png/board/special_small/special_small_starfish/special_small_starfish_00.png",
+  "png_frames": [
+   "png/board/special_small/special_small_starfish/special_small_starfish_00.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_01.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_02.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_03.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_04.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_05.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_06.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_07.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_08.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_09.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_10.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_11.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_12.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_13.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_14.png",
+   "png/board/special_small/special_small_starfish/special_small_starfish_15.png"
+  ],
+  "sheet": "sheets/board/special_small/special_small_starfish_sheet.png",
+  "sheet_json": "sheets/board/special_small/special_small_starfish_sheet.json",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13.0,
+   13.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "the same piece in the waiting pieces below the board",
+  "fbx": "fbx/board/special_small/special_small_starfish.fbx"
+ },
+ {
+  "name": "special_cannon_shot",
+  "group": "board/special",
+  "png": "png/board/special/special_cannon_shot/special_cannon_shot_00.png",
+  "png_frames": [
+   "png/board/special/special_cannon_shot/special_cannon_shot_00.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_01.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_02.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_03.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_04.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_05.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_06.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_07.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_08.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_09.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_10.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_11.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_12.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_13.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_14.png",
+   "png/board/special/special_cannon_shot/special_cannon_shot_15.png"
+  ],
+  "sheet": "sheets/board/special/special_cannon_shot_sheet.png",
+  "sheet_json": "sheets/board/special/special_cannon_shot_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "special piece, 19 x 19 game px, 16 frame loop",
+  "fbx": "fbx/board/special/special_cannon_shot.fbx"
+ },
+ {
+  "name": "special_small_cannon_shot",
+  "group": "board/special_small",
+  "png": "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_00.png",
+  "png_frames": [
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_00.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_01.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_02.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_03.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_04.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_05.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_06.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_07.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_08.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_09.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_10.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_11.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_12.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_13.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_14.png",
+   "png/board/special_small/special_small_cannon_shot/special_small_cannon_shot_15.png"
+  ],
+  "sheet": "sheets/board/special_small/special_small_cannon_shot_sheet.png",
+  "sheet_json": "sheets/board/special_small/special_small_cannon_shot_sheet.json",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13.0,
+   13.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "the same piece in the waiting pieces below the board",
+  "fbx": "fbx/board/special_small/special_small_cannon_shot.fbx"
+ },
+ {
+  "name": "special_chain",
+  "group": "board/special",
+  "png": "png/board/special/special_chain/special_chain_00.png",
+  "png_frames": [
+   "png/board/special/special_chain/special_chain_00.png",
+   "png/board/special/special_chain/special_chain_01.png",
+   "png/board/special/special_chain/special_chain_02.png",
+   "png/board/special/special_chain/special_chain_03.png",
+   "png/board/special/special_chain/special_chain_04.png",
+   "png/board/special/special_chain/special_chain_05.png",
+   "png/board/special/special_chain/special_chain_06.png",
+   "png/board/special/special_chain/special_chain_07.png",
+   "png/board/special/special_chain/special_chain_08.png",
+   "png/board/special/special_chain/special_chain_09.png",
+   "png/board/special/special_chain/special_chain_10.png",
+   "png/board/special/special_chain/special_chain_11.png",
+   "png/board/special/special_chain/special_chain_12.png",
+   "png/board/special/special_chain/special_chain_13.png",
+   "png/board/special/special_chain/special_chain_14.png",
+   "png/board/special/special_chain/special_chain_15.png"
+  ],
+  "sheet": "sheets/board/special/special_chain_sheet.png",
+  "sheet_json": "sheets/board/special/special_chain_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "special piece, 19 x 19 game px, 16 frame loop",
+  "fbx": "fbx/board/special/special_chain.fbx"
+ },
+ {
+  "name": "special_small_chain",
+  "group": "board/special_small",
+  "png": "png/board/special_small/special_small_chain/special_small_chain_00.png",
+  "png_frames": [
+   "png/board/special_small/special_small_chain/special_small_chain_00.png",
+   "png/board/special_small/special_small_chain/special_small_chain_01.png",
+   "png/board/special_small/special_small_chain/special_small_chain_02.png",
+   "png/board/special_small/special_small_chain/special_small_chain_03.png",
+   "png/board/special_small/special_small_chain/special_small_chain_04.png",
+   "png/board/special_small/special_small_chain/special_small_chain_05.png",
+   "png/board/special_small/special_small_chain/special_small_chain_06.png",
+   "png/board/special_small/special_small_chain/special_small_chain_07.png",
+   "png/board/special_small/special_small_chain/special_small_chain_08.png",
+   "png/board/special_small/special_small_chain/special_small_chain_09.png",
+   "png/board/special_small/special_small_chain/special_small_chain_10.png",
+   "png/board/special_small/special_small_chain/special_small_chain_11.png",
+   "png/board/special_small/special_small_chain/special_small_chain_12.png",
+   "png/board/special_small/special_small_chain/special_small_chain_13.png",
+   "png/board/special_small/special_small_chain/special_small_chain_14.png",
+   "png/board/special_small/special_small_chain/special_small_chain_15.png"
+  ],
+  "sheet": "sheets/board/special_small/special_small_chain_sheet.png",
+  "sheet_json": "sheets/board/special_small/special_small_chain_sheet.json",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13.0,
+   13.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "the same piece in the waiting pieces below the board",
+  "fbx": "fbx/board/special_small/special_small_chain.fbx"
+ },
+ {
+  "name": "special_shark",
+  "group": "board/special",
+  "png": "png/board/special/special_shark/special_shark_00.png",
+  "png_frames": [
+   "png/board/special/special_shark/special_shark_00.png",
+   "png/board/special/special_shark/special_shark_01.png",
+   "png/board/special/special_shark/special_shark_02.png",
+   "png/board/special/special_shark/special_shark_03.png",
+   "png/board/special/special_shark/special_shark_04.png",
+   "png/board/special/special_shark/special_shark_05.png",
+   "png/board/special/special_shark/special_shark_06.png",
+   "png/board/special/special_shark/special_shark_07.png",
+   "png/board/special/special_shark/special_shark_08.png",
+   "png/board/special/special_shark/special_shark_09.png",
+   "png/board/special/special_shark/special_shark_10.png",
+   "png/board/special/special_shark/special_shark_11.png",
+   "png/board/special/special_shark/special_shark_12.png",
+   "png/board/special/special_shark/special_shark_13.png",
+   "png/board/special/special_shark/special_shark_14.png",
+   "png/board/special/special_shark/special_shark_15.png"
+  ],
+  "sheet": "sheets/board/special/special_shark_sheet.png",
+  "sheet_json": "sheets/board/special/special_shark_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "special piece, 19 x 19 game px, 16 frame loop",
+  "fbx": "fbx/board/special/special_shark.fbx"
+ },
+ {
+  "name": "special_small_shark",
+  "group": "board/special_small",
+  "png": "png/board/special_small/special_small_shark/special_small_shark_00.png",
+  "png_frames": [
+   "png/board/special_small/special_small_shark/special_small_shark_00.png",
+   "png/board/special_small/special_small_shark/special_small_shark_01.png",
+   "png/board/special_small/special_small_shark/special_small_shark_02.png",
+   "png/board/special_small/special_small_shark/special_small_shark_03.png",
+   "png/board/special_small/special_small_shark/special_small_shark_04.png",
+   "png/board/special_small/special_small_shark/special_small_shark_05.png",
+   "png/board/special_small/special_small_shark/special_small_shark_06.png",
+   "png/board/special_small/special_small_shark/special_small_shark_07.png",
+   "png/board/special_small/special_small_shark/special_small_shark_08.png",
+   "png/board/special_small/special_small_shark/special_small_shark_09.png",
+   "png/board/special_small/special_small_shark/special_small_shark_10.png",
+   "png/board/special_small/special_small_shark/special_small_shark_11.png",
+   "png/board/special_small/special_small_shark/special_small_shark_12.png",
+   "png/board/special_small/special_small_shark/special_small_shark_13.png",
+   "png/board/special_small/special_small_shark/special_small_shark_14.png",
+   "png/board/special_small/special_small_shark/special_small_shark_15.png"
+  ],
+  "sheet": "sheets/board/special_small/special_small_shark_sheet.png",
+  "sheet_json": "sheets/board/special_small/special_small_shark_sheet.json",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13.0,
+   13.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "the same piece in the waiting pieces below the board",
+  "fbx": "fbx/board/special_small/special_small_shark.fbx"
+ },
+ {
+  "name": "special_treasure_chest",
+  "group": "board/special",
+  "png": "png/board/special/special_treasure_chest/special_treasure_chest_00.png",
+  "png_frames": [
+   "png/board/special/special_treasure_chest/special_treasure_chest_00.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_01.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_02.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_03.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_04.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_05.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_06.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_07.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_08.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_09.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_10.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_11.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_12.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_13.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_14.png",
+   "png/board/special/special_treasure_chest/special_treasure_chest_15.png"
+  ],
+  "sheet": "sheets/board/special/special_treasure_chest_sheet.png",
+  "sheet_json": "sheets/board/special/special_treasure_chest_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "special piece, 19 x 19 game px, 16 frame loop",
+  "fbx": "fbx/board/special/special_treasure_chest.fbx"
+ },
+ {
+  "name": "special_small_treasure_chest",
+  "group": "board/special_small",
+  "png": "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_00.png",
+  "png_frames": [
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_00.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_01.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_02.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_03.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_04.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_05.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_06.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_07.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_08.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_09.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_10.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_11.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_12.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_13.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_14.png",
+   "png/board/special_small/special_small_treasure_chest/special_small_treasure_chest_15.png"
+  ],
+  "sheet": "sheets/board/special_small/special_small_treasure_chest_sheet.png",
+  "sheet_json": "sheets/board/special_small/special_small_treasure_chest_sheet.json",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13.0,
+   13.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "the same piece in the waiting pieces below the board",
+  "fbx": "fbx/board/special_small/special_small_treasure_chest.fbx"
+ },
+ {
+  "name": "special_orca_letter_o",
+  "group": "board/special",
+  "png": "png/board/special/special_orca_letter_o/special_orca_letter_o_00.png",
+  "png_frames": [
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_00.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_01.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_02.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_03.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_04.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_05.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_06.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_07.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_08.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_09.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_10.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_11.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_12.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_13.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_14.png",
+   "png/board/special/special_orca_letter_o/special_orca_letter_o_15.png"
+  ],
+  "sheet": "sheets/board/special/special_orca_letter_o_sheet.png",
+  "sheet_json": "sheets/board/special/special_orca_letter_o_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "special piece, 19 x 19 game px, 16 frame loop",
+  "fbx": "fbx/board/special/special_orca_letter_o.fbx"
+ },
+ {
+  "name": "special_small_orca_letter_o",
+  "group": "board/special_small",
+  "png": "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_00.png",
+  "png_frames": [
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_00.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_01.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_02.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_03.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_04.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_05.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_06.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_07.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_08.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_09.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_10.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_11.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_12.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_13.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_14.png",
+   "png/board/special_small/special_small_orca_letter_o/special_small_orca_letter_o_15.png"
+  ],
+  "sheet": "sheets/board/special_small/special_small_orca_letter_o_sheet.png",
+  "sheet_json": "sheets/board/special_small/special_small_orca_letter_o_sheet.json",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13.0,
+   13.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "the same piece in the waiting pieces below the board",
+  "fbx": "fbx/board/special_small/special_small_orca_letter_o.fbx"
+ },
+ {
+  "name": "special_orca_letter_r",
+  "group": "board/special",
+  "png": "png/board/special/special_orca_letter_r/special_orca_letter_r_00.png",
+  "png_frames": [
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_00.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_01.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_02.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_03.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_04.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_05.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_06.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_07.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_08.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_09.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_10.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_11.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_12.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_13.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_14.png",
+   "png/board/special/special_orca_letter_r/special_orca_letter_r_15.png"
+  ],
+  "sheet": "sheets/board/special/special_orca_letter_r_sheet.png",
+  "sheet_json": "sheets/board/special/special_orca_letter_r_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "special piece, 19 x 19 game px, 16 frame loop",
+  "fbx": "fbx/board/special/special_orca_letter_r.fbx"
+ },
+ {
+  "name": "special_small_orca_letter_r",
+  "group": "board/special_small",
+  "png": "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_00.png",
+  "png_frames": [
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_00.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_01.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_02.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_03.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_04.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_05.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_06.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_07.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_08.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_09.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_10.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_11.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_12.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_13.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_14.png",
+   "png/board/special_small/special_small_orca_letter_r/special_small_orca_letter_r_15.png"
+  ],
+  "sheet": "sheets/board/special_small/special_small_orca_letter_r_sheet.png",
+  "sheet_json": "sheets/board/special_small/special_small_orca_letter_r_sheet.json",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13.0,
+   13.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "the same piece in the waiting pieces below the board",
+  "fbx": "fbx/board/special_small/special_small_orca_letter_r.fbx"
+ },
+ {
+  "name": "special_orca_letter_c",
+  "group": "board/special",
+  "png": "png/board/special/special_orca_letter_c/special_orca_letter_c_00.png",
+  "png_frames": [
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_00.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_01.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_02.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_03.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_04.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_05.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_06.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_07.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_08.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_09.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_10.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_11.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_12.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_13.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_14.png",
+   "png/board/special/special_orca_letter_c/special_orca_letter_c_15.png"
+  ],
+  "sheet": "sheets/board/special/special_orca_letter_c_sheet.png",
+  "sheet_json": "sheets/board/special/special_orca_letter_c_sheet.json",
+  "px": [
+   38,
+   38
+  ],
+  "density": 2,
+  "game_px": [
+   19.0,
+   19.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "special piece, 19 x 19 game px, 16 frame loop",
+  "fbx": "fbx/board/special/special_orca_letter_c.fbx"
+ },
+ {
+  "name": "special_small_orca_letter_c",
+  "group": "board/special_small",
+  "png": "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_00.png",
+  "png_frames": [
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_00.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_01.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_02.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_03.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_04.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_05.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_06.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_07.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_08.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_09.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_10.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_11.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_12.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_13.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_14.png",
+   "png/board/special_small/special_small_orca_letter_c/special_small_orca_letter_c_15.png"
+  ],
+  "sheet": "sheets/board/special_small/special_small_orca_letter_c_sheet.png",
+  "sheet_json": "sheets/board/special_small/special_small_orca_letter_c_sheet.json",
+  "px": [
+   26,
+   26
+  ],
+  "density": 2,
+  "game_px": [
+   13.0,
+   13.0
+  ],
+  "frames": 16,
+  "frame_ms": 90,
+  "loop": "loop",
+  "note": "the same piece in the waiting pieces below the board",
+  "fbx": "fbx/board/special_small/special_small_orca_letter_c.fbx"
+ },
+ {
+  "name": "chain_overlay",
+  "group": "board",
+  "png": "png/board/chain_overlay.png",
+  "px": [
+   40,
+   40
+  ],
+  "density": 2,
+  "game_px": [
+   20.0,
+   20.0
+  ],
+  "frames": 1,
+  "note": "chain laid over a gem the pirates chained",
+  "fbx": "fbx/board/chain_overlay.fbx"
+ },
+ {
+  "name": "dock_chest_closed",
+  "group": "board",
+  "png": "png/board/dock_chest_closed.png",
+  "px": [
+   32,
+   30
+  ],
+  "density": 2,
+  "game_px": [
+   16,
+   15
+  ],
+  "frames": 1,
+  "note": "the save box below the board",
+  "fbx": "fbx/board/dock_chest_closed.fbx"
+ },
+ {
+  "name": "dock_chest_open",
+  "group": "board",
+  "png": "png/board/dock_chest_open.png",
+  "px": [
+   32,
+   30
+  ],
+  "density": 2,
+  "game_px": [
+   16,
+   15
+  ],
+  "frames": 1,
+  "note": "the save box below the board",
+  "fbx": "fbx/board/dock_chest_open.fbx"
+ },
+ {
+  "name": "button_endless",
+  "group": "ui/buttons",
+  "png": "png/ui/buttons/button_endless.png",
+  "px": [
+   286,
+   70
+  ],
+  "density": 2,
+  "game_px": [
+   143.0,
+   35.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/button_endless.fbx"
+ },
+ {
+  "name": "button_story_mode_locked",
+  "group": "ui/buttons",
+  "png": "png/ui/buttons/button_story_mode_locked.png",
+  "px": [
+   286,
+   58
+  ],
+  "density": 2,
+  "game_px": [
+   143.0,
+   29.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/button_story_mode_locked.fbx"
+ },
+ {
+  "name": "button_resume",
+  "group": "ui/buttons",
+  "png": "png/ui/buttons/button_resume.png",
+  "px": [
+   230,
+   62
+  ],
+  "density": 2,
+  "game_px": [
+   115.0,
+   31.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/button_resume.fbx"
+ },
+ {
+  "name": "button_restart",
+  "group": "ui/buttons",
+  "png": "png/ui/buttons/button_restart.png",
+  "px": [
+   174,
+   58
+  ],
+  "density": 2,
+  "game_px": [
+   87.0,
+   29.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/button_restart.fbx"
+ },
+ {
+  "name": "button_home_square",
+  "group": "ui/buttons",
+  "png": "png/ui/buttons/button_home_square.png",
+  "px": [
+   52,
+   58
+  ],
+  "density": 2,
+  "game_px": [
+   26.0,
+   29.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/button_home_square.fbx"
+ },
+ {
+  "name": "button_play_again",
+  "group": "ui/buttons",
+  "png": "png/ui/buttons/button_play_again.png",
+  "px": [
+   240,
+   58
+  ],
+  "density": 2,
+  "game_px": [
+   120.0,
+   29.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/button_play_again.fbx"
+ },
+ {
+  "name": "button_home_end",
+  "group": "ui/buttons",
+  "png": "png/ui/buttons/button_home_end.png",
+  "px": [
+   68,
+   58
+  ],
+  "density": 2,
+  "game_px": [
+   34.0,
+   29.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/button_home_end.fbx"
+ },
+ {
+  "name": "button_blank_green_h18",
+  "group": "ui/buttons/blank",
+  "png": "png/ui/buttons/blank/button_blank_green_h18.png",
+  "px": [
+   128,
+   50
+  ],
+  "density": 2,
+  "game_px": [
+   64.0,
+   25.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/blank/button_blank_green_h18.fbx"
+ },
+ {
+  "name": "button_blank_green_h22",
+  "group": "ui/buttons/blank",
+  "png": "png/ui/buttons/blank/button_blank_green_h22.png",
+  "px": [
+   128,
+   58
+  ],
+  "density": 2,
+  "game_px": [
+   64.0,
+   29.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/blank/button_blank_green_h22.fbx"
+ },
+ {
+  "name": "button_blank_green_h26",
+  "group": "ui/buttons/blank",
+  "png": "png/ui/buttons/blank/button_blank_green_h26.png",
+  "px": [
+   128,
+   66
+  ],
+  "density": 2,
+  "game_px": [
+   64.0,
+   33.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/blank/button_blank_green_h26.fbx"
+ },
+ {
+  "name": "button_blank_blue_h18",
+  "group": "ui/buttons/blank",
+  "png": "png/ui/buttons/blank/button_blank_blue_h18.png",
+  "px": [
+   128,
+   50
+  ],
+  "density": 2,
+  "game_px": [
+   64.0,
+   25.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/blank/button_blank_blue_h18.fbx"
+ },
+ {
+  "name": "button_blank_blue_h22",
+  "group": "ui/buttons/blank",
+  "png": "png/ui/buttons/blank/button_blank_blue_h22.png",
+  "px": [
+   128,
+   58
+  ],
+  "density": 2,
+  "game_px": [
+   64.0,
+   29.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/blank/button_blank_blue_h22.fbx"
+ },
+ {
+  "name": "button_blank_blue_h26",
+  "group": "ui/buttons/blank",
+  "png": "png/ui/buttons/blank/button_blank_blue_h26.png",
+  "px": [
+   128,
+   66
+  ],
+  "density": 2,
+  "game_px": [
+   64.0,
+   33.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/blank/button_blank_blue_h26.fbx"
+ },
+ {
+  "name": "button_blank_red_h18",
+  "group": "ui/buttons/blank",
+  "png": "png/ui/buttons/blank/button_blank_red_h18.png",
+  "px": [
+   128,
+   50
+  ],
+  "density": 2,
+  "game_px": [
+   64.0,
+   25.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/blank/button_blank_red_h18.fbx"
+ },
+ {
+  "name": "button_blank_red_h22",
+  "group": "ui/buttons/blank",
+  "png": "png/ui/buttons/blank/button_blank_red_h22.png",
+  "px": [
+   128,
+   58
+  ],
+  "density": 2,
+  "game_px": [
+   64.0,
+   29.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/blank/button_blank_red_h22.fbx"
+ },
+ {
+  "name": "button_blank_red_h26",
+  "group": "ui/buttons/blank",
+  "png": "png/ui/buttons/blank/button_blank_red_h26.png",
+  "px": [
+   128,
+   66
+  ],
+  "density": 2,
+  "game_px": [
+   64.0,
+   33.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/blank/button_blank_red_h26.fbx"
+ },
+ {
+  "name": "button_blank_slate_h18",
+  "group": "ui/buttons/blank",
+  "png": "png/ui/buttons/blank/button_blank_slate_h18.png",
+  "px": [
+   128,
+   50
+  ],
+  "density": 2,
+  "game_px": [
+   64.0,
+   25.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/blank/button_blank_slate_h18.fbx"
+ },
+ {
+  "name": "button_blank_slate_h22",
+  "group": "ui/buttons/blank",
+  "png": "png/ui/buttons/blank/button_blank_slate_h22.png",
+  "px": [
+   128,
+   58
+  ],
+  "density": 2,
+  "game_px": [
+   64.0,
+   29.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/blank/button_blank_slate_h22.fbx"
+ },
+ {
+  "name": "button_blank_slate_h26",
+  "group": "ui/buttons/blank",
+  "png": "png/ui/buttons/blank/button_blank_slate_h26.png",
+  "px": [
+   128,
+   66
+  ],
+  "density": 2,
+  "game_px": [
+   64.0,
+   33.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/buttons/blank/button_blank_slate_h26.fbx"
+ },
+ {
+  "name": "hud_top_bar",
+  "group": "ui/hud",
+  "png": "png/ui/hud/hud_top_bar.png",
+  "px": [
+   374,
+   50
+  ],
+  "density": 2,
+  "game_px": [
+   187.0,
+   25.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/hud/hud_top_bar.fbx"
+ },
+ {
+  "name": "hud_score_box",
+  "group": "ui/hud",
+  "png": "png/ui/hud/hud_score_box.png",
+  "px": [
+   126,
+   50
+  ],
+  "density": 2,
+  "game_px": [
+   63.0,
+   25.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/hud/hud_score_box.fbx"
+ },
+ {
+  "name": "hud_timer_box",
+  "group": "ui/hud",
+  "png": "png/ui/hud/hud_timer_box.png",
+  "px": [
+   126,
+   50
+  ],
+  "density": 2,
+  "game_px": [
+   63.0,
+   25.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/hud/hud_timer_box.fbx"
+ },
+ {
+  "name": "hud_pause_button",
+  "group": "ui/hud",
+  "png": "png/ui/hud/hud_pause_button.png",
+  "px": [
+   48,
+   50
+  ],
+  "density": 2,
+  "game_px": [
+   24.0,
+   25.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/hud/hud_pause_button.fbx"
+ },
+ {
+  "name": "hud_box_blank",
+  "group": "ui/hud",
+  "png": "png/ui/hud/hud_box_blank.png",
+  "px": [
+   128,
+   50
+  ],
+  "density": 2,
+  "game_px": [
+   64.0,
+   25.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/hud/hud_box_blank.fbx"
+ },
+ {
+  "name": "star_score",
+  "group": "ui/hud",
+  "png": "png/ui/hud/star_score.png",
+  "px": [
+   27,
+   24
+  ],
+  "density": 2,
+  "game_px": [
+   13.5,
+   12.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/hud/star_score.fbx"
+ },
+ {
+  "name": "icon_clock_hud",
+  "group": "ui/icons",
+  "png": "png/ui/icons/icon_clock_hud.png",
+  "px": [
+   18,
+   20
+  ],
+  "density": 2,
+  "game_px": [
+   9.0,
+   10.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/icons/icon_clock_hud.fbx"
+ },
+ {
+  "name": "time_bar_green_full",
+  "group": "ui/time_bar",
+  "png": "png/ui/time_bar/time_bar_green_full.png",
+  "px": [
+   373,
+   46
+  ],
+  "density": 2,
+  "game_px": [
+   186.5,
+   23.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/time_bar/time_bar_green_full.fbx"
+ },
+ {
+  "name": "time_bar_green_half",
+  "group": "ui/time_bar",
+  "png": "png/ui/time_bar/time_bar_green_half.png",
+  "px": [
+   368,
+   46
+  ],
+  "density": 2,
+  "game_px": [
+   184.0,
+   23.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/time_bar/time_bar_green_half.fbx"
+ },
+ {
+  "name": "time_bar_yellow",
+  "group": "ui/time_bar",
+  "png": "png/ui/time_bar/time_bar_yellow.png",
+  "px": [
+   368,
+   46
+  ],
+  "density": 2,
+  "game_px": [
+   184.0,
+   23.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/time_bar/time_bar_yellow.fbx"
+ },
+ {
+  "name": "time_bar_red",
+  "group": "ui/time_bar",
+  "png": "png/ui/time_bar/time_bar_red.png",
+  "px": [
+   368,
+   46
+  ],
+  "density": 2,
+  "game_px": [
+   184.0,
+   23.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/time_bar/time_bar_red.fbx"
+ },
+ {
+  "name": "time_bar_empty",
+  "group": "ui/time_bar",
+  "png": "png/ui/time_bar/time_bar_empty.png",
+  "px": [
+   368,
+   46
+  ],
+  "density": 2,
+  "game_px": [
+   184.0,
+   23.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/time_bar/time_bar_empty.fbx"
+ },
+ {
+  "name": "time_bar_porthole_with_hat",
+  "group": "ui/time_bar",
+  "png": "png/ui/time_bar/time_bar_porthole_with_hat.png",
+  "px": [
+   54,
+   46
+  ],
+  "density": 2,
+  "game_px": [
+   27.0,
+   23.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/time_bar/time_bar_porthole_with_hat.fbx"
+ },
+ {
+  "name": "pirate_hat",
+  "group": "ui/time_bar",
+  "png": "png/ui/time_bar/pirate_hat.png",
+  "px": [
+   37,
+   23
+  ],
+  "density": 2,
+  "game_px": [
+   18.5,
+   11.5
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/time_bar/pirate_hat.fbx"
+ },
+ {
+  "name": "pirate_hat_danger_eyes",
+  "group": "ui/time_bar",
+  "png": "png/ui/time_bar/pirate_hat_danger_eyes.png",
+  "px": [
+   37,
+   23
+  ],
+  "density": 2,
+  "game_px": [
+   18.5,
+   11.5
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/time_bar/pirate_hat_danger_eyes.fbx"
+ },
+ {
+  "name": "panel_pause",
+  "group": "ui/panels",
+  "png": "png/ui/panels/panel_pause.png",
+  "px": [
+   286,
+   252
+  ],
+  "density": 2,
+  "game_px": [
+   143.0,
+   126.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/panels/panel_pause.fbx"
+ },
+ {
+  "name": "panel_end",
+  "group": "ui/panels",
+  "png": "png/ui/panels/panel_end.png",
+  "px": [
+   350,
+   460
+  ],
+  "density": 2,
+  "game_px": [
+   175.0,
+   230.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/panels/panel_end.fbx"
+ },
+ {
+  "name": "card_stats",
+  "group": "ui/panels",
+  "png": "png/ui/panels/card_stats.png",
+  "px": [
+   302,
+   116
+  ],
+  "density": 2,
+  "game_px": [
+   151.0,
+   58.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/panels/card_stats.fbx"
+ },
+ {
+  "name": "card_score",
+  "group": "ui/panels",
+  "png": "png/ui/panels/card_score.png",
+  "px": [
+   222,
+   44
+  ],
+  "density": 2,
+  "game_px": [
+   111.0,
+   22.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/panels/card_score.fbx"
+ },
+ {
+  "name": "badge_sunk",
+  "group": "ui/panels",
+  "png": "png/ui/panels/badge_sunk.png",
+  "px": [
+   168,
+   60
+  ],
+  "density": 2,
+  "game_px": [
+   84.0,
+   30.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/panels/badge_sunk.fbx"
+ },
+ {
+  "name": "badge_watch_out",
+  "group": "ui/panels",
+  "png": "png/ui/panels/badge_watch_out.png",
+  "px": [
+   280,
+   60
+  ],
+  "density": 2,
+  "game_px": [
+   140.0,
+   30.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/panels/badge_watch_out.fbx"
+ },
+ {
+  "name": "badge_new_power",
+  "group": "ui/panels",
+  "png": "png/ui/panels/badge_new_power.png",
+  "px": [
+   280,
+   60
+  ],
+  "density": 2,
+  "game_px": [
+   140.0,
+   30.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/panels/badge_new_power.fbx"
+ },
+ {
+  "name": "icon_home",
+  "group": "ui/icons",
+  "png": "png/ui/icons/icon_home.png",
+  "px": [
+   18,
+   16
+  ],
+  "density": 2,
+  "game_px": [
+   9.0,
+   8.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/icons/icon_home.fbx"
+ },
+ {
+  "name": "icon_replay",
+  "group": "ui/icons",
+  "png": "png/ui/icons/icon_replay.png",
+  "px": [
+   16,
+   16
+  ],
+  "density": 2,
+  "game_px": [
+   8.0,
+   8.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/icons/icon_replay.fbx"
+ },
+ {
+  "name": "icon_clock",
+  "group": "ui/icons",
+  "png": "png/ui/icons/icon_clock.png",
+  "px": [
+   14,
+   14
+  ],
+  "density": 2,
+  "game_px": [
+   7.0,
+   7.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/icons/icon_clock.fbx"
+ },
+ {
+  "name": "icon_power",
+  "group": "ui/icons",
+  "png": "png/ui/icons/icon_power.png",
+  "px": [
+   14,
+   11
+  ],
+  "density": 2,
+  "game_px": [
+   7.0,
+   5.5
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/icons/icon_power.fbx"
+ },
+ {
+  "name": "icon_combo",
+  "group": "ui/icons",
+  "png": "png/ui/icons/icon_combo.png",
+  "px": [
+   10,
+   13
+  ],
+  "density": 2,
+  "game_px": [
+   5.0,
+   6.5
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/icons/icon_combo.fbx"
+ },
+ {
+  "name": "icon_skull",
+  "group": "ui/icons",
+  "png": "png/ui/icons/icon_skull.png",
+  "px": [
+   14,
+   12
+  ],
+  "density": 2,
+  "game_px": [
+   7.0,
+   6.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/icons/icon_skull.fbx"
+ },
+ {
+  "name": "icon_play",
+  "group": "ui/icons",
+  "png": "png/ui/icons/icon_play.png",
+  "px": [
+   19,
+   20
+  ],
+  "density": 2,
+  "game_px": [
+   9.5,
+   10.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/icons/icon_play.fbx"
+ },
+ {
+  "name": "icon_lock",
+  "group": "ui/icons",
+  "png": "png/ui/icons/icon_lock.png",
+  "px": [
+   18,
+   24
+  ],
+  "density": 2,
+  "game_px": [
+   9.0,
+   12.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/icons/icon_lock.fbx"
+ },
+ {
+  "name": "icon_coin",
+  "group": "ui/icons",
+  "png": "png/ui/icons/icon_coin.png",
+  "px": [
+   14,
+   14
+  ],
+  "density": 2,
+  "game_px": [
+   7.0,
+   7.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/ui/icons/icon_coin.fbx"
+ },
+ {
+  "name": "board_slot_wave_1",
+  "group": "board/slots",
+  "png": "png/board/slots/board_slot_wave_1.png",
+  "px": [
+   42,
+   42
+  ],
+  "density": 2,
+  "game_px": [
+   21.0,
+   21.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/slots/board_slot_wave_1.fbx"
+ },
+ {
+  "name": "board_slot_wave_2",
+  "group": "board/slots",
+  "png": "png/board/slots/board_slot_wave_2.png",
+  "px": [
+   42,
+   42
+  ],
+  "density": 2,
+  "game_px": [
+   21.0,
+   21.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/slots/board_slot_wave_2.fbx"
+ },
+ {
+  "name": "board_slot_wave_3",
+  "group": "board/slots",
+  "png": "png/board/slots/board_slot_wave_3.png",
+  "px": [
+   42,
+   42
+  ],
+  "density": 2,
+  "game_px": [
+   21.0,
+   21.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/slots/board_slot_wave_3.fbx"
+ },
+ {
+  "name": "board_slot_wave_4",
+  "group": "board/slots",
+  "png": "png/board/slots/board_slot_wave_4.png",
+  "px": [
+   42,
+   42
+  ],
+  "density": 2,
+  "game_px": [
+   21.0,
+   21.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/slots/board_slot_wave_4.fbx"
+ },
+ {
+  "name": "board_slot_wave_5",
+  "group": "board/slots",
+  "png": "png/board/slots/board_slot_wave_5.png",
+  "px": [
+   42,
+   42
+  ],
+  "density": 2,
+  "game_px": [
+   21.0,
+   21.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/slots/board_slot_wave_5.fbx"
+ },
+ {
+  "name": "board_slot_wave_6",
+  "group": "board/slots",
+  "png": "png/board/slots/board_slot_wave_6.png",
+  "px": [
+   42,
+   42
+  ],
+  "density": 2,
+  "game_px": [
+   21.0,
+   21.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/slots/board_slot_wave_6.fbx"
+ },
+ {
+  "name": "board_empty_wave_1",
+  "group": "board/boards",
+  "png": "png/board/boards/board_empty_wave_1.png",
+  "px": [
+   368,
+   368
+  ],
+  "density": 2,
+  "game_px": [
+   184.0,
+   184.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/boards/board_empty_wave_1.fbx"
+ },
+ {
+  "name": "board_empty_wave_2",
+  "group": "board/boards",
+  "png": "png/board/boards/board_empty_wave_2.png",
+  "px": [
+   368,
+   368
+  ],
+  "density": 2,
+  "game_px": [
+   184.0,
+   184.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/boards/board_empty_wave_2.fbx"
+ },
+ {
+  "name": "board_empty_wave_3",
+  "group": "board/boards",
+  "png": "png/board/boards/board_empty_wave_3.png",
+  "px": [
+   368,
+   368
+  ],
+  "density": 2,
+  "game_px": [
+   184.0,
+   184.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/boards/board_empty_wave_3.fbx"
+ },
+ {
+  "name": "board_empty_wave_4",
+  "group": "board/boards",
+  "png": "png/board/boards/board_empty_wave_4.png",
+  "px": [
+   368,
+   368
+  ],
+  "density": 2,
+  "game_px": [
+   184.0,
+   184.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/boards/board_empty_wave_4.fbx"
+ },
+ {
+  "name": "board_empty_wave_5",
+  "group": "board/boards",
+  "png": "png/board/boards/board_empty_wave_5.png",
+  "px": [
+   368,
+   368
+  ],
+  "density": 2,
+  "game_px": [
+   184.0,
+   184.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/boards/board_empty_wave_5.fbx"
+ },
+ {
+  "name": "board_empty_wave_6",
+  "group": "board/boards",
+  "png": "png/board/boards/board_empty_wave_6.png",
+  "px": [
+   368,
+   368
+  ],
+  "density": 2,
+  "game_px": [
+   184.0,
+   184.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/board/boards/board_empty_wave_6.fbx"
+ },
+ {
+  "name": "letter_B_gold",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_B_gold.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_B_gold.fbx"
+ },
+ {
+  "name": "letter_B_aqua",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_B_aqua.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_B_aqua.fbx"
+ },
+ {
+  "name": "letter_L_gold",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_L_gold.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_L_gold.fbx"
+ },
+ {
+  "name": "letter_L_aqua",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_L_aqua.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_L_aqua.fbx"
+ },
+ {
+  "name": "letter_O_gold",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_O_gold.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_O_gold.fbx"
+ },
+ {
+  "name": "letter_O_aqua",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_O_aqua.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_O_aqua.fbx"
+ },
+ {
+  "name": "letter_C_gold",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_C_gold.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_C_gold.fbx"
+ },
+ {
+  "name": "letter_C_aqua",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_C_aqua.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_C_aqua.fbx"
+ },
+ {
+  "name": "letter_K_gold",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_K_gold.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_K_gold.fbx"
+ },
+ {
+  "name": "letter_K_aqua",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_K_aqua.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_K_aqua.fbx"
+ },
+ {
+  "name": "letter_A_gold",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_A_gold.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_A_gold.fbx"
+ },
+ {
+  "name": "letter_A_aqua",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_A_aqua.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_A_aqua.fbx"
+ },
+ {
+  "name": "letter_R_gold",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_R_gold.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_R_gold.fbx"
+ },
+ {
+  "name": "letter_R_aqua",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_R_aqua.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_R_aqua.fbx"
+ },
+ {
+  "name": "letter_M_gold",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_M_gold.png",
+  "px": [
+   68,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   34.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_M_gold.fbx"
+ },
+ {
+  "name": "letter_M_aqua",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_M_aqua.png",
+  "px": [
+   68,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   34.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_M_aqua.fbx"
+ },
+ {
+  "name": "letter_D_gold",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_D_gold.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_D_gold.fbx"
+ },
+ {
+  "name": "letter_D_aqua",
+  "group": "title/letters",
+  "png": "png/title/letters/letter_D_aqua.png",
+  "px": [
+   60,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   30.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters/letter_D_aqua.fbx"
+ },
+ {
+  "name": "letter_P_gold_small",
+  "group": "title/letters_small",
+  "png": "png/title/letters_small/letter_P_gold_small.png",
+  "px": [
+   45,
+   51
+  ],
+  "density": 2,
+  "game_px": [
+   22.5,
+   25.5
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters_small/letter_P_gold_small.fbx"
+ },
+ {
+  "name": "letter_A_gold_small",
+  "group": "title/letters_small",
+  "png": "png/title/letters_small/letter_A_gold_small.png",
+  "px": [
+   45,
+   51
+  ],
+  "density": 2,
+  "game_px": [
+   22.5,
+   25.5
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters_small/letter_A_gold_small.fbx"
+ },
+ {
+  "name": "letter_U_gold_small",
+  "group": "title/letters_small",
+  "png": "png/title/letters_small/letter_U_gold_small.png",
+  "px": [
+   45,
+   51
+  ],
+  "density": 2,
+  "game_px": [
+   22.5,
+   25.5
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters_small/letter_U_gold_small.fbx"
+ },
+ {
+  "name": "letter_S_gold_small",
+  "group": "title/letters_small",
+  "png": "png/title/letters_small/letter_S_gold_small.png",
+  "px": [
+   45,
+   51
+  ],
+  "density": 2,
+  "game_px": [
+   22.5,
+   25.5
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters_small/letter_S_gold_small.fbx"
+ },
+ {
+  "name": "letter_E_gold_small",
+  "group": "title/letters_small",
+  "png": "png/title/letters_small/letter_E_gold_small.png",
+  "px": [
+   45,
+   51
+  ],
+  "density": 2,
+  "game_px": [
+   22.5,
+   25.5
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters_small/letter_E_gold_small.fbx"
+ },
+ {
+  "name": "letter_D_gold_small",
+  "group": "title/letters_small",
+  "png": "png/title/letters_small/letter_D_gold_small.png",
+  "px": [
+   45,
+   51
+  ],
+  "density": 2,
+  "game_px": [
+   22.5,
+   25.5
+  ],
+  "frames": 1,
+  "note": "",
+  "fbx": "fbx/title/letters_small/letter_D_gold_small.fbx"
+ },
+ {
+  "name": "title_block",
+  "group": "title",
+  "png": "png/title/title_block.png",
+  "px": [
+   252,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   126.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "the whole word, letters laid as in the game",
+  "fbx": "fbx/title/title_block.fbx"
+ },
+ {
+  "name": "title_armada",
+  "group": "title",
+  "png": "png/title/title_armada.png",
+  "px": [
+   308,
+   68
+  ],
+  "density": 2,
+  "game_px": [
+   154.0,
+   34.0
+  ],
+  "frames": 1,
+  "note": "the whole word, letters laid as in the game",
+  "fbx": "fbx/title/title_armada.fbx"
+ },
+ {
+  "name": "title_paused",
+  "group": "title",
+  "png": "png/title/title_paused.png",
+  "px": [
+   225,
+   51
+  ],
+  "density": 2,
+  "game_px": [
+   112.5,
+   25.5
+  ],
+  "frames": 1,
+  "note": "the whole word, letters laid as in the game",
+  "fbx": "fbx/title/title_paused.fbx"
+ }
+]
