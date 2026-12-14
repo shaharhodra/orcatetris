@@ -215,7 +215,13 @@ public class GridPlacer : MonoBehaviour
         bool isClassicMode = AppManager.instance != null &&
                              AppManager.instance.CurrentGameMode == AppManager.GameMode.Classic;
 
-        if (scoreManager != null && isClassicMode)
+        if (scoreManager != null && isClassicMode && BlockArmadaFeatures.Scoring)
+        {
+            clearResult = board.ClearFullLinesDetailed();
+            bool cleared = clearResult.LinesCleared > 0 && board.IsBoardEmpty();
+            scoreManager.AddScore(scoreManager.BlockArmadaRules.ScoreMove(offsets.Length, clearResult.LinesCleared, cleared));
+        }
+        else if (scoreManager != null && isClassicMode)
         {
             scoreManager.AddScore(offsets.Length * scorePerPlacedCell);
             clearResult = board.ClearFullLinesDetailed();

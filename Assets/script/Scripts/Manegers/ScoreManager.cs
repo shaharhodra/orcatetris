@@ -13,6 +13,14 @@ public class ScoreManager : Singleton<ScoreManager>
 
     public const string HIGH_SCORE = "high_score";
     public const string PLAYER_DATA = "player_data";
+    // Block Armada scoring counts far fewer points, so it keeps its own best score and the
+    // old one stays as it was.
+    public const string HIGH_SCORE_BLOCK_ARMADA = "high_score_block_armada";
+
+    /// <summary>The Block Armada scoring rule and its streak (used only when its switch is on).</summary>
+    public BlockArmadaScoreRules BlockArmadaRules { get; } = new BlockArmadaScoreRules();
+
+    private static string HighScoreKey => BlockArmadaFeatures.Scoring ? HIGH_SCORE_BLOCK_ARMADA : HIGH_SCORE;
 
     [Header("Animated Score")]
     [Tooltip("Duration (seconds) to animate each score change from the current displayed value to the new target.")]
@@ -134,6 +142,7 @@ public class ScoreManager : Singleton<ScoreManager>
         Score = 0;
         targetScore = 0;
         lastAwardedThreshold = 0;
+        BlockArmadaRules.Reset();
         OnScoreUpdatedEvent?.Invoke(Score);
     }
 
@@ -188,14 +197,14 @@ public class ScoreManager : Singleton<ScoreManager>
 
     public void SaveUserScore(int score)
     {
-        PlayerPrefs.SetInt(HIGH_SCORE, score);
+        PlayerPrefs.SetInt(HighScoreKey, score);
         PlayerPrefs.Save();
     }
 
     public int GetUserHighScore()
     {
-        if (PlayerPrefs.HasKey(HIGH_SCORE))
-            return PlayerPrefs.GetInt(HIGH_SCORE);
+        if (PlayerPrefs.HasKey(HighScoreKey))
+            return PlayerPrefs.GetInt(HighScoreKey);
         else
             return 0;
     }

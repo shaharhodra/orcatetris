@@ -1,0 +1,44 @@
+using System;
+
+/// <summary>
+/// Block Armada's scoring rule, as in the HTML game. Used in Classic only, and only when
+/// <see cref="RemoteConfigKeys.BaScoring"/> is on; otherwise the old per-cell scoring applies.
+///
+///   placing a piece      1 point per cell
+///   clearing lines       10 x lines² x streak bonus, where the streak bonus grows by 0.5 for each
+///                        clearing move in a row, up to x3.5 (a streak of 6)
+///   clearing the board   50 more
+///
+/// A move that clears nothing ends the streak.
+/// </summary>
+public sealed class BlockArmadaScoreRules
+{
+    public const int PointsPerPlacedCell = 1;
+    public const int LineBase = 10;
+    public const double StreakStep = 0.5;
+    public const int MaxStreakSteps = 5;
+    public const int BoardClearBonus = 50;
+
+    /// <summary>Clearing moves in a row so far, this one included once scored.</summary>
+    public int Streak { get; private set; }
+
+    public void Reset() => Streak = 0;
+
+    /// <summary>Points for one move, and moves the streak along.</summary>
+    public int ScoreMove(int placedCells, int linesCleared, bool boardCleared)
+    {
+        int points = Math.Max(0, placedCells) * PointsPerPlacedCell;
+        if (linesCleared <= 0)
+        {
+            Streak = 0;
+            return points;
+        }
+
+        Streak++;
+        double streakBonus = 1 + Math.Min(Streak - 1, MaxStreakSteps) * StreakStep;
+        points += (int)Math.Round(LineBase * linesCleared * linesCleared * streakBonus, MidpointRounding.AwayFromZero);
+        if (boardCleared)
+            points += BoardClearBonus;
+        return points;
+    }
+}
