@@ -1,0 +1,56 @@
+using UnityEditor;
+using UnityEngine;
+
+// Tools > Block Armada > Features: force a Block Armada feature on in the editor,
+// for testing it without changing Remote Config. Builds never read these.
+public static class BlockArmadaFeatureMenu
+{
+    private const string Root = "Tools/Block Armada/Features/";
+
+    [MenuItem(Root + "Scoring")] private static void Scoring() => Toggle(RemoteConfigKeys.BaScoring);
+    [MenuItem(Root + "Scoring", true)] private static bool ScoringCheck() => Check(Root + "Scoring", RemoteConfigKeys.BaScoring);
+
+    [MenuItem(Root + "Special Tiles")] private static void Special() => Toggle(RemoteConfigKeys.BaSpecialTiles);
+    [MenuItem(Root + "Special Tiles", true)] private static bool SpecialCheck() => Check(Root + "Special Tiles", RemoteConfigKeys.BaSpecialTiles);
+
+    [MenuItem(Root + "Timer and Levels")] private static void Timer() => Toggle(RemoteConfigKeys.BaTimer);
+    [MenuItem(Root + "Timer and Levels", true)] private static bool TimerCheck() => Check(Root + "Timer and Levels", RemoteConfigKeys.BaTimer);
+
+    [MenuItem(Root + "Enemies")] private static void Enemies() => Toggle(RemoteConfigKeys.BaEnemies);
+    [MenuItem(Root + "Enemies", true)] private static bool EnemiesCheck() => Check(Root + "Enemies", RemoteConfigKeys.BaEnemies);
+
+    [MenuItem(Root + "Chest and Hold")] private static void Chest() => Toggle(RemoteConfigKeys.BaChestHold);
+    [MenuItem(Root + "Chest and Hold", true)] private static bool ChestCheck() => Check(Root + "Chest and Hold", RemoteConfigKeys.BaChestHold);
+
+    [MenuItem(Root + "Orca Strike")] private static void Orca() => Toggle(RemoteConfigKeys.BaOrca);
+    [MenuItem(Root + "Orca Strike", true)] private static bool OrcaCheck() => Check(Root + "Orca Strike", RemoteConfigKeys.BaOrca);
+
+    [MenuItem(Root + "Tutorial Cards")] private static void Tutorial() => Toggle(RemoteConfigKeys.BaTutorialCards);
+    [MenuItem(Root + "Tutorial Cards", true)] private static bool TutorialCheck() => Check(Root + "Tutorial Cards", RemoteConfigKeys.BaTutorialCards);
+
+    [MenuItem(Root + "Pause and End Screen")] private static void Pause() => Toggle(RemoteConfigKeys.BaPauseEndScreen);
+    [MenuItem(Root + "Pause and End Screen", true)] private static bool PauseCheck() => Check(Root + "Pause and End Screen", RemoteConfigKeys.BaPauseEndScreen);
+
+    [MenuItem(Root + "All On", false, 100)]
+    private static void AllOn() { foreach (var k in RemoteConfigKeys.BlockArmadaFeatureKeys) Set(k, true); }
+
+    [MenuItem(Root + "All Off", false, 101)]
+    private static void AllOff() { foreach (var k in RemoteConfigKeys.BlockArmadaFeatureKeys) Set(k, false); }
+
+    private static bool IsSet(string key) => PlayerPrefs.GetInt(BlockArmadaFeatures.OverridePrefKey(key), 0) == 1;
+
+    private static void Toggle(string key) => Set(key, !IsSet(key));
+
+    private static void Set(string key, bool on)
+    {
+        PlayerPrefs.SetInt(BlockArmadaFeatures.OverridePrefKey(key), on ? 1 : 0);
+        PlayerPrefs.Save();
+        Debug.Log($"[BlockArmada] {key} forced {(on ? "ON" : "off")} in the editor.");
+    }
+
+    private static bool Check(string path, string key)
+    {
+        Menu.SetChecked(path, IsSet(key));
+        return true;
+    }
+}

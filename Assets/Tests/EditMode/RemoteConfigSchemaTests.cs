@@ -119,6 +119,22 @@ namespace OrcaTetris.Adventure.Tests
             }
         }
 
+        /// <summary>
+        /// The Block Armada features must ship switched off: with an empty console, Classic has to
+        /// play exactly as it did before they were added.
+        /// </summary>
+        [Test]
+        public void BlockArmadaFeaturesDefaultToOff()
+        {
+            var defaults = Defaults;
+            Assert.IsNotEmpty(RemoteConfigKeys.BlockArmadaFeatureKeys);
+            foreach (var key in RemoteConfigKeys.BlockArmadaFeatureKeys)
+            {
+                Assert.IsTrue(defaults.TryGetValue(key, out var value), $"Schema is missing '{key}'.");
+                Assert.AreEqual(false, value, $"'{key}' must default to off so the shipped Classic is unchanged.");
+            }
+        }
+
         private static void AssertLong(Dictionary<string, object> defaults, string key, long expected)
         {
             Assert.IsTrue(defaults.TryGetValue(key, out var value), $"Schema is missing '{key}'.");

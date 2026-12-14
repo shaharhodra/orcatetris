@@ -92,6 +92,23 @@ public static class RemoteConfigKeys
     // whoever flipped it looking at the wrong logs.
     public const string DebugLogGridPlacer = "debug_log_grid_placer";
 
+    // ---- Block Armada features (Classic only) ------------------------------------------------
+    // One switch per feature brought over from Block Armada. Every one defaults to OFF, so with
+    // nothing set in the console Classic plays exactly as it always has; a feature reaches
+    // players only when its key is turned on. Adventure never reads these.
+    public const string BaScoring = "ba_scoring_enabled";            // lines², streak multiplier, board-clear bonus
+    public const string BaSpecialTiles = "ba_special_tiles_enabled"; // bomb, anchor, tide, starfish, hourglass, chains
+    public const string BaTimer = "ba_timer_enabled";                // the 60 s clock and levels
+    public const string BaEnemies = "ba_enemies_enabled";            // pirate cannon, chained gems, shark
+    public const string BaChestHold = "ba_chest_hold_enabled";       // treasure chest and the hold box
+    public const string BaOrca = "ba_orca_enabled";                  // ORCAAA letters and the orca strike
+    public const string BaTutorialCards = "ba_tutorial_cards_enabled";
+    public const string BaPauseEndScreen = "ba_pause_end_screen_enabled";
+
+    /// <summary>All Block Armada feature switches, in plan order.</summary>
+    public static readonly string[] BlockArmadaFeatureKeys =
+        { BaScoring, BaSpecialTiles, BaTimer, BaEnemies, BaChestHold, BaOrca, BaTutorialCards, BaPauseEndScreen };
+
     /// <summary>
     /// Registered with Firebase via <c>SetDefaultsAsync</c>. Also what every getter falls back to,
     /// so the game behaves identically whether the fetch succeeded, failed, or was throttled.
@@ -152,6 +169,16 @@ public static class RemoteConfigKeys
             // Operations
             { DebugLogShapeSelection, false },
             { DebugLogGridPlacer, false },
+
+            // Block Armada features — all off: the shipped Classic is unchanged until one is enabled.
+            { BaScoring, false },
+            { BaSpecialTiles, false },
+            { BaTimer, false },
+            { BaEnemies, false },
+            { BaChestHold, false },
+            { BaOrca, false },
+            { BaTutorialCards, false },
+            { BaPauseEndScreen, false },
         };
     }
 }
