@@ -132,6 +132,10 @@ public class BlockArmadaHud : MonoBehaviour
         if (BlockArmadaFeatures.Orca && r.scoreText != null)
             BuildOrca(r, decor);
 
+        // The Adventure popups get Block Armada's look (graphics only).
+        if (r.scoreText != null)
+            BlockArmadaPopupSkin.SkinAll(r.scoreText.font);
+
         // Pause and end screens (Classic, pause and end screen switch).
         if (BlockArmadaFeatures.PauseEndScreen && r.scoreText != null)
             gameObject.AddComponent<BlockArmadaEndScreen>().Init(CanvasRoot(r.scoreText.transform), r.scoreText.font);

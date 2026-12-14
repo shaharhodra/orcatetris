@@ -53,6 +53,55 @@ public static class BlockArmadaFeatureMenu
         return true;
     }
 
+    private static int popupPreview;
+
+    // Play mode only: shows the Adventure popups one after another (start, failed, complete, none)
+    // so their look can be checked without playing a level to its end. Shows them only; it runs
+    // none of their logic.
+    [MenuItem(Root + "Test: Preview Adventure Popups", false, 203)]
+    private static void PreviewAdventurePopups()
+    {
+        if (!Application.isPlaying)
+        {
+            Debug.Log("[BlockArmada] Enter Play mode in an Adventure level first.");
+            return;
+        }
+        System.Type[] types = { typeof(AdventureLevelStartPopup), typeof(AdventureLevelFailPopup), typeof(AdventureLevelCompletePopup) };
+        popupPreview = (popupPreview + 1) % (types.Length + 1);
+        for (int i = 0; i < types.Length; i++)
+        {
+            Object p = Object.FindFirstObjectByType(types[i], FindObjectsInactive.Include);
+            if (p == null) continue;
+            var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            var root = types[i].GetField("popupRoot", flags)?.GetValue(p) as GameObject;
+            var overlay = types[i].GetField("overlay", flags)?.GetValue(p) as UnityEngine.UI.Image;
+            var panel = types[i].GetField("popupPanel", flags)?.GetValue(p) as RectTransform;
+            bool show = popupPreview == i + 1;
+            if (root != null) root.SetActive(show);
+            if (panel != null)
+            {
+                panel.localScale = Vector3.one;
+                var cg = panel.GetComponent<CanvasGroup>();
+                if (cg != null) cg.alpha = 1f;
+            }
+            if (show && overlay != null)
+            {
+                overlay.gameObject.SetActive(true);
+                Color c = overlay.color;
+                c.a = 0.75f;
+                overlay.color = c;
+            }
+        }
+        if (popupPreview == 0)
+        {
+            var anyOverlay = Object.FindFirstObjectByType<AdventureLevelFailPopup>(FindObjectsInactive.Include);
+            var o = anyOverlay == null ? null : typeof(AdventureLevelFailPopup).GetField("overlay",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(anyOverlay) as UnityEngine.UI.Image;
+            if (o != null) o.gameObject.SetActive(false);
+        }
+        Debug.Log("[BlockArmada] Popup preview: " + (popupPreview == 0 ? "none" : types[popupPreview - 1].Name));
+    }
+
     [MenuItem(Root + "Test: Reset Tutorial Cards", false, 202)]
     private static void ResetTutorialCards()
     {
