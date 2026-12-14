@@ -35,6 +35,8 @@ namespace GameCloud
         public string UserId { get; private set; }
         public bool IsAnonymous { get; private set; } = true;
         public string Email { get; private set; }
+        /// <summary>True once the player clicked the link in the verification email (refresh with ReloadUserAsync).</summary>
+        public bool IsEmailVerified { get; private set; }
 
 #if FIREBASE_ENABLED
         FirebaseAuth auth;
@@ -132,6 +134,34 @@ namespace GameCloud
 #endif
         }
 
+        /// <summary>
+        /// Signs out of the email account and continues as a brand-new guest (the game stays playable).
+        /// The uid changes - caller must flush its cloud data BEFORE calling this and reset account-bound data after.
+        /// </summary>
+        public async Task<AuthResult> SignOutAsync()
+        {
+#if FIREBASE_ENABLED
+            if (auth == null) return AuthResult.Fail("not_ready");
+            try
+            {
+                auth.SignOut();
+                var user = (await auth.SignInAnonymouslyAsync()).User;
+                ApplyUser(user);
+                return AuthResult.Ok();
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[Firebase] SignOut failed: " + e.Message);
+                ApplyUser(auth.CurrentUser);
+                IsReady = auth.CurrentUser != null;
+                return AuthResult.Fail(DescribeError(e));
+            }
+#else
+            await Task.Yield();
+            return AuthResult.Fail("offline");
+#endif
+        }
+
         public async Task<AuthResult> SendPasswordResetAsync(string email)
         {
 #if FIREBASE_ENABLED
@@ -152,12 +182,60 @@ namespace GameCloud
 #endif
         }
 
+        /// <summary>
+        /// Emails the signed-in player a link that confirms the address is theirs (text/language: Firebase console >
+        /// Authentication > Templates). Firebase throttles repeated sends ("TooManyRequests").
+        /// </summary>
+        public async Task<AuthResult> SendEmailVerificationAsync()
+        {
+#if FIREBASE_ENABLED
+            var user = auth?.CurrentUser;
+            if (user == null || user.IsAnonymous || string.IsNullOrEmpty(user.Email)) return AuthResult.Fail("not_signed_in");
+            try
+            {
+                await user.SendEmailVerificationAsync();
+                return AuthResult.Ok();
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[Firebase] Verification email failed: " + e.Message);
+                return AuthResult.Fail(DescribeError(e));
+            }
+#else
+            await Task.Yield();
+            return AuthResult.Fail("offline");
+#endif
+        }
+
+        /// <summary>Re-reads the user from Firebase so IsEmailVerified catches a link clicked meanwhile. Returns IsEmailVerified.</summary>
+        public async Task<bool> ReloadUserAsync()
+        {
+#if FIREBASE_ENABLED
+            var user = auth?.CurrentUser;
+            if (user == null) return false;
+            try
+            {
+                await user.ReloadAsync();
+                ApplyUser(auth.CurrentUser);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[Firebase] Reload user failed: " + e.Message);
+            }
+            return IsEmailVerified;
+#else
+            await Task.Yield();
+            return false;
+#endif
+        }
+
 #if FIREBASE_ENABLED
         void ApplyUser(FirebaseUser user)
         {
             UserId = user?.UserId;
             IsAnonymous = user == null || user.IsAnonymous;
             Email = user?.Email;
+            IsEmailVerified = user != null && !user.IsAnonymous && user.IsEmailVerified;
         }
 
         static string DescribeError(Exception e)

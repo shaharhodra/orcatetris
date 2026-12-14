@@ -41,7 +41,9 @@ public class PlayerManeger : Singleton<PlayerManeger>
     public class PlayerProgressData
     {
         public int HighestUnlockedLevel;
-        public int Coins;
+        public int Coins; // this device's view of the series-wide wallet (GameCloud.SharedWallet)
+        public long WalletPending; // coins earned/spent here, not yet applied to the cloud wallet
+        public string WalletAccount = ""; // Firebase uid the coins belong to; empty until the first wallet sync
         public int DisplayLevel; // visual-only level shown to player, not tied to JSON index
         public string LastBonusDate; // yyyy-MM-dd of last daily bonus grant
         public string LastLoginStreakDate; // yyyy-MM-dd of the last daily-login streak check-in
@@ -185,7 +187,7 @@ public class PlayerManeger : Singleton<PlayerManeger>
         if (PlayerProgress == null || amount <= 0)
             return;
 
-        PlayerProgress.Coins += amount;
+        GameCloud.WalletLedger.Earn(Wallet, amount);
         SavePlayerProgress();
         OnCoinsUpdatedEvent?.Invoke(PlayerProgress.Coins);
 
@@ -195,6 +197,26 @@ public class PlayerManeger : Singleton<PlayerManeger>
         AnalyticsManager.instance?.SendEvent(
             AnalyticsManager.AnalyticsEvent.CoinsEarned.ToString(),
             AnalyticsManager.AnalyticsParam.Of("Amount", amount));
+    }
+
+    /// <summary>The coin fields of the progress file, as the series-wide wallet (GameCloud.SharedWallet) sees them.</summary>
+    public GameCloud.IWalletStore Wallet => _wallet ??= new WalletFields(this);
+    private WalletFields _wallet;
+
+    private sealed class WalletFields : GameCloud.IWalletStore
+    {
+        private readonly PlayerManeger owner;
+        public WalletFields(PlayerManeger owner) { this.owner = owner; }
+        public long Balance { get => owner.PlayerProgress.Coins; set => owner.PlayerProgress.Coins = (int)Math.Clamp(value, 0, int.MaxValue); }
+        public long Pending { get => owner.PlayerProgress.WalletPending; set => owner.PlayerProgress.WalletPending = value; }
+        public string AccountId { get => owner.PlayerProgress.WalletAccount; set => owner.PlayerProgress.WalletAccount = value ?? ""; }
+    }
+
+    /// <summary>Called after the shared wallet synced (the balance may include coins earned in other games).</summary>
+    public void OnWalletSynced()
+    {
+        SavePlayerProgress();
+        OnCoinsUpdatedEvent?.Invoke(PlayerProgress.Coins);
     }
 
     public void SavePlayerProgress()

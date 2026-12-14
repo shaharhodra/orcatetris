@@ -33,6 +33,10 @@ public class LoginPopupController : MonoBehaviour
     static LoginPopupController instance;
     CanvasGroup group;
     bool closing;
+    TMP_Text signUpLabel, signInLabel, emailPlaceholder;
+    TMP_InputField.ContentType emailContentType;
+    int emailLimit;
+    string emailHint;
 
     public static void Show()
     {
@@ -56,8 +60,15 @@ public class LoginPopupController : MonoBehaviour
     {
         group = GetComponent<CanvasGroup>();
         group.alpha = 0f;
-        signUpButton.onClick.AddListener(() => _ = OnSignUpClicked());
-        signInButton.onClick.AddListener(() => _ = OnSignInClicked());
+        // Signed in, the same two buttons become SAVE NAME / LOG OUT and the email field edits the player name.
+        signUpButton.onClick.AddListener(() => { if (AccountManager.IsAnonymousAccount) _ = OnSignUpClicked(); else _ = OnSaveNameClicked(); });
+        signInButton.onClick.AddListener(() => { if (AccountManager.IsAnonymousAccount) _ = OnSignInClicked(); else _ = OnSignOutClicked(); });
+        signUpLabel = signUpButton.GetComponentInChildren<TMP_Text>(true);
+        signInLabel = signInButton.GetComponentInChildren<TMP_Text>(true);
+        emailPlaceholder = emailInput.placeholder as TMP_Text;
+        emailHint = emailPlaceholder != null ? emailPlaceholder.text : "Email";
+        emailContentType = emailInput.contentType;
+        emailLimit = emailInput.characterLimit;
         closeButton.onClick.AddListener(Close);
     }
 
@@ -112,10 +123,14 @@ public class LoginPopupController : MonoBehaviour
         bool signedIn = !AccountManager.IsAnonymousAccount;
 
         titleLabel.text = signedIn ? "Account" : "Save Your Progress";
-        emailInput.gameObject.SetActive(!signedIn);
         passwordInput.gameObject.SetActive(!signedIn);
-        signUpButton.gameObject.SetActive(!signedIn);
-        signInButton.gameObject.SetActive(!signedIn);
+        if (signUpLabel != null) signUpLabel.text = signedIn ? "Save Name" : "Sign Up";
+        if (signInLabel != null) signInLabel.text = signedIn ? "Log Out" : "Log In";
+        emailInput.contentType = signedIn ? TMP_InputField.ContentType.Standard : emailContentType;
+        emailInput.characterLimit = signedIn ? AccountNames.MaxNameLength : emailLimit;
+        if (emailPlaceholder != null) emailPlaceholder.text = signedIn ? "Player name" : emailHint;
+        emailInput.text = signedIn ? AccountBadge.CurrentName : "";
+        emailInput.ForceLabelUpdate();
         closeLabel.text = signedIn ? "Close" : "Continue as Guest";
 
         if (signedIn)
@@ -157,6 +172,38 @@ public class LoginPopupController : MonoBehaviour
         if (result.Success) RefreshMode();
     }
 
+    async Task OnSaveNameClicked()
+    {
+        if (!AccountNames.IsValidName(emailInput.text, out var name, out var invalid)) { statusLabel.text = invalid; return; }
+
+        SetBusy(true);
+        statusLabel.text = "Saving name...";
+        string error = await AccountManager.RenameAsync(name);
+        SetBusy(false);
+
+        statusLabel.text = error ?? "Name saved - it shows in every game.";
+        if (error == null) emailInput.text = name;
+    }
+
+    async Task OnSignOutClicked()
+    {
+        SetBusy(true);
+        statusLabel.text = "Logging out...";
+        var result = await AccountManager.SignOutAsync();
+        SetBusy(false);
+
+        if (result.Success)
+        {
+            passwordInput.text = "";
+            RefreshMode();
+            statusLabel.text = "Logged out. You're playing as a guest.";
+        }
+        else
+        {
+            statusLabel.text = Describe(result.Error);
+        }
+    }
+
     static string Validate(string email, string password)
     {
         if (string.IsNullOrEmpty(email) || !email.Contains("@")) return "Enter a valid email.";
@@ -173,6 +220,7 @@ public class LoginPopupController : MonoBehaviour
             case "wrong_password": return "Wrong password.";
             case "user_not_found": return "No account with that email.";
             case "invalid_email": return "That doesn't look like a valid email.";
+            case "coins_unsynced": return "Connect to the internet first so your coins are saved.";
             case "offline": return "Cloud sign-in isn't set up yet.";
             case "not_ready": return "Not connected yet - try again in a moment.";
             default: return "Something went wrong. Please try again.";

@@ -13,7 +13,7 @@ namespace GameCloud
     /// One instance per game, each with its own gameId and its own save-data type TData (anything
     /// JsonUtility can serialize). Namespaced under a per-game subcollection - rather than directly
     /// on users/{uid} - so other games sharing the same Firebase project/account don't overwrite
-    /// each other's save. See SharedProfileService for the one document that IS shared by design.
+    /// each other's save. See SharedWallet for the one value that IS shared by design (users/{uid}.walletCoins).
     /// </summary>
     public class CloudSaveService<TData>
     {
