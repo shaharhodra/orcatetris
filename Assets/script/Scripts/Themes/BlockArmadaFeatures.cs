@@ -16,6 +16,7 @@ public static class BlockArmadaFeatures
     public static bool Orca => IsOn(RemoteConfigKeys.BaOrca);
     public static bool TutorialCards => IsOn(RemoteConfigKeys.BaTutorialCards);
     public static bool PauseEndScreen => IsOn(RemoteConfigKeys.BaPauseEndScreen);
+    public static bool Alerts => IsOn(RemoteConfigKeys.BaAlerts);
 
     public static bool InClassic =>
         AppManager.instance != null && AppManager.instance.CurrentGameMode == AppManager.GameMode.Classic;

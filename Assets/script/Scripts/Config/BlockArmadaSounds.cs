@@ -72,6 +72,12 @@ public static class BlockArmadaSounds
         { "sharkArrive", new[] { T(110, 220, .25f, Saw, .1f), T(220, 110, .25f, Saw, .08f, .2f) } },
         { "sharkBite", new[] { T(150, 40, .4f, Saw, .18f), T(80, 40, .35f, Sq, .1f, .04f), T(1800, 200, .08f, Sq, .04f) } },
 
+        // Alert banners (the others use "hurry", "pirates" and "wave").
+        { "alertShark", new[] { T(520, 520, .11f, Saw, .05f), T(390, 390, .11f, Saw, .05f, .13f), T(520, 520, .11f, Saw, .05f, .26f),
+            T(390, 390, .11f, Saw, .05f, .39f), T(520, 520, .11f, Saw, .05f, .52f), T(390, 390, .11f, Saw, .05f, .65f) } },
+        { "alertFull", new[] { T(300, 240, .14f, Sq, .05f), T(300, 220, .18f, Sq, .05f, .18f) } },
+        { "alertSafe", new[] { T(523, 523, .08f, Tri, .07f), T(659, 659, .08f, Tri, .07f, .08f), T(784, 784, .14f, Tri, .07f, .16f) } },
+
         // The clock.
         { "tick", new[] { T(980, 980, .03f, Sq, .03f) } },
         { "tickLast", new[] { T(980, 980, .03f, Sq, .03f), T(660, 660, .08f, Sq, .05f) } },

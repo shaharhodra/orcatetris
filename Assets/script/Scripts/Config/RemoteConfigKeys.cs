@@ -104,10 +104,11 @@ public static class RemoteConfigKeys
     public const string BaOrca = "ba_orca_enabled";                  // ORCAAA letters and the orca strike
     public const string BaTutorialCards = "ba_tutorial_cards_enabled";
     public const string BaPauseEndScreen = "ba_pause_end_screen_enabled";
+    public const string BaAlerts = "ba_alerts_enabled";              // alert banners: CLOSING IN!, CLOSE CALL!, ORCA IS HERE!
 
     /// <summary>All Block Armada feature switches, in plan order.</summary>
     public static readonly string[] BlockArmadaFeatureKeys =
-        { BaScoring, BaSpecialTiles, BaTimer, BaEnemies, BaChestHold, BaOrca, BaTutorialCards, BaPauseEndScreen };
+        { BaScoring, BaSpecialTiles, BaTimer, BaEnemies, BaChestHold, BaOrca, BaTutorialCards, BaPauseEndScreen, BaAlerts };
 
     /// <summary>
     /// Registered with Firebase via <c>SetDefaultsAsync</c>. Also what every getter falls back to,
@@ -179,6 +180,7 @@ public static class RemoteConfigKeys
             { BaOrca, false },
             { BaTutorialCards, false },
             { BaPauseEndScreen, false },
+            { BaAlerts, false },
         };
     }
 }

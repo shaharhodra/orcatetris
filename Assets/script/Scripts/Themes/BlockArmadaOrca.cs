@@ -19,6 +19,8 @@ public class BlockArmadaOrca : MonoBehaviour
     public int Collected { get; private set; }
     public bool Ready { get; private set; }
     public bool Used { get; private set; }
+    /// <summary>The ORC plaque is up (letters found, orca not here yet).</summary>
+    public bool PlaqueShowing => plaque != null && plaque.gameObject.activeSelf;
 
     private RectTransform root, plaque, button, hint;
     private TMP_FontAsset font;
@@ -197,7 +199,8 @@ public class BlockArmadaOrca : MonoBehaviour
         button.localScale = Vector3.zero;
         button.DOKill();
         button.DOScale(1f, 0.35f).SetEase(Ease.OutBack).SetLink(button.gameObject);
-        BlockArmadaFx.Banner(root, font, "ORCA IS HERE!", new Color(1f, 0.42f, 0.42f));
+        if (!BlockArmadaAlerts.Raise(BlockArmadaAlertRules.Kind.Orca))
+            BlockArmadaFx.Banner(root, font, "ORCA IS HERE!", new Color(1f, 0.42f, 0.42f));
         BlockArmadaTutorial.Teach(BlockArmadaTutorialRules.Orca);
         BlockArmadaSound.Play("orcaArrive");
     }

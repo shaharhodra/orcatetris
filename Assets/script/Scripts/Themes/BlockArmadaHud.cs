@@ -148,6 +148,10 @@ public class BlockArmadaHud : MonoBehaviour
         if (BlockArmadaFeatures.TutorialCards && r.scoreText != null)
             gameObject.AddComponent<BlockArmadaTutorial>().Init(CanvasRoot(r.scoreText.transform), r.scoreText.font);
 
+        // Alert banners (Classic, alert banners switch): CLOSING IN!, CLOSE CALL!, ORCA IS HERE!.
+        if (BlockArmadaFeatures.Alerts && r.scoreText != null)
+            gameObject.AddComponent<BlockArmadaAlerts>().Init(CanvasRoot(r.scoreText.transform), r.scoreText.font);
+
         // Treasure chest and save box (Classic, chest and hold switch).
         if (BlockArmadaFeatures.ChestHold)
             gameObject.AddComponent<BlockArmadaHold>().Init(r.scoreText != null ? r.scoreText.font : null);

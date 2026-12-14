@@ -31,6 +31,9 @@ public static class BlockArmadaFeatureMenu
     [MenuItem(Root + "Pause and End Screen")] private static void Pause() => Toggle(RemoteConfigKeys.BaPauseEndScreen);
     [MenuItem(Root + "Pause and End Screen", true)] private static bool PauseCheck() => Check(Root + "Pause and End Screen", RemoteConfigKeys.BaPauseEndScreen);
 
+    [MenuItem(Root + "Alert Banners")] private static void Alerts() => Toggle(RemoteConfigKeys.BaAlerts);
+    [MenuItem(Root + "Alert Banners", true)] private static bool AlertsCheck() => Check(Root + "Alert Banners", RemoteConfigKeys.BaAlerts);
+
     [MenuItem(Root + "All On", false, 100)]
     private static void AllOn() { foreach (var k in RemoteConfigKeys.BlockArmadaFeatureKeys) Set(k, true); }
 
