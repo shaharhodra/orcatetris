@@ -16,6 +16,19 @@ public class Shape : MonoBehaviour
     // the prefab asset itself, so every fresh instance starts false.
     [System.NonSerialized] public bool IsGiftShape;
 
+    // Which of a theme's blockSpriteVariants this shape's blocks use (one colour per piece).
+    // Picked once per instance, the first time a block asks.
+    [System.NonSerialized] private int colorVariant = -1;
+    public int ColorVariant
+    {
+        get
+        {
+            if (colorVariant < 0)
+                colorVariant = Random.Range(0, 1000);
+            return colorVariant;
+        }
+    }
+
     private void Reset()
     {
         EnsureRigidbody2D();

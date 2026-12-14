@@ -11868,6 +11868,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 51d80da1238248d4eb3003832def9879, type: 2}
   - {fileID: 11400000, guid: e7000dda758685887865fa5cf57177b9, type: 2}
   - {fileID: 11400000, guid: 8db7ab4cf542cff2b404de129f259926, type: 2}
+  useBlockArmadaThemes: 1
+  blockArmadaDefaultTheme: {fileID: 11400000, guid: 7daaad4d0b714e4b96253c554375ea59, type: 2}
+  blockArmadaThemes:
+  - {fileID: 11400000, guid: 06340232b45d4eddbe5e5065e8808274, type: 2}
+  - {fileID: 11400000, guid: 31d590448b764710a2e62afe6aff45a0, type: 2}
+  - {fileID: 11400000, guid: 008dd0a07f474361b3b1e669aa842e10, type: 2}
+  - {fileID: 11400000, guid: 8b58a0aaf62042ef9607930bdd992331, type: 2}
+  - {fileID: 11400000, guid: 2b072b7413424cdbb631a2d7ea3476f8, type: 2}
+  - {fileID: 11400000, guid: 7daaad4d0b714e4b96253c554375ea59, type: 2}
   mainCamera: {fileID: 1560363972}
   backgroundRenderer: {fileID: 0}
   backgroundImage: {fileID: 1173293943}

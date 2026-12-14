@@ -21,6 +21,18 @@ public class ThemeData : ScriptableObject
     public Sprite blockSprite;           // ספרייט לבלוקי הצורות
     public Color blockColor = Color.white;
 
+    [Header("Block Sprite Variants (optional)")]
+    [Tooltip("If not empty, each shape picks one of these at random and all its blocks use it (e.g. one gem colour per piece). Overrides blockSprite. Leave empty to use blockSprite for every block.")]
+    public Sprite[] blockSpriteVariants;
+
+    [Header("Sprite Size (optional)")]
+    [Tooltip("Scale theme sprites so they take the same space as the prefab's own sprite, whatever their pixel size or Pixels Per Unit. Off = sprites are used at their own size, as before.")]
+    public bool matchOriginalSpriteSize = false;
+    [Tooltip("With matchOriginalSpriteSize: extra scale for blocks (1 = exactly the original block's size).")]
+    public float blockSizeMultiplier = 1f;
+    [Tooltip("With matchOriginalSpriteSize: extra scale for empty grid cells (1 = exactly the original cell's size).")]
+    public float gridCellSizeMultiplier = 1f;
+
     [Header("Placed Square")]
     [Tooltip("צבע הקוביות שנשארות על הגריד אחרי הנחה. אם אלפא=0, ישתמש ב-blockColor")]
     public Color squareColor = Color.white;

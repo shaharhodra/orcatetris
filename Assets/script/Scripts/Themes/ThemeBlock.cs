@@ -57,6 +57,57 @@ public class ThemeBlock : MonoBehaviour
         ApplyTheme(theme, instant);
     }
 
+    // One colour per piece: taken from the parent Shape while the block still sits in it,
+    // and kept after the block is moved onto the board.
+    private int variantSeed = -1;
+
+    // The scale factor this component last applied on top of the block's own scale, so it can
+    // be swapped for another without disturbing the scale that the tray, drag and placement
+    // code (and re-parenting) give the block. 1 = untouched, which is all old themes ever use.
+    private float appliedSizeFactor = 1f;
+
+    private Sprite PickThemeSprite(ThemeData theme)
+    {
+        var variants = theme.blockSpriteVariants;
+        if (variants != null && variants.Length > 0)
+        {
+            if (variantSeed < 0)
+            {
+                // A copy of a themed block (e.g. the drag ghost) keeps the colour it was copied with.
+                int already = System.Array.IndexOf(variants, sr.sprite);
+                if (already >= 0)
+                    variantSeed = already;
+            }
+            if (variantSeed < 0)
+            {
+                var shape = GetComponentInParent<Shape>();
+                variantSeed = shape != null ? shape.ColorVariant : Random.Range(0, 1000);
+            }
+            var pick = variants[variantSeed % variants.Length];
+            if (pick != null)
+                return pick;
+        }
+        return theme.blockSprite;
+    }
+
+    private void ApplySizeFactor(ThemeData theme)
+    {
+        float factor = 1f;
+        if (theme.matchOriginalSpriteSize && originalSprite != null && sr.sprite != null)
+        {
+            float from = Mathf.Max(sr.sprite.bounds.size.x, sr.sprite.bounds.size.y);
+            float to = Mathf.Max(originalSprite.bounds.size.x, originalSprite.bounds.size.y);
+            if (from > 0.0001f)
+                factor = to / from * Mathf.Max(0.01f, theme.blockSizeMultiplier);
+        }
+
+        if (Mathf.Approximately(factor, appliedSizeFactor))
+            return;
+
+        transform.localScale *= factor / appliedSizeFactor;
+        appliedSizeFactor = factor;
+    }
+
     private void ApplyTheme(ThemeData theme, bool instant)
     {
         if (sr == null || theme == null)
@@ -69,9 +120,10 @@ public class ThemeBlock : MonoBehaviour
             originalScale  = transform.localScale;
         }
 
-        if (theme.blockSprite != null)
+        Sprite themeSprite = PickThemeSprite(theme);
+        if (themeSprite != null)
         {
-            sr.sprite = theme.blockSprite;
+            sr.sprite = themeSprite;
         }
         else
         {
@@ -79,6 +131,8 @@ public class ThemeBlock : MonoBehaviour
             if (originalSprite != null)
                 sr.sprite = originalSprite;
         }
+
+        ApplySizeFactor(theme);
 
         // Choose color based on whether this block is placed on grid or still in shape tray
         Color targetColor = theme.blockColor;

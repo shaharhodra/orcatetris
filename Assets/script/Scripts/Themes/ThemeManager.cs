@@ -16,6 +16,17 @@ public class ThemeManager : MonoBehaviour
     [SerializeField] private ThemeData defaultTheme;
     [SerializeField] private ThemeData[] themes;
 
+    [Header("Block Armada Art")]
+    [Tooltip("On: the game uses the Block Armada themes below. Off: the original themes above, exactly as before.")]
+    [SerializeField] private bool useBlockArmadaThemes = false;
+    [SerializeField] private ThemeData blockArmadaDefaultTheme;
+    [Tooltip("The sea waves, in order. A full board clear moves to the next one, like the original themes.")]
+    [SerializeField] private ThemeData[] blockArmadaThemes;
+
+    private bool UsingBlockArmada => useBlockArmadaThemes && blockArmadaDefaultTheme != null;
+    private ThemeData ActiveDefault => UsingBlockArmada ? blockArmadaDefaultTheme : defaultTheme;
+    private ThemeData[] ActiveThemes => UsingBlockArmada ? blockArmadaThemes : themes;
+
     [Header("Scene References")]
     [SerializeField] private Camera mainCamera;
     [SerializeField] private SpriteRenderer backgroundRenderer;
@@ -48,7 +59,7 @@ public class ThemeManager : MonoBehaviour
         if (mainCamera == null)
             mainCamera = Camera.main;
 
-        ApplyTheme(defaultTheme, instant: true);
+        ApplyTheme(ActiveDefault, instant: true);
 
         if (GameManager.instance != null)
             GameManager.instance.OnLevelRestartedEvent += HandleOnLevelRestartedEvent;
@@ -66,7 +77,7 @@ public class ThemeManager : MonoBehaviour
     private void HandleOnLevelRestartedEvent(LevelData levelData)
     {
         currentThemeIndex = -1;
-        ApplyTheme(defaultTheme, instant: true);
+        ApplyTheme(ActiveDefault, instant: true);
     }
 
     // ===== Public API =====
@@ -80,7 +91,7 @@ public class ThemeManager : MonoBehaviour
         foreach (var cell in gridCells)
         {
             if (currentTheme.gridCellSprite != null)
-                cell.ApplyTheme(currentTheme.gridCellSprite, currentTheme.gridCellEmptyColor);
+                cell.ApplyTheme(currentTheme.gridCellSprite, currentTheme.gridCellEmptyColor, currentTheme.matchOriginalSpriteSize, currentTheme.gridCellSizeMultiplier);
             else
                 cell.ApplyThemeColor(currentTheme.gridCellEmptyColor);
 
@@ -103,10 +114,10 @@ public class ThemeManager : MonoBehaviour
         AnalyticsManager.instance?.SendEvent(
             AnalyticsManager.AnalyticsEvent.BoardCleared.ToString());
 
-        if (themes == null || themes.Length == 0)
+        if (ActiveThemes == null || ActiveThemes.Length == 0)
             return;
 
-        int nextIndex = (currentThemeIndex + 1) % themes.Length;
+        int nextIndex = (currentThemeIndex + 1) % ActiveThemes.Length;
         SwitchToTheme(nextIndex);
     }
 
@@ -133,20 +144,20 @@ public class ThemeManager : MonoBehaviour
 
     public void SwitchToTheme(int index)
     {
-        if (themes == null || index < 0 || index >= themes.Length)
+        if (ActiveThemes == null || index < 0 || index >= ActiveThemes.Length)
             return;
 
         if (currentThemeIndex == index)
             return;
 
         currentThemeIndex = index;
-        ApplyTheme(themes[index], instant: false);
+        ApplyTheme(ActiveThemes[index], instant: false);
     }
 
     public void ResetToDefault()
     {
         currentThemeIndex = -1;
-        ApplyTheme(defaultTheme, instant: false);
+        ApplyTheme(ActiveDefault, instant: false);
     }
 
     // ===== Internal =====
@@ -208,7 +219,7 @@ public class ThemeManager : MonoBehaviour
                 Color targetColor = isOccupied ? theme.gridCellOccupiedColor : theme.gridCellEmptyColor;
                 
                 if (theme.gridCellSprite != null)
-                    cell.ApplyTheme(theme.gridCellSprite, targetColor);
+                    cell.ApplyTheme(theme.gridCellSprite, targetColor, theme.matchOriginalSpriteSize, theme.gridCellSizeMultiplier);
                 else
                     cell.ApplyThemeColor(targetColor);
 

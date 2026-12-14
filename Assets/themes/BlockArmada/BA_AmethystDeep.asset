@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7ff8ef8ce62fbb4898f6e856d1aed5d, type: 3}
+  m_Name: BA_AmethystDeep
+  m_EditorClassIdentifier: Assembly-CSharp::ThemeData
+  themeName: Amethyst Deep
+  cameraBackgroundColor: {r: 0.023529412, g: 0.078431375, b: 0.16470589, a: 1}
+  backgroundSprite: {fileID: 21300000, guid: dac3400adc57c5b499d5a1cfc92efd21, type: 3}
+  backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+  gridCellEmptyColor: {r: 1, g: 1, b: 1, a: 1}
+  gridCellOccupiedColor: {r: 1, g: 1, b: 1, a: 0}
+  blockSprite: {fileID: 21300000, guid: f580db6bff2737e4498bfa66d50296a9, type: 3}
+  blockColor: {r: 1, g: 1, b: 1, a: 1}
+  blockSpriteVariants: []
+  matchOriginalSpriteSize: 1
+  blockSizeMultiplier: 1
+  gridCellSizeMultiplier: 1
+  squareColor: {r: 1, g: 1, b: 1, a: 1}
+  gridCellSprite: {fileID: 21300000, guid: a96fb1eea96b16a4581c67f0a1bde6d9, type: 3}
+  previewClearParticlePrefab: {fileID: 4715996153622213367, guid: ae20b07969868bc489a9bf8ee9ce4697, type: 3}
+  boardClearedParticlePrefab: {fileID: 2602148595556023593, guid: 69aa07138c2339f478fe967c385e636b, type: 3}
+  gridGlowParticlePrefab: {fileID: 2455477053302891842, guid: 10e4756b30b4d404bb8933337713fccc, type: 3}
+  uiPrimaryColor: {r: 1, g: 0, b: 0, a: 0}
+  uiSecondaryColor: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+  transitionDuration: 1.5
