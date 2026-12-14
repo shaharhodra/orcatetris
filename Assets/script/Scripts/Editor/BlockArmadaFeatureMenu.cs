@@ -53,6 +53,22 @@ public static class BlockArmadaFeatureMenu
         return true;
     }
 
+    [MenuItem(Root + "Test: Enemies Early", false, 201)]
+    private static void EnemiesEarly()
+    {
+        bool on = PlayerPrefs.GetInt(BlockArmadaEnemies.TestEarlyPref, 0) != 1;
+        PlayerPrefs.SetInt(BlockArmadaEnemies.TestEarlyPref, on ? 1 : 0);
+        PlayerPrefs.Save();
+        Debug.Log($"[BlockArmada] Enemies early (test): {(on ? "ON" : "off")}");
+    }
+
+    [MenuItem(Root + "Test: Enemies Early", true)]
+    private static bool EnemiesEarlyCheck()
+    {
+        Menu.SetChecked(Root + "Test: Enemies Early", PlayerPrefs.GetInt(BlockArmadaEnemies.TestEarlyPref, 0) == 1);
+        return true;
+    }
+
     private static bool IsSet(string key) => PlayerPrefs.GetInt(BlockArmadaFeatures.OverridePrefKey(key), 0) == 1;
 
     private static void Toggle(string key) => Set(key, !IsSet(key));

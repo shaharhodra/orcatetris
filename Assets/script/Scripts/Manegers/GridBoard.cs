@@ -609,6 +609,44 @@ public class GridBoard : MonoBehaviour
         }
     }
 
+    // ===== Block Armada enemies (Classic, enemies switch on) =====
+
+    /// <summary>Raised when a chained gem's chain breaks instead of the gem clearing.</summary>
+    public event System.Action<Vector2Int> OnChainBroken;
+
+    public GameObject GetPlacedBlock(Vector2Int cell)
+    {
+        if (placedBlocks == null || !IsInside(cell)) return null;
+        return placedBlocks[cell.x, cell.y];
+    }
+
+    /// <summary>Puts a plain block on an empty cell (a cannonball that landed), like a pre-filled block.</summary>
+    public GameObject PlaceEnemyBlock(Vector2Int cell)
+    {
+        if (initialBlockPrefab == null || placedBlocks == null || !IsInside(cell) || IsOccupied(cell))
+            return null;
+        SetOccupied(cell, true);
+        var blockObj = Instantiate(initialBlockPrefab, GridToWorld(cell), Quaternion.identity, transform);
+        blockObj.name = $"BA_EnemyBlock_{cell.x}_{cell.y}";
+        var blockRenderer = blockObj.GetComponent<SpriteRenderer>();
+        if (blockRenderer != null)
+            blockRenderer.sortingOrder = 2;
+        placedBlocks[cell.x, cell.y] = blockObj;
+        var themeBlock = blockObj.GetComponent<ThemeBlock>();
+        if (themeBlock != null)
+            themeBlock.MarkAsPlaced();
+        return blockObj;
+    }
+
+    /// <summary>Takes one block off the board (a shark bite), with the usual clear animation.</summary>
+    public void RemoveBlock(Vector2Int cell)
+    {
+        if (cells == null || !IsInside(cell)) return;
+        if (cells[cell.x, cell.y] != null)
+            cells[cell.x, cell.y].SetOccupied(false);
+        DestroyCellContents(cell.x, cell.y);
+    }
+
     public void SetPlacedBlock(Vector2Int cell, GameObject block)
     {
         if (placedBlocks == null)
@@ -880,6 +918,25 @@ public class GridBoard : MonoBehaviour
                 for (int y = 0; y < height; y++)
                     specials[x, y] = BlockArmadaSpecialBlock.Of(placedBlocks[x, y]);
             starsFired = BlockArmadaSpecialRules.Expand(specials, shouldClear, out hourglassesFired);
+        }
+
+        // Block Armada chained gems (enemies switch): the chain takes the hit, the gem stays.
+        if (placedBlocks != null)
+        {
+            bool[,] chained = null;
+            for (int x = 0; x < width; x++)
+                for (int y = 0; y < height; y++)
+                    if (BlockArmadaChain.IsChained(placedBlocks[x, y]))
+                    {
+                        if (chained == null) chained = new bool[width, height];
+                        chained[x, y] = true;
+                    }
+            if (chained != null)
+                foreach (var (cx, cy) in BlockArmadaEnemyRules.ApplyChains(shouldClear, chained))
+                {
+                    BlockArmadaChain.Break(placedBlocks[cx, cy]);
+                    OnChainBroken?.Invoke(new Vector2Int(cx, cy));
+                }
         }
 
         int cleared = 0;

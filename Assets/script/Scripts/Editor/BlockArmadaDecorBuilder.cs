@@ -76,6 +76,9 @@ public static class BlockArmadaDecorBuilder
         decor.specialTide = LoadFrames(specials, "special_tide", 16);
         decor.specialStar = LoadFrames(specials, "special_starfish", 16);
         decor.specialHourglass = LoadFrames(specials, "special_hourglass", 16);
+        decor.specialShark = LoadFrames(specials, "special_shark", 16);
+        decor.specialCannonShot = LoadFrames(specials, "special_cannon_shot", 16);
+        decor.chainOverlay = LoadSprite(Png + "board/chain_overlay.png");
 
         if (EditorJsonUtility.ToJson(decor) == before) return;
         EditorUtility.SetDirty(decor);

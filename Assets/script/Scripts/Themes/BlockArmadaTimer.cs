@@ -29,6 +29,28 @@ public class BlockArmadaTimer : MonoBehaviour
     private static readonly Color Warning = new Color(1f, 0.85f, 0.35f, 1f);
     private static readonly Color Danger = new Color(1f, 0.4f, 0.4f, 1f);
 
+    /// <summary>The clock of the game being played, if the timer is on.</summary>
+    public static BlockArmadaTimer Current { get; private set; }
+    public BlockArmadaClock Clock => clock;
+    /// <summary>The clock is running: not out of time and no popup up.</summary>
+    public bool Running => !over && !Paused();
+
+    /// <summary>Takes time off (a shark bite), shaking the bar red.</summary>
+    public void TakeTime(float seconds)
+    {
+        if (over) return;
+        clock.Take(seconds);
+        ShowClock();
+        if (barFill != null)
+        {
+            barFill.transform.DOKill(true);
+            barFill.transform.DOShakePosition(0.35f, 8f, 20);
+        }
+        Banner("-" + (int)seconds + "s", new Color(1f, 0.42f, 0.42f));
+    }
+
+    private void Awake() => Current = this;
+
     public void Init(TextMeshProUGUI clockText, Image barFill, RectTransform canvasRoot, TMP_FontAsset font)
     {
         this.clockText = clockText;
@@ -51,6 +73,7 @@ public class BlockArmadaTimer : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (Current == this) Current = null;
         if (placer != null) placer.OnLinesCleared -= HandleLinesCleared;
         if (GameManager.instance != null) GameManager.instance.OnLevelRestartedEvent -= HandleRestart;
     }

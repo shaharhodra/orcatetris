@@ -9,6 +9,8 @@ public enum BlockArmadaSpecial
     Tide = 3,    // clears its whole row and column
     Star = 4,    // starfish: doubles the points of the move that clears it
     Hourglass = 5, // gives 10 s back (dealt only when the timer is on)
+    Shark = 6,   // enemy: bites 10 s off the clock when its count runs out (never dealt)
+    Skull = 7,   // enemy: a cannonball that landed on an empty cell, a plain block (never dealt)
 }
 
 /// <summary>

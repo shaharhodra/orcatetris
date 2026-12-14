@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -89,8 +90,45 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
         overlay.transform.localScale = new Vector3(want.x / have.x, want.y / have.y, 1f);
     }
 
+    // ---- the shark's count ----
+    private TMPro.TextMeshPro countText;
+
+    /// <summary>Pieces left before a shark bites.</summary>
+    public int Count { get; private set; }
+
+    public void SetCount(int count)
+    {
+        Count = count;
+        if (countText == null && block != null && block.sprite != null)
+        {
+            var go = new GameObject("BA_Count", typeof(RectTransform));
+            go.transform.SetParent(transform, false);
+            countText = go.AddComponent<TMPro.TextMeshPro>();
+            Vector2 size = block.sprite.bounds.size;
+            countText.rectTransform.sizeDelta = size * 0.5f;
+            go.transform.localPosition = (Vector3)(Vector2)block.sprite.bounds.center + new Vector3(size.x * 0.24f, -size.y * 0.24f, 0f);
+            countText.alignment = TMPro.TextAlignmentOptions.Center;
+            countText.enableAutoSizing = true;
+            countText.fontSizeMin = 0.1f;
+            countText.fontSizeMax = 50f;
+            countText.fontStyle = TMPro.FontStyles.Bold;
+            countText.outlineWidth = 0.3f;
+            countText.outlineColor = new Color32(74, 10, 22, 255);
+        }
+        if (countText == null) return;
+        countText.text = count.ToString();
+        countText.color = count <= 2 ? new Color(1f, 0.42f, 0.42f) : Color.white;
+        countText.transform.DOKill(true);
+        countText.transform.DOPunchScale(Vector3.one * 0.4f, 0.25f, 5, 0.5f);
+    }
+
     private void LateUpdate()
     {
+        if (countText != null && block != null)
+        {
+            countText.sortingLayerID = block.sortingLayerID;
+            countText.sortingOrder = block.sortingOrder + 2;
+        }
         if (overlay == null || block == null || frames == null) return;
         // Keep above the gem: the block's sorting order changes between tray, drag and board.
         overlay.sortingLayerID = block.sortingLayerID;

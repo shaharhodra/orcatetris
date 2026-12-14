@@ -43,6 +43,9 @@ public class BlockArmadaDecor : ScriptableObject
     public Sprite[] specialTide;     // special_tide
     public Sprite[] specialStar;     // special_starfish
     public Sprite[] specialHourglass;// special_hourglass
+    public Sprite[] specialShark;    // special_shark
+    public Sprite[] specialCannonShot;// special_cannon_shot: the skull ball, aimed and landed
+    public Sprite chainOverlay;      // board/chain_overlay
 
     public Sprite[] SpecialFrames(BlockArmadaSpecial type)
     {
@@ -53,6 +56,8 @@ public class BlockArmadaDecor : ScriptableObject
             case BlockArmadaSpecial.Tide: return specialTide;
             case BlockArmadaSpecial.Star: return specialStar;
             case BlockArmadaSpecial.Hourglass: return specialHourglass;
+            case BlockArmadaSpecial.Shark: return specialShark;
+            case BlockArmadaSpecial.Skull: return specialCannonShot;
             default: return null;
         }
     }
