@@ -35,3 +35,59 @@ MonoBehaviour:
   hudBox: {fileID: 21300000, guid: a9c80e62ad2f9c54a9bb46e30f2cad6f, type: 3}
   starIcon: {fileID: 21300000, guid: 1dfcfad57cbd7164ba3adde9ca601124, type: 3}
   coinIcon: {fileID: 21300000, guid: f88126c0005bcd54db62aad3eece7dc9, type: 3}
+  homeBackground: {fileID: 21300000, guid: 70904f09267414a42a3dd6ad231f25d5, type: 3}
+  homeSea:
+  - {fileID: 21300000, guid: e8c15ef2c64f3e0469cb605d4b694fa7, type: 3}
+  - {fileID: 21300000, guid: 0954fabdcb8f0f448a37f4e21d09dbe6, type: 3}
+  - {fileID: 21300000, guid: b597fe856c318064497d0977aeb113cf, type: 3}
+  - {fileID: 21300000, guid: b81da96377fc1fa4caf1dc0ba500e401, type: 3}
+  - {fileID: 21300000, guid: f7f1538cc9a8cab4eae7cb58c5f77fcd, type: 3}
+  - {fileID: 21300000, guid: 91fa24177f643da419168e5bea782166, type: 3}
+  - {fileID: 21300000, guid: 338e6affe348b7143a8ef6c469269011, type: 3}
+  - {fileID: 21300000, guid: c920e735d077e7d45a6e4b28b57eca41, type: 3}
+  - {fileID: 21300000, guid: 81899444297fed34f9871501124e86c9, type: 3}
+  - {fileID: 21300000, guid: 41e943e599c0e0b48ad448cda6ecbb06, type: 3}
+  - {fileID: 21300000, guid: 5d7e1c3694122d34caced746753bdbbc, type: 3}
+  - {fileID: 21300000, guid: 46a4ec9b985ce254c97b8044507d73bf, type: 3}
+  - {fileID: 21300000, guid: a99494a1efdd8064ca0b7f2d12095100, type: 3}
+  - {fileID: 21300000, guid: 7085d7749bbe38a4a97792279481819e, type: 3}
+  - {fileID: 21300000, guid: 65a4e1c1696573547a91365ba14a5ef3, type: 3}
+  - {fileID: 21300000, guid: f26a0619e3a637741bd174a8284b31bd, type: 3}
+  - {fileID: 21300000, guid: f14d4dcc50b42e0468094ad1d1c7ef3d, type: 3}
+  - {fileID: 21300000, guid: e81ccab665d17fd489a37516ac53b020, type: 3}
+  - {fileID: 21300000, guid: e89ddc1195363944eb604638f96fa6ec, type: 3}
+  - {fileID: 21300000, guid: 16a8078a5795d764798b7a692173b3d3, type: 3}
+  - {fileID: 21300000, guid: 8c3d2bdb3366d1348b694bd1bf24fc9b, type: 3}
+  - {fileID: 21300000, guid: bcd4cc4e4e392c0469f52bac17e5be4a, type: 3}
+  - {fileID: 21300000, guid: 6d2017aabfeef3a4ab67d3edbc8fe368, type: 3}
+  - {fileID: 21300000, guid: 3f8cfd751745c8d4b89a94293bb16bc7, type: 3}
+  - {fileID: 21300000, guid: c882ae8fa57d7d14989636d84835cc77, type: 3}
+  - {fileID: 21300000, guid: 0b7aa91d409b7b749adab7cd3a3115f2, type: 3}
+  - {fileID: 21300000, guid: 19ed6bfcbc8515146b6a2a85ba16c9cb, type: 3}
+  - {fileID: 21300000, guid: 5388b6257c3d6364390375c26eca1054, type: 3}
+  - {fileID: 21300000, guid: 8dabc73d8b3921540b24c2d1c1650a6d, type: 3}
+  - {fileID: 21300000, guid: 4995eb12d23cc0049a93ae69187a13f8, type: 3}
+  - {fileID: 21300000, guid: 09b96bc8c60172f4c96b443216e08427, type: 3}
+  - {fileID: 21300000, guid: 068b712d12ffb5b4fa6c6f54baa2e6db, type: 3}
+  heroShipHome:
+  - {fileID: 21300000, guid: 5f822f7d34f19e741bf4af6c00df90d3, type: 3}
+  - {fileID: 21300000, guid: b5a9bb2965eb7314cb5e16aa14dfbd11, type: 3}
+  - {fileID: 21300000, guid: e5be3080e5c38984b9ab2d8cf8215668, type: 3}
+  - {fileID: 21300000, guid: c17311e370ad02e48a8b24f27839f1a5, type: 3}
+  - {fileID: 21300000, guid: b2b85c9f7fc57844b8d3a776238a3f10, type: 3}
+  - {fileID: 21300000, guid: dc31bfa071b4cbf4c8d73478eb164e21, type: 3}
+  - {fileID: 21300000, guid: cb0260a0af172854c88b101ed7fca1bd, type: 3}
+  - {fileID: 21300000, guid: ee3fa15e9ed14b844a31b39f2d56401e, type: 3}
+  pirateShipHome:
+  - {fileID: 21300000, guid: c234dd1e03a89f244b90d1062167be61, type: 3}
+  - {fileID: 21300000, guid: 588b38a3d7b3c3d4885a0294e6fd918b, type: 3}
+  - {fileID: 21300000, guid: b72a584d0f9ab74489b7875bd9712066, type: 3}
+  - {fileID: 21300000, guid: a19d86eb44025d945bede8dcbb57c036, type: 3}
+  - {fileID: 21300000, guid: d268ee132d3acfa4f95892daaa0de668, type: 3}
+  - {fileID: 21300000, guid: 3f3be9f16a414424484a48288bf5cd14, type: 3}
+  - {fileID: 21300000, guid: 704028ed47dc6014591562fb12521ad2, type: 3}
+  - {fileID: 21300000, guid: d554502988e0f1e408f393074fb1e31d, type: 3}
+  titleBlock: {fileID: 21300000, guid: d08762e76e5c89041b34dd9a3cdc4735, type: 3}
+  titleArmada: {fileID: 21300000, guid: 1baec874277f28f4f91dd3bf2f89af97, type: 3}
+  buttonEndless: {fileID: 21300000, guid: bfb982344f319f64f85cafaa7512a0f0, type: 3}
+  buttonStory: {fileID: 21300000, guid: 54e11035ad639e14ea9838f09205acdd, type: 3}

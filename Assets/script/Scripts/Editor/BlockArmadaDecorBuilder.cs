@@ -13,7 +13,8 @@ public static class BlockArmadaDecorBuilder
     private const string Ships = "Assets/art/BlockArmada/png/ships/";
     private const string Background = "Assets/art/BlockArmada/png/backgrounds/game_background_clean.png";
     private const string ThemesFolder = "Assets/themes/BlockArmada";
-    private const string Ui = "Assets/art/BlockArmada/png/ui/";
+    private const string Png = "Assets/art/BlockArmada/png/";
+    private const string Ui = Png + "ui/";
     private const string Boards = "Assets/art/BlockArmada/png/board/boards/";
 
     static BlockArmadaDecorBuilder()
@@ -34,19 +35,11 @@ public static class BlockArmadaDecorBuilder
 
         LinkBackgrounds();
 
-        Sprite[] hero = LoadFrames("hero_ship");
-        Sprite[] pirate = LoadFrames("pirate_ship");
+        Sprite[] hero = LoadFrames(Ships, "hero_ship", 8);
+        Sprite[] pirate = LoadFrames(Ships, "pirate_ship", 8);
         if (hero == null || pirate == null) return;      // art not imported yet
 
-        Sprite home = LoadSprite(Ui + "buttons/button_home_square.png");
-        Sprite box = LoadSprite(Ui + "hud/hud_box_blank.png");
-        Sprite star = LoadSprite(Ui + "hud/star_score.png");
-        Sprite coin = LoadSprite(Ui + "icons/icon_coin.png");
-
         var decor = AssetDatabase.LoadAssetAtPath<BlockArmadaDecor>(AssetPath);
-        if (decor != null && Same(decor.heroShip, hero) && Same(decor.pirateShip, pirate) &&
-            decor.homeButton == home && decor.hudBox == box && decor.starIcon == star && decor.coinIcon == coin) return;
-
         if (decor == null)
         {
             Directory.CreateDirectory(Folder);
@@ -54,12 +47,27 @@ public static class BlockArmadaDecorBuilder
             decor = ScriptableObject.CreateInstance<BlockArmadaDecor>();
             AssetDatabase.CreateAsset(decor, AssetPath);
         }
+
+        string before = EditorJsonUtility.ToJson(decor);
+
         decor.heroShip = hero;
         decor.pirateShip = pirate;
-        decor.homeButton = home;
-        decor.hudBox = box;
-        decor.starIcon = star;
-        decor.coinIcon = coin;
+
+        decor.homeButton = LoadSprite(Ui + "buttons/button_home_square.png");
+        decor.hudBox = LoadSprite(Ui + "hud/hud_box_blank.png");
+        decor.starIcon = LoadSprite(Ui + "hud/star_score.png");
+        decor.coinIcon = LoadSprite(Ui + "icons/icon_coin.png");
+
+        decor.homeBackground = LoadSprite(Png + "backgrounds/home_background.png");
+        decor.homeSea = LoadFrames(Png + "backgrounds/", "home_sea", 32);
+        decor.heroShipHome = LoadFrames(Ships, "hero_ship_home", 8);
+        decor.pirateShipHome = LoadFrames(Ships, "pirate_ship_home", 8);
+        decor.titleBlock = LoadSprite(Png + "title/title_block.png");
+        decor.titleArmada = LoadSprite(Png + "title/title_armada.png");
+        decor.buttonEndless = LoadSprite(Ui + "buttons/button_endless.png");
+        decor.buttonStory = LoadSprite(Ui + "buttons/button_story_mode_locked.png");
+
+        if (EditorJsonUtility.ToJson(decor) == before) return;
         EditorUtility.SetDirty(decor);
         AssetDatabase.SaveAssets();
         Debug.Log("[Block Armada] Decor asset updated: " + AssetPath);
@@ -119,21 +127,19 @@ public static class BlockArmadaDecorBuilder
         return s;
     }
 
-    private static Sprite[] LoadFrames(string ship)
+    // Frames named folder/name/name_00.png, name_01.png ...; null if any is missing.
+    private static Sprite[] LoadFrames(string folder, string name, int count)
     {
-        var frames = new Sprite[8];
-        for (int i = 0; i < frames.Length; i++)
+        var frames = new Sprite[count];
+        for (int i = 0; i < count; i++)
         {
-            frames[i] = AssetDatabase.LoadAssetAtPath<Sprite>($"{Ships}{ship}/{ship}_{i:00}.png");
-            if (frames[i] == null) return null;
+            frames[i] = AssetDatabase.LoadAssetAtPath<Sprite>($"{folder}{name}/{name}_{i:00}.png");
+            if (frames[i] == null)
+            {
+                Debug.LogWarning($"[Block Armada] Frame not found: {folder}{name}/{name}_{i:00}.png");
+                return null;
+            }
         }
         return frames;
-    }
-
-    private static bool Same(Sprite[] a, Sprite[] b)
-    {
-        if (a == null || a.Length != b.Length) return false;
-        for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false;
-        return true;
     }
 }
