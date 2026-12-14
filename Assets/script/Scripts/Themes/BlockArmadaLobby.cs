@@ -46,7 +46,9 @@ public class BlockArmadaLobby : MonoBehaviour
         skin.decor = decor;
         skin.cells = cells;
         skin.pointer = pointer;
-        skin.Build();
+        // Only the look: whatever goes wrong here must not stop the lobby's own setup.
+        try { skin.Build(); }
+        catch (System.Exception e) { Debug.LogException(e); }
     }
 
     private void Build()
@@ -113,6 +115,7 @@ public class BlockArmadaLobby : MonoBehaviour
         }
 
         SkinPlayButton();
+        FindGift();
     }
 
     // PLAY: the green pill with the play icon; its label (Level N) stays as the lobby writes it.
@@ -167,6 +170,135 @@ public class BlockArmadaLobby : MonoBehaviour
             BlockArmadaPopupSkin.Slice(playImage, 6f);
         }
         PlacePanel();
+        giftLaidOut = false;
+    }
+
+    // ---- the daily gift ----
+    // Once a day the lobby gives a few levels ahead ("+N bonus"). Its card becomes a Block Armada
+    // panel with a green DAILY GIFT! badge, the open treasure chest, the +N in gold and BONUS
+    // LEVELS under it, on a navy veil. Sizes in game px; the card is centred where it was.
+    private static readonly Vector2 GiftCard = new Vector2(140f, 112f);
+
+    private Image giftCard, giftBadge;
+
+    private GameObject giftRoot;
+    private TextMeshProUGUI giftReward;
+    private bool giftSkinned;
+
+    private void FindGift()
+    {
+        var gift = FindFirstObjectByType<GiftPopupController>(FindObjectsInactive.Include);
+        if (gift == null) return;
+        var flags = BindingFlags.NonPublic | BindingFlags.Instance;
+        giftRoot = typeof(GiftPopupController).GetField("popupRoot", flags)?.GetValue(gift) as GameObject;
+        giftReward = typeof(GiftPopupController).GetField("rewardText", flags)?.GetValue(gift) as TextMeshProUGUI;
+    }
+
+    // Done the first time the gift shows: TMP texts cannot be styled before they have been active.
+    private void SkinGift()
+    {
+        if (giftSkinned || giftRoot == null || giftReward == null || !giftRoot.activeInHierarchy) return;
+        giftSkinned = true;
+        if (decor.panelPause == null) return;
+        GameObject root = giftRoot;
+        TextMeshProUGUI reward = giftReward;
+
+        var veil = root.GetComponent<Image>();
+        if (veil != null) veil.color = new Color(0.01f, 0.07f, 0.15f, 0.72f);
+
+        giftCard = reward.transform.parent != null ? reward.transform.parent.GetComponent<Image>() : null;
+        if (giftCard == null) return;
+        giftCard.sprite = decor.panelPause;
+        giftCard.color = Color.white;
+
+        TextMeshProUGUI caption = null;
+        foreach (TextMeshProUGUI t in giftCard.GetComponentsInChildren<TextMeshProUGUI>(true))
+            if (t != reward) caption = t;
+
+        if (decor.dockChestOpen != null)
+        {
+            Image chest = BlockArmadaLayout.MakeImage(giftCard.transform, "BA_GiftChest", decor.dockChestOpen);
+            chest.preserveAspect = true;
+            Fit(chest.rectTransform, new Rect(48f, 16f, 44f, 36f));
+        }
+
+        BlockArmadaPopupSkin.Text(reward, null, Gold, 0.25f);
+        reward.alignment = TextAlignmentOptions.Center;
+        reward.enableAutoSizing = true;
+        reward.fontSizeMin = 8f;
+        reward.fontSizeMax = 300f;
+        Fit(reward.rectTransform, new Rect(20f, 52f, 100f, 32f));
+
+        if (caption != null)
+        {
+            caption.text = "BONUS LEVELS";
+            BlockArmadaPopupSkin.Text(caption, null, new Color32(191, 233, 255, 255), 0.2f);
+            caption.alignment = TextAlignmentOptions.Center;
+            caption.enableAutoSizing = true;
+            caption.fontSizeMin = 6f;
+            caption.fontSizeMax = 200f;
+            Fit(caption.rectTransform, new Rect(14f, 86f, 112f, 13f));
+        }
+
+        if (decor.buttonGreen != null)
+        {
+            giftBadge = BlockArmadaLayout.MakeImage(giftCard.transform, "BA_GiftBadge", decor.buttonGreen);
+            Fit(giftBadge.rectTransform, new Rect(30f, -9f, 80f, 20f));
+            var label = new GameObject("Label", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+            label.transform.SetParent(giftBadge.transform, false);
+            label.font = reward.font;
+            label.text = "DAILY GIFT!";
+            label.raycastTarget = false;
+            BlockArmadaPopupSkin.Text(label, null, Color.white, 0.25f);
+            label.alignment = TextAlignmentOptions.Center;
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 6f;
+            label.fontSizeMax = 200f;
+            var lrt = label.rectTransform;
+            lrt.anchorMin = new Vector2(0.08f, 0.18f);
+            lrt.anchorMax = new Vector2(0.92f, 0.82f);
+            lrt.offsetMin = lrt.offsetMax = Vector2.zero;
+        }
+    }
+
+    // Canvas units per game px on the card's canvas.
+    private float GiftScale()
+    {
+        var root = (RectTransform)giftCard.canvas.rootCanvas.transform;
+        return root.rect.width / BlockArmadaLayout.W;
+    }
+
+    // Places a child of the card at a rect given in card game px (from its top left).
+    private void Fit(RectTransform rt, Rect r)
+    {
+        rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
+        rt.pivot = new Vector2(0f, 1f);
+        rt.localScale = Vector3.one;
+        giftFits.Add((rt, r));
+    }
+
+    private readonly List<(RectTransform rt, Rect r)> giftFits = new List<(RectTransform, Rect)>();
+
+    private bool giftLaidOut;
+
+    private void LayoutGift()
+    {
+        if (giftLaidOut || giftCard == null || !giftCard.isActiveAndEnabled || giftCard.canvas == null) return;
+        giftLaidOut = true;
+        float k = GiftScale();
+        var card = giftCard.rectTransform;
+        card.anchorMin = card.anchorMax = new Vector2(0.5f, 0.5f);
+        card.pivot = new Vector2(0.5f, 0.5f);
+        card.localScale = Vector3.one;   // the old card was a 100 x 100 square stretched by its scale
+        card.anchoredPosition = Vector2.zero;
+        card.sizeDelta = GiftCard * k;
+        BlockArmadaPopupSkin.Slice(giftCard, 8f);
+        foreach (var (rt, r) in giftFits)
+        {
+            rt.anchoredPosition = new Vector2(r.x, -r.y) * k;
+            rt.sizeDelta = r.size * k;
+        }
+        if (giftBadge != null) BlockArmadaPopupSkin.Slice(giftBadge, 5f);
     }
 
     // The panel follows the cells (the grid lays them out itself), with a margin all round.
@@ -209,8 +341,10 @@ public class BlockArmadaLobby : MonoBehaviour
 
         foreach (LobbyLevelCell cell in cells)
             if (cell != null) SkinCell(cell);
+        SkinGift();
+        LayoutGift();
 
-        if (pointer != null && pointer.parent is RectTransform cellRt)
+        if (pointer != null && pointer.parent is RectTransform cellRt && cellRt.GetComponent<LobbyLevelCell>() != null)
         {
             // On the piece's top right corner, a little over half a piece across.
             pointer.anchorMin = pointer.anchorMax = Vector2.one;

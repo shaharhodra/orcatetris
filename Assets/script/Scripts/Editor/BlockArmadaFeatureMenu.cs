@@ -53,6 +53,27 @@ public static class BlockArmadaFeatureMenu
         return true;
     }
 
+    // Play mode only, in the Adventure lobby: shows or hides the daily gift popup with "+2", to see
+    // its look. Display only: no levels are granted and the day's gift is not used.
+    [MenuItem(Root + "Test: Preview Lobby Gift", false, 205)]
+    private static void PreviewLobbyGift()
+    {
+        var gift = Application.isPlaying ? Object.FindFirstObjectByType<GiftPopupController>(FindObjectsInactive.Include) : null;
+        if (gift == null)
+        {
+            Debug.Log("[BlockArmada] Enter Play mode in the Adventure lobby first.");
+            return;
+        }
+        var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+        var root = typeof(GiftPopupController).GetField("popupRoot", flags)?.GetValue(gift) as GameObject;
+        var reward = typeof(GiftPopupController).GetField("rewardText", flags)?.GetValue(gift) as TMPro.TextMeshProUGUI;
+        if (root == null) return;
+        bool show = !root.activeSelf || root.transform.localScale.x < 0.5f;
+        if (reward != null) reward.text = "+2";
+        root.SetActive(show);
+        root.transform.localScale = show ? Vector3.one : Vector3.zero;
+    }
+
     private static int fxPreview;
 
     // Play mode only: plays the next special tile's effect (keg, anchor, tide, hourglass, starfish,
