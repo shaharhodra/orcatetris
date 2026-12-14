@@ -355,6 +355,7 @@ public class BlockArmadaOrca : MonoBehaviour
     {
         ShowCross(null);
         LineClearResult result = board.Strike(cross);
+        BlockArmadaEndScreen.Strike(result);
         int points = BlockArmadaOrcaRules.StrikePoints(result.CellsCleared, result.StarsFired);
         ScoreManager.instance?.AddScore(points);
         BlockArmadaFx.Say(root, font, "+" + points, Gold, at);

@@ -116,6 +116,7 @@ public class BlockArmadaTimer : MonoBehaviour
     {
         if (BlockArmadaOrca.Busy) return true;   // aiming the orca
         if (BlockArmadaTutorial.Showing) return true;   // a tutorial card is up
+        if (BlockArmadaEndScreen.Showing) return true;   // paused, or the run is over
         if (revive != null && revive.IsPopupOpen) return true;
         return PopupShowing();
     }
@@ -157,6 +158,7 @@ public class BlockArmadaTimer : MonoBehaviour
             over = true;
             ShapeDragHandler.InputBlocked = true;
             Banner("OUT OF TIME", new Color(1f, 0.55f, 0.5f));
+            BlockArmadaEndScreen.MarkOutOfTime();
             DOVirtual.DelayedCall(1.2f, () => { if (revive != null) revive.EndGameOutOfTime(); });
         }
     }

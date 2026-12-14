@@ -33,6 +33,7 @@ public class SettingsMenuController : MonoBehaviour
 
     private void Open()
     {
+        if (BlockArmadaEndScreen.OpenPause()) return;   // Block Armada's pause screen (Classic, its switch on)
         SoundManager.instance?.PlayButtonClick();
         if (panelRoot != null)
             panelRoot.SetActive(true);

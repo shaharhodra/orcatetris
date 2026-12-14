@@ -420,6 +420,10 @@ public class ReviveManager : MonoBehaviour
             return;
         }
 
+        // Classic with Block Armada's end screen switch on: its own end screen instead.
+        if (BlockArmadaEndScreen.ShowEnd(OnGameOverPopupDismissed))
+            return;
+
         // Classic mode — use existing PopUpService
         if (popUpService != null)
         {

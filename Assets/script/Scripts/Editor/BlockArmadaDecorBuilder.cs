@@ -93,6 +93,21 @@ public static class BlockArmadaDecorBuilder
         decor.panelCard = LoadSprite(Png + "ui/panels/panel_pause.png");
         decor.badgeNewPower = LoadSprite(Png + "ui/panels/badge_new_power.png");
         decor.badgeWatchOut = LoadSprite(Png + "ui/panels/badge_watch_out.png");
+        decor.panelEnd = LoadSprite(Png + "ui/panels/panel_end.png");
+        decor.panelPause = LoadSprite(Png + "ui/panels/panel_pause.png");
+        decor.badgeSunk = LoadSprite(Png + "ui/panels/badge_sunk.png");
+        decor.cardStats = LoadSprite(Png + "ui/panels/card_stats.png");
+        decor.cardScore = LoadSprite(Png + "ui/panels/card_score.png");
+        decor.buttonPlayAgain = LoadSprite(Png + "ui/buttons/button_play_again.png");
+        decor.buttonRestart = LoadSprite(Png + "ui/buttons/button_restart.png");
+        decor.buttonResume = LoadSprite(Png + "ui/buttons/button_resume.png");
+        decor.buttonHomeEnd = LoadSprite(Png + "ui/buttons/button_home_end.png");
+        decor.buttonGreen = LoadSprite(Png + "ui/buttons/blank/button_blank_green_h22.png");
+        decor.buttonBlue = LoadSprite(Png + "ui/buttons/blank/button_blank_blue_h22.png");
+        decor.iconClock = LoadSprite(Png + "ui/icons/icon_clock.png");
+        decor.iconCombo = LoadSprite(Png + "ui/icons/icon_combo.png");
+        decor.iconPower = LoadSprite(Png + "ui/icons/icon_power.png");
+        decor.iconSkull = LoadSprite(Png + "ui/icons/icon_skull.png");
 
         if (EditorJsonUtility.ToJson(decor) == before) return;
         EditorUtility.SetDirty(decor);

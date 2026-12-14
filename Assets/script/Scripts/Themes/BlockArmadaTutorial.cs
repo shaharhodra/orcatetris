@@ -90,7 +90,7 @@ public class BlockArmadaTutorial : MonoBehaviour
         }
         // Wait for a quiet moment: nothing dragged, no popup, the orca not aiming.
         if (queue.Count == 0 || Time.time < readyAt || root == null) return;
-        if (Input.GetMouseButton(0) || BlockArmadaFx.PopupShowing() || BlockArmadaOrca.Busy) return;
+        if (Input.GetMouseButton(0) || BlockArmadaFx.PopupShowing() || BlockArmadaOrca.Busy || BlockArmadaEndScreen.Showing) return;
         string key = queue.Next();
         PlayerPrefs.SetString(SeenPref, string.Join(",", seen));
         PlayerPrefs.Save();

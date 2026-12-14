@@ -60,6 +60,18 @@ public class BlockArmadaDecor : ScriptableObject
     public Sprite panelCard;         // ui/panels/panel_pause: the tutorial card
     public Sprite badgeNewPower;     // ui/panels/badge_new_power
     public Sprite badgeWatchOut;     // ui/panels/badge_watch_out
+    public Sprite panelEnd;          // ui/panels/panel_end: the end screen
+    public Sprite panelPause;        // ui/panels/panel_pause: the pause screen
+    public Sprite badgeSunk;         // ui/panels/badge_sunk
+    public Sprite cardStats;         // ui/panels/card_stats
+    public Sprite cardScore;         // ui/panels/card_score
+    public Sprite buttonPlayAgain;   // ui/buttons/button_play_again
+    public Sprite buttonRestart;     // ui/buttons/button_restart
+    public Sprite buttonResume;      // ui/buttons/button_resume
+    public Sprite buttonHomeEnd;     // ui/buttons/button_home_end
+    public Sprite buttonGreen;       // ui/buttons/blank/button_blank_green_h22 (9-slice)
+    public Sprite buttonBlue;        // ui/buttons/blank/button_blank_blue_h22 (9-slice)
+    public Sprite iconClock, iconCombo, iconPower, iconSkull;   // ui/icons
 
     public Sprite[] SpecialFrames(BlockArmadaSpecial type)
     {

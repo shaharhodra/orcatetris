@@ -85,7 +85,7 @@ public class BlockArmadaEnemies : MonoBehaviour
     {
         if (gameOver || board == null) return false;
         if (Timer != null) return Timer.Running;
-        return !BlockArmadaFx.PopupShowing() && !ShapeDragHandler.InputBlocked && !BlockArmadaOrca.Busy && !BlockArmadaTutorial.Showing;
+        return !BlockArmadaFx.PopupShowing() && !ShapeDragHandler.InputBlocked && !BlockArmadaOrca.Busy && !BlockArmadaTutorial.Showing && !BlockArmadaEndScreen.Showing;
     }
 
     private void Update()
@@ -223,6 +223,7 @@ public class BlockArmadaEnemies : MonoBehaviour
             {
                 // The player covered the cell in time: the ball bounces off.
                 BlockArmadaFx.Say(canvasRoot, font, "BLOCKED!", Mint, at);
+                BlockArmadaEndScreen.ShotBlocked();
                 ScoreManager.instance?.AddScore(BlockArmadaEnemyRules.BlockedPoints);
             }
         }

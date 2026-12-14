@@ -292,3 +292,18 @@ MonoBehaviour:
   panelCard: {fileID: 21300000, guid: 1a0678f0de63bf74a90419a786914576, type: 3}
   badgeNewPower: {fileID: 21300000, guid: f88c06220c0588e44bb6f90984a1d2dd, type: 3}
   badgeWatchOut: {fileID: 21300000, guid: 5deec5bf46da5bf4286fd6baee602717, type: 3}
+  panelEnd: {fileID: 21300000, guid: d8e5bae6a8b9d88478c8723ba21dcb1a, type: 3}
+  panelPause: {fileID: 21300000, guid: 1a0678f0de63bf74a90419a786914576, type: 3}
+  badgeSunk: {fileID: 21300000, guid: d33173dd8584553488d9d4656d15b9d6, type: 3}
+  cardStats: {fileID: 21300000, guid: c82d3d75eb3c83345baf7edb40f87126, type: 3}
+  cardScore: {fileID: 21300000, guid: 657a740b295219b428cd9dc9b8f04f56, type: 3}
+  buttonPlayAgain: {fileID: 21300000, guid: f89ef127e1d01b7448731e8941ad0eae, type: 3}
+  buttonRestart: {fileID: 21300000, guid: d21c9db92a916cb47853dc57c291e839, type: 3}
+  buttonResume: {fileID: 21300000, guid: 3617c9fba7c32ab47837fda8e496ed4b, type: 3}
+  buttonHomeEnd: {fileID: 21300000, guid: 8527b8488eb8a5a4c9d3d11d1ca580f3, type: 3}
+  buttonGreen: {fileID: 21300000, guid: 37bce27dfab4af04c88c67fe14c4750c, type: 3}
+  buttonBlue: {fileID: 21300000, guid: cb00f304986c26346a8f58fb720e18ab, type: 3}
+  iconClock: {fileID: 21300000, guid: 1c1f7649d9f7fa846bf04da581c783f8, type: 3}
+  iconCombo: {fileID: 21300000, guid: b2651dbf29c2e24449bfb4e092f5a0df, type: 3}
+  iconPower: {fileID: 21300000, guid: 1f05f559679575c42b7918983a6cdd65, type: 3}
+  iconSkull: {fileID: 21300000, guid: a254c408b7c5fe845bd56e3561694565, type: 3}
