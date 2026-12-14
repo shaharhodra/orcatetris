@@ -944,6 +944,10 @@ public class GridBoard : MonoBehaviour
                     specials[x, y] = BlockArmadaSpecialBlock.Of(placedBlocks[x, y]);
             starsFired = BlockArmadaSpecialRules.Expand(specials, shouldClear, out hourglassesFired, out chestsFired, out lettersFired);
             powersFired = BlockArmadaEndRules.CountPowers(specials, shouldClear);
+            for (int x = 0; x < width; x++)
+                for (int y = 0; y < height; y++)
+                    if (shouldClear[x, y] && specials[x, y] != BlockArmadaSpecial.None)
+                        BlockArmadaSpecialBlock.RaiseFired(specials[x, y], new Vector2Int(x, y), GridToWorld(new Vector2Int(x, y)));
         }
 
         // Block Armada chained gems (enemies switch): the chain takes the hit, the gem stays.

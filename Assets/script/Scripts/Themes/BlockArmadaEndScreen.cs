@@ -85,7 +85,8 @@ public class BlockArmadaEndScreen : MonoBehaviour
     {
         stats.Reset();
         reason = BlockArmadaEndRules.Reason.BoardFull;
-        bestBefore = ScoreManager.instance != null ? ScoreManager.instance.MaxScore : 0;
+        // The saved best (ScoreManager may not have read it yet when the scene has just loaded).
+        bestBefore = ScoreManager.instance != null ? Mathf.Max(ScoreManager.instance.MaxScore, ScoreManager.instance.GetUserHighScore()) : 0;
         coinsBefore = PlayerManeger.instance != null ? PlayerManeger.instance.GetCoins() : 0;
     }
 
@@ -233,7 +234,7 @@ public class BlockArmadaEndScreen : MonoBehaviour
         b.transition = Selectable.Transition.None;
         b.onClick.AddListener(() =>
         {
-            SoundManager.instance?.PlayButtonClick();
+            BlockArmadaSound.Play("press");
             img.rectTransform.DOKill(true);
             img.rectTransform.DOPunchScale(Vector3.one * -0.08f, 0.15f, 4, 0.5f).SetUpdate(true)
                 .OnComplete(() => onTap());
@@ -253,6 +254,7 @@ public class BlockArmadaEndScreen : MonoBehaviour
     {
         BlockArmadaDecor decor = BlockArmadaDecor.Load();
         RectTransform s = Open("BA_Pause");
+        BlockArmadaSound.Play("pause");
         RectTransform panel = Place(s, "Panel", 0f, 0f, 143f, 146f);
         var panelImg = panel.gameObject.AddComponent<Image>();
         panelImg.sprite = decor != null ? decor.panelPause : null;
@@ -304,7 +306,7 @@ public class BlockArmadaEndScreen : MonoBehaviour
         {
             set(!get());
             Show();
-            SoundManager.instance?.PlayButtonClick();
+            BlockArmadaSound.Play("press");
         });
     }
 
@@ -429,6 +431,7 @@ public class BlockArmadaEndScreen : MonoBehaviour
             if (!rows[i].gameObject.activeSelf)
             {
                 rows[i].gameObject.SetActive(true);
+                BlockArmadaSound.Play("endRow" + i);
                 Vector2 p = rows[i].anchoredPosition;
                 rows[i].anchoredPosition = p - new Vector2(8f * k, 0f);
                 rows[i].DOAnchorPos(p, 0.2f).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(rows[i].gameObject);
@@ -445,12 +448,13 @@ public class BlockArmadaEndScreen : MonoBehaviour
                 scoreCard.DOScale(1f, 0.25f).SetEase(Ease.OutBack).SetUpdate(true).SetLink(scoreCard.gameObject);
             }
             bool done = age > ScoreAt + ScoreFor;
+            if (!done && age > ScoreAt && scoreTarget > 0) BlockArmadaSound.Play("countTick", 0.07f);
             scoreValue.text = CountTo(scoreTarget, age, ScoreAt, ScoreFor).ToString("N0");
             if (done && scoreValue.color != Color.white && age < ScoreAt + ScoreFor + 0.1f)
             {
                 scoreValue.color = Color.white;
                 scoreCard.DOPunchScale(Vector3.one * 0.1f, 0.2f, 4, 0.5f).SetUpdate(true).SetLink(scoreCard.gameObject);
-                SoundManager.instance?.PlayButtonClick();
+                BlockArmadaSound.Play("scoreDone");
             }
             else if (age > ScoreAt + ScoreFor + 0.1f) scoreValue.color = Gold;
         }
@@ -458,6 +462,7 @@ public class BlockArmadaEndScreen : MonoBehaviour
         if (age > CoinsAt)
         {
             coinsTag.gameObject.SetActive(true);
+            if (age < CoinsAt + CoinsFor && coinsTarget > 0) BlockArmadaSound.Play("coin", 0.09f);
             coinsValue.text = "+" + CountTo(coinsTarget, age, CoinsAt, CoinsFor);
         }
 
@@ -467,6 +472,7 @@ public class BlockArmadaEndScreen : MonoBehaviour
             if (newBest)
             {
                 bestTag.localScale = Vector3.one * 1.4f;
+                BlockArmadaSound.Play("newBest");
                 bestTag.DOScale(1f, 0.25f).SetEase(Ease.OutBack).SetUpdate(true).SetLink(bestTag.gameObject);
                 bestTag.DOPunchRotation(new Vector3(0f, 0f, 6f), 0.5f, 6, 0.5f).SetDelay(0.25f).SetUpdate(true).SetLink(bestTag.gameObject);
             }
@@ -475,6 +481,7 @@ public class BlockArmadaEndScreen : MonoBehaviour
         if (age > ButtonsAt && !buttons.gameObject.activeSelf)
         {
             buttons.gameObject.SetActive(true);
+            BlockArmadaSound.Play("buttons");
             Vector2 p = buttons.anchoredPosition;
             buttons.anchoredPosition = p - new Vector2(0f, 12f * k);
             buttons.DOAnchorPos(p, 0.32f).SetEase(Ease.OutBack).SetUpdate(true).SetLink(buttons.gameObject);

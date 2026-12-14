@@ -127,6 +127,11 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
         return special;
     }
 
+    /// <summary>A special on the board went off (its line was cleared, or a blast reached it): the effects play.</summary>
+    public static event System.Action<BlockArmadaSpecial, Vector2Int, Vector3> Fired;
+
+    public static void RaiseFired(BlockArmadaSpecial type, Vector2Int cell, Vector3 world) => Fired?.Invoke(type, cell, world);
+
     /// <summary>The special a board block carries, or None.</summary>
     public static BlockArmadaSpecial Of(GameObject blockObject)
     {
@@ -166,6 +171,7 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
 
     // ---- the shark's count ----
     private TMPro.TextMeshPro countText;
+    private SpriteRenderer countBadge, countRim;
 
     /// <summary>Pieces left before a shark bites.</summary>
     public int Count { get; private set; }
@@ -179,8 +185,23 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
             go.transform.SetParent(transform, false);
             countText = go.AddComponent<TMPro.TextMeshPro>();
             Vector2 size = block.sprite.bounds.size;
-            countText.rectTransform.sizeDelta = size * 0.5f;
-            go.transform.localPosition = (Vector3)(Vector2)block.sprite.bounds.center + new Vector3(size.x * 0.24f, -size.y * 0.24f, 0f);
+            // A round red badge in the corner, with the count big on it, so it reads at a glance.
+            Vector3 corner = (Vector3)(Vector2)block.sprite.bounds.center + new Vector3(size.x * 0.25f, -size.y * 0.25f, 0f);
+            var badgeGo = new GameObject("BA_CountBadge");
+            badgeGo.transform.SetParent(transform, false);
+            badgeGo.transform.localPosition = corner;
+            badgeGo.transform.localScale = Vector3.one * size.x * 0.6f;
+            countBadge = badgeGo.AddComponent<SpriteRenderer>();
+            countBadge.sprite = BlockArmadaSpecialFx.DiscSprite;
+            var rimGo = new GameObject("BA_CountRim");
+            rimGo.transform.SetParent(transform, false);
+            rimGo.transform.localPosition = corner;
+            rimGo.transform.localScale = Vector3.one * size.x * 0.7f;
+            countRim = rimGo.AddComponent<SpriteRenderer>();
+            countRim.sprite = BlockArmadaSpecialFx.DiscSprite;
+            countRim.color = new Color32(74, 10, 22, 255);
+            countText.rectTransform.sizeDelta = size * 0.46f;
+            go.transform.localPosition = corner;
             countText.alignment = TMPro.TextAlignmentOptions.Center;
             countText.enableAutoSizing = true;
             countText.fontSizeMin = 0.1f;
@@ -191,7 +212,8 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
         }
         if (countText == null) return;
         countText.text = count.ToString();
-        countText.color = count <= 2 ? new Color(1f, 0.42f, 0.42f) : Color.white;
+        countText.color = count <= 2 ? new Color(1f, 0.93f, 0.4f) : Color.white;
+        if (countBadge != null) countBadge.color = count <= 2 ? new Color32(224, 54, 74, 255) : new Color32(158, 26, 50, 255);
         countText.transform.DOKill(true);
         countText.transform.DOPunchScale(Vector3.one * 0.4f, 0.25f, 5, 0.5f);
     }
@@ -202,6 +224,9 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
         {
             countText.sortingLayerID = block.sortingLayerID;
             countText.sortingOrder = block.sortingOrder + 2;
+            if (countRim != null) { countRim.sortingLayerID = block.sortingLayerID; countRim.sortingOrder = block.sortingOrder + 2; }
+            if (countBadge != null) { countBadge.sortingLayerID = block.sortingLayerID; countBadge.sortingOrder = block.sortingOrder + 3; }
+            countText.sortingOrder = block.sortingOrder + 4;
         }
         if (overlay == null || block == null || frames == null) return;
         // Keep above the gem: the block's sorting order changes between tray, drag and board.

@@ -178,7 +178,7 @@ public class BlockArmadaEnemies : MonoBehaviour
         shot.marker = MakeMarker(shot.cell, chain);
         shots.Add(shot);
         BlockArmadaTutorial.Teach(chain ? BlockArmadaTutorialRules.Chain : BlockArmadaTutorialRules.Skull);
-        SoundManager.instance?.PlayButtonClick();
+        BlockArmadaSound.Play("aim");
     }
 
     // Where a shot is aimed: the skull ball, or the chain, blinking over the cell.
@@ -217,12 +217,14 @@ public class BlockArmadaEnemies : MonoBehaviour
                 }
                 board.transform.DOKill(true);
                 board.transform.DOShakePosition(0.25f, 0.12f, 20);
+                BlockArmadaSound.Play("shotLand");
                 GameManager.instance?.CheckGameOver();   // the board may be stuck now
             }
             else
             {
                 // The player covered the cell in time: the ball bounces off.
                 BlockArmadaFx.Say(canvasRoot, font, "BLOCKED!", Mint, at);
+                BlockArmadaSound.Play("blocked");
                 BlockArmadaEndScreen.ShotBlocked();
                 ScoreManager.instance?.AddScore(BlockArmadaEnemyRules.BlockedPoints);
             }
@@ -231,11 +233,15 @@ public class BlockArmadaEnemies : MonoBehaviour
         {
             BlockArmadaChain.Lock(block);
             BlockArmadaFx.Say(canvasRoot, font, "LOCKED!", Grey, at);
+            BlockArmadaSound.Play("chainLock");
         }
     }
 
-    private void HandleChainBroken(Vector2Int cell) =>
+    private void HandleChainBroken(Vector2Int cell)
+    {
         BlockArmadaFx.Say(canvasRoot, font, "UNLOCKED", Grey, board.GridToWorld(cell));
+        BlockArmadaSound.Play("chainBreak");
+    }
 
     // ---- the shark ----
 
@@ -249,6 +255,7 @@ public class BlockArmadaEnemies : MonoBehaviour
         shark.SetCount(BlockArmadaEnemyRules.SharkCount(Wave));
         block.transform.DOPunchScale(Vector3.one * 0.35f, 0.3f, 6, 0.5f);
         BlockArmadaFx.Say(canvasRoot, font, "SHARK BITE!", Red, board.GridToWorld(cell));
+        BlockArmadaSound.Play("sharkArrive");
         BlockArmadaTutorial.Teach(BlockArmadaTutorialRules.Shark);
         return true;
     }
@@ -275,6 +282,7 @@ public class BlockArmadaEnemies : MonoBehaviour
         Vector3 at = board.GridToWorld(cell);
         board.RemoveBlock(cell);
         BlockArmadaFx.Say(canvasRoot, font, "CHOMP!", Red, at);
+        BlockArmadaSound.Play("sharkBite");
         board.transform.DOKill(true);
         board.transform.DOShakePosition(0.35f, 0.2f, 24);
         Timer?.TakeTime(BlockArmadaEnemyRules.BiteSeconds);

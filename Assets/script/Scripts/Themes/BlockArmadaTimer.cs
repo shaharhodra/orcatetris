@@ -56,7 +56,11 @@ public class BlockArmadaTimer : MonoBehaviour
         clock.Add(BlockArmadaClock.Total);
         ShowClock();
         Banner("FULL TIME!", new Color(0.55f, 1f, 0.69f));
+        BlockArmadaSound.Play("fullTime");
     }
+
+    /// <summary>Where the clock is on screen (the hourglass flies there).</summary>
+    public RectTransform ClockTarget => clockText != null ? clockText.rectTransform : null;
 
     private void Awake() => Current = this;
 
@@ -149,6 +153,7 @@ public class BlockArmadaTimer : MonoBehaviour
             if (ThemeManager.instance != null)
                 ThemeManager.instance.AdvanceTheme();   // a new wave, a new sea
             Banner("WAVE " + (clock.Wave + 1), new Color(0.75f, 0.93f, 1f));
+            BlockArmadaSound.Play("wave");
         }
 
         ShowClock();
@@ -158,6 +163,7 @@ public class BlockArmadaTimer : MonoBehaviour
             over = true;
             ShapeDragHandler.InputBlocked = true;
             Banner("OUT OF TIME", new Color(1f, 0.55f, 0.5f));
+            BlockArmadaSound.Play("over");
             BlockArmadaEndScreen.MarkOutOfTime();
             DOVirtual.DelayedCall(1.2f, () => { if (revive != null) revive.EndGameOutOfTime(); });
         }
@@ -171,6 +177,7 @@ public class BlockArmadaTimer : MonoBehaviour
         {
             shownSeconds = s;
             clockText.text = BlockArmadaClock.Format(clock.Left);
+            if (s <= 10 && s > 0 && !over) BlockArmadaSound.Play(s <= 5 ? "tickLast" : "tick");
             if (danger && s <= 10 && s > 0)
             {
                 clockText.transform.DOKill(true);
@@ -186,6 +193,55 @@ public class BlockArmadaTimer : MonoBehaviour
             barFill.fillAmount = 1f - left / BarImageWidth;
             barFill.color = danger ? Danger : clock.Fraction <= 0.5f ? Warning : Green;
         }
+    }
+
+    // ---- the pirate hat in the porthole ----
+    // When a quarter of the time is left, the porthole's glass turns red and the hat's eyes light
+    // up, blinking, while the hat shakes, as in Block Armada. Placed over the bar art: the porthole
+    // sits at (348, 23) of the 373 x 46 bar image, the hat (37 x 23) just above its centre.
+    private Image hatGlass, hatPlain, hatLit;
+
+    private void BuildHat()
+    {
+        if (barFill == null || hatGlass != null) return;
+        BlockArmadaDecor decor = BlockArmadaDecor.Load();
+        if (decor == null || decor.pirateHatDanger == null) return;
+        hatGlass = BarChild("BA_PortholeGlass", BlockArmadaSpecialFx.DiscSprite, 348f, 23f, 30f, 30f);
+        hatGlass.color = new Color(0.88f, 0.21f, 0.29f, 0.8f);
+        hatPlain = BarChild("BA_Hat", decor.pirateHat, 347.5f, 21.5f, 37f, 23f);
+        hatLit = BarChild("BA_HatDanger", decor.pirateHatDanger, 347.5f, 21.5f, 37f, 23f);
+    }
+
+    private Image BarChild(string name, Sprite sprite, float cx, float cy, float w, float h)
+    {
+        var go = new GameObject(name, typeof(RectTransform));
+        var rt = (RectTransform)go.transform;
+        rt.SetParent(barFill.transform, false);
+        rt.anchorMin = new Vector2((cx - w * 0.5f) / BarImageWidth, 1f - (cy + h * 0.5f) / 46f);
+        rt.anchorMax = new Vector2((cx + w * 0.5f) / BarImageWidth, 1f - (cy - h * 0.5f) / 46f);
+        rt.offsetMin = rt.offsetMax = Vector2.zero;
+        var img = go.AddComponent<Image>();
+        img.sprite = sprite;
+        img.raycastTarget = false;
+        img.enabled = false;
+        return img;
+    }
+
+    private void LateUpdate()
+    {
+        if (clock == null) return;
+        BuildHat();
+        if (hatLit == null) return;
+        bool danger = clock.Fraction <= 0.25f && !over;
+        bool blink = Mathf.FloorToInt(Time.unscaledTime * 4f) % 2 == 0;
+        hatGlass.enabled = danger;
+        hatLit.enabled = danger && blink;
+        if (hatPlain != null) hatPlain.enabled = danger && !blink;
+        // It shakes a pixel side to side (one bar-image pixel is half a game pixel).
+        float px = ((RectTransform)barFill.transform).rect.width / BarImageWidth;
+        Vector2 jiggle = new Vector2(danger && Mathf.FloorToInt(Time.unscaledTime * 12f) % 2 == 0 ? px : 0f, 0f);
+        hatLit.rectTransform.anchoredPosition = jiggle;
+        if (hatPlain != null) hatPlain.rectTransform.anchoredPosition = jiggle;
     }
 
     // A big word over the board that pops in and fades away.

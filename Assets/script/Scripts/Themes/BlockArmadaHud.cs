@@ -132,6 +132,10 @@ public class BlockArmadaHud : MonoBehaviour
         if (BlockArmadaFeatures.Orca && r.scoreText != null)
             BuildOrca(r, decor);
 
+        // Special tile effects and sounds (Classic, with special tiles, chest or orca on).
+        if ((BlockArmadaFeatures.SpecialTiles || BlockArmadaFeatures.ChestHold || BlockArmadaFeatures.Orca) && r.scoreText != null)
+            gameObject.AddComponent<BlockArmadaSpecialFx>().Init(CanvasRoot(r.scoreText.transform), r.scoreText.font, r.scoreText.rectTransform);
+
         // The Adventure popups get Block Armada's look (graphics only).
         if (r.scoreText != null)
             BlockArmadaPopupSkin.SkinAll(r.scoreText.font);

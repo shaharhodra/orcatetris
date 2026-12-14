@@ -179,6 +179,7 @@ public class BlockArmadaOrca : MonoBehaviour
     {
         if (result.LettersFired <= 0 || Used || Ready) return;
         Collected = Mathf.Min(BlockArmadaOrcaRules.Letters, Collected + result.LettersFired);
+        BlockArmadaSound.Play("letter" + (Collected - 1));
         ShowState();
         RectTransform slot = (RectTransform)slots[Collected - 1].transform;
         slot.DOKill(true);
@@ -198,7 +199,7 @@ public class BlockArmadaOrca : MonoBehaviour
         button.DOScale(1f, 0.35f).SetEase(Ease.OutBack).SetLink(button.gameObject);
         BlockArmadaFx.Banner(root, font, "ORCA IS HERE!", new Color(1f, 0.42f, 0.42f));
         BlockArmadaTutorial.Teach(BlockArmadaTutorialRules.Orca);
-        SoundManager.instance?.PlayButtonClick();
+        BlockArmadaSound.Play("orcaArrive");
     }
 
     private void Update()
@@ -218,10 +219,11 @@ public class BlockArmadaOrca : MonoBehaviour
     private void Tap()
     {
         if (striking) return;
-        if (aiming) { StopAiming(); return; }
+        if (aiming) { StopAiming(); BlockArmadaSound.Play("orcaCancel"); return; }
         if (!Ready || BlockArmadaFx.PopupShowing()) return;
         aiming = true;
         pressing = false;
+        BlockArmadaSound.Play("orcaAim");
         aimCell = null;
         ShapeDragHandler.InputBlocked = true;   // a press on the board now aims, not drags
         button.localScale = Vector3.one;
@@ -363,6 +365,7 @@ public class BlockArmadaOrca : MonoBehaviour
         board.transform.DOKill(true);
         board.transform.DOShakePosition(0.45f, 0.3f, 28);
         SoundManager.instance?.PlayLineClear();
+        BlockArmadaSound.Play("orcaStrike");
 
         // She fills the clock, sends the pirates away, and a chest she hits still opens the box.
         if (BlockArmadaTimer.Current != null) BlockArmadaTimer.Current.Refill();

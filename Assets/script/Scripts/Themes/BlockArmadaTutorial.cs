@@ -168,7 +168,7 @@ public class BlockArmadaTutorial : MonoBehaviour
             ShapeDragHandler.InputBlocked = true;
             blockedInput = true;
         }
-        SoundManager.instance?.PlayButtonClick();
+        BlockArmadaSound.Play("card");
     }
 
     private static Sprite[] Frames(string key, BlockArmadaDecor decor)
@@ -230,7 +230,7 @@ public class BlockArmadaTutorial : MonoBehaviour
     {
         if (card == null || Time.unscaledTime - shownAt < MinShow) return;
         Close();
-        SoundManager.instance?.PlayButtonClick();
+        BlockArmadaSound.Play("cardClose");
     }
 
     private void Close()

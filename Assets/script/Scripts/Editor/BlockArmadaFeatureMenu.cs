@@ -53,6 +53,28 @@ public static class BlockArmadaFeatureMenu
         return true;
     }
 
+    private static int fxPreview;
+
+    // Play mode only: plays the next special tile's effect (keg, anchor, tide, hourglass, starfish,
+    // treasure, A) on a board cell, to see it without lining the tile up. Effects only: nothing
+    // is cleared or scored.
+    [MenuItem(Root + "Test: Play Next Special Effect", false, 204)]
+    private static void PlayNextSpecialEffect()
+    {
+        var board = Application.isPlaying ? Object.FindFirstObjectByType<GridBoard>() : null;
+        if (board == null)
+        {
+            Debug.Log("[BlockArmada] Enter Play mode in Classic first.");
+            return;
+        }
+        BlockArmadaSpecial[] all = { BlockArmadaSpecial.Bomb, BlockArmadaSpecial.Anchor, BlockArmadaSpecial.Tide,
+            BlockArmadaSpecial.Hourglass, BlockArmadaSpecial.Star, BlockArmadaSpecial.Chest, BlockArmadaSpecial.OrcaA1 };
+        BlockArmadaSpecial type = all[fxPreview++ % all.Length];
+        var cell = new Vector2Int(3, 2);
+        BlockArmadaSpecialBlock.RaiseFired(type, cell, board.GridToWorld(cell));
+        Debug.Log("[BlockArmada] Effect: " + type);
+    }
+
     private static int popupPreview;
 
     // Play mode only: shows the Adventure popups one after another (start, failed, complete, none)

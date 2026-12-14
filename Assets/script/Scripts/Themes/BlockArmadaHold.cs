@@ -168,6 +168,7 @@ public class BlockArmadaHold : MonoBehaviour
         label.enabled = false;
         chest.transform.DOKill(true);
         chest.transform.DOPunchScale(Vector3.one * boxSize * 0.25f, 0.25f, 6, 0.5f);
+        BlockArmadaSound.Play("stash");
 
         if (tray != null) tray.ReleaseShape(shape);
         return true;

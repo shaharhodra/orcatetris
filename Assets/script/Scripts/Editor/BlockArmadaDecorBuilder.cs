@@ -108,6 +108,8 @@ public static class BlockArmadaDecorBuilder
         decor.iconCombo = LoadSprite(Png + "ui/icons/icon_combo.png");
         decor.iconPower = LoadSprite(Png + "ui/icons/icon_power.png");
         decor.iconSkull = LoadSprite(Png + "ui/icons/icon_skull.png");
+        decor.pirateHatDanger = LoadSprite(Png + "ui/time_bar/pirate_hat_danger_eyes.png");
+        decor.pirateHat = LoadSprite(Png + "ui/time_bar/pirate_hat.png");
 
         if (EditorJsonUtility.ToJson(decor) == before) return;
         EditorUtility.SetDirty(decor);
