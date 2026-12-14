@@ -11881,6 +11881,14 @@ MonoBehaviour:
   backgroundRenderer: {fileID: 0}
   backgroundImage: {fileID: 1173293943}
   gridBoard: {fileID: 1414012165}
+  boardFrameRenderer: {fileID: 546012940}
+  blockArmadaHud:
+    backButton: {fileID: 842244852}
+    settingsButton: {fileID: 1679455216}
+    scoreText: {fileID: 1433654654}
+    bestText: {fileID: 171392471}
+    coinsText: {fileID: 1691677638}
+    oldCoinImage: {fileID: 1125270609}
   uiImages: []
 --- !u!4 &1810617435
 Transform:

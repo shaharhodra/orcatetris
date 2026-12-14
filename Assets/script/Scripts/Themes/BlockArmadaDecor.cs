@@ -18,5 +18,11 @@ public class BlockArmadaDecor : ScriptableObject
     [Tooltip("Seconds per frame of the ship animation.")]
     public float frameTime = 0.11f;
 
+    [Header("HUD")]
+    public Sprite homeButton;      // ui/buttons/button_home_square
+    public Sprite hudBox;          // ui/hud/hud_box_blank
+    public Sprite starIcon;        // ui/hud/star_score
+    public Sprite coinIcon;        // ui/icons/icon_coin
+
     public static BlockArmadaDecor Load() => Resources.Load<BlockArmadaDecor>(ResourcePath);
 }

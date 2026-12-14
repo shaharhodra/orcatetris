@@ -32,6 +32,10 @@ public class ThemeData : ScriptableObject
     [Header("Grid Cell Sprite")]
     public Sprite gridCellSprite;        // ספרייט לתאי הגריד
 
+    [Header("Board Frame (optional)")]
+    [Tooltip("A whole board drawn behind the cells, its frame showing around them. Leave empty to keep the scene's own frame as it is.")]
+    public Sprite boardFrameSprite;
+
     [Header("Preview Clear Particles")]
     [Tooltip("Optional particle prefab to play on grid cells in preview-clear state. Leave empty to keep each cell's own assigned prefab.")]
     public GameObject previewClearParticlePrefab;

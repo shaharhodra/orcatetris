@@ -13,6 +13,8 @@ public static class BlockArmadaDecorBuilder
     private const string Ships = "Assets/art/BlockArmada/png/ships/";
     private const string Background = "Assets/art/BlockArmada/png/backgrounds/game_background_clean.png";
     private const string ThemesFolder = "Assets/themes/BlockArmada";
+    private const string Ui = "Assets/art/BlockArmada/png/ui/";
+    private const string Boards = "Assets/art/BlockArmada/png/board/boards/";
 
     static BlockArmadaDecorBuilder()
     {
@@ -36,8 +38,14 @@ public static class BlockArmadaDecorBuilder
         Sprite[] pirate = LoadFrames("pirate_ship");
         if (hero == null || pirate == null) return;      // art not imported yet
 
+        Sprite home = LoadSprite(Ui + "buttons/button_home_square.png");
+        Sprite box = LoadSprite(Ui + "hud/hud_box_blank.png");
+        Sprite star = LoadSprite(Ui + "hud/star_score.png");
+        Sprite coin = LoadSprite(Ui + "icons/icon_coin.png");
+
         var decor = AssetDatabase.LoadAssetAtPath<BlockArmadaDecor>(AssetPath);
-        if (decor != null && Same(decor.heroShip, hero) && Same(decor.pirateShip, pirate)) return;
+        if (decor != null && Same(decor.heroShip, hero) && Same(decor.pirateShip, pirate) &&
+            decor.homeButton == home && decor.hudBox == box && decor.starIcon == star && decor.coinIcon == coin) return;
 
         if (decor == null)
         {
@@ -48,6 +56,10 @@ public static class BlockArmadaDecorBuilder
         }
         decor.heroShip = hero;
         decor.pirateShip = pirate;
+        decor.homeButton = home;
+        decor.hudBox = box;
+        decor.starIcon = star;
+        decor.coinIcon = coin;
         EditorUtility.SetDirty(decor);
         AssetDatabase.SaveAssets();
         Debug.Log("[Block Armada] Decor asset updated: " + AssetPath);
@@ -71,12 +83,40 @@ public static class BlockArmadaDecorBuilder
         foreach (string guid in AssetDatabase.FindAssets("t:ThemeData", new[] { ThemesFolder }))
         {
             var theme = AssetDatabase.LoadAssetAtPath<ThemeData>(AssetDatabase.GUIDToAssetPath(guid));
-            if (theme == null || theme.backgroundSprite == bg) continue;
-            theme.backgroundSprite = bg;
+            if (theme == null) continue;
+
+            bool changed = false;
+            if (theme.backgroundSprite != bg)
+            {
+                theme.backgroundSprite = bg;
+                changed = true;
+            }
+
+            // Each wave gets its own empty board as the frame behind the cells.
+            int wave = System.Array.IndexOf(WaveThemes, theme.name) + 1;
+            Sprite frame = wave > 0 ? LoadSprite($"{Boards}board_empty_wave_{wave}.png") : null;
+            if (frame != null && theme.boardFrameSprite != frame)
+            {
+                theme.boardFrameSprite = frame;
+                changed = true;
+            }
+
+            if (!changed) continue;
             EditorUtility.SetDirty(theme);
-            Debug.Log("[Block Armada] Background linked on theme " + theme.name);
+            Debug.Log("[Block Armada] Background and board linked on theme " + theme.name);
         }
         AssetDatabase.SaveAssets();
+    }
+
+    // The themes in the game's wave order (1 Open Sea ... 6 Ice Waters).
+    private static readonly string[] WaveThemes =
+        { "BA_OpenSea", "BA_GoldenSea", "BA_CoralReef", "BA_EmeraldBay", "BA_AmethystDeep", "BA_IceWaters" };
+
+    private static Sprite LoadSprite(string path)
+    {
+        var s = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        if (s == null) Debug.LogWarning("[Block Armada] Sprite not found: " + path);
+        return s;
     }
 
     private static Sprite[] LoadFrames(string ship)

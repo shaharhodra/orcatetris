@@ -23,6 +23,7 @@ MonoBehaviour:
   blockSpriteVariants: []
   squareColor: {r: 1, g: 1, b: 1, a: 1}
   gridCellSprite: {fileID: 21300000, guid: af13e85b84aa3984e8776fcd30496949, type: 3}
+  boardFrameSprite: {fileID: 21300000, guid: b958ce6e1aef7464da2073dfc2dfab5f, type: 3}
   previewClearParticlePrefab: {fileID: 4715996153622213367, guid: ae20b07969868bc489a9bf8ee9ce4697, type: 3}
   boardClearedParticlePrefab: {fileID: 2602148595556023593, guid: 69aa07138c2339f478fe967c385e636b, type: 3}
   gridGlowParticlePrefab: {fileID: 2455477053302891842, guid: 10e4756b30b4d404bb8933337713fccc, type: 3}

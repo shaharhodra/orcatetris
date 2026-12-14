@@ -32,6 +32,11 @@ public class ThemeManager : MonoBehaviour
     [SerializeField] private SpriteRenderer backgroundRenderer;
     [SerializeField] private Image backgroundImage;
     [SerializeField] private GridBoard gridBoard;
+    [Tooltip("The frame drawn around the board. Themes with a board frame sprite replace it; others leave it exactly as it is.")]
+    [SerializeField] private SpriteRenderer boardFrameRenderer;
+
+    [Header("Block Armada HUD (used only with the Block Armada themes)")]
+    [SerializeField] private BlockArmadaHud.Refs blockArmadaHud;
 
     [Header("Optional Tintable Objects")]
     [SerializeField] private List<Image> uiImages = new List<Image>();
@@ -43,6 +48,12 @@ public class ThemeManager : MonoBehaviour
     private ParticleSystem[] gridGlowParticleSystems;
     private Tween gridGlowStopTween;
 
+    // The scene's own board frame, restored for themes without a frame sprite.
+    private Sprite originalFrameSprite;
+    private Color originalFrameColor;
+    private Vector3 originalFrameScale;
+    private int originalFrameOrder;
+
     private void Awake()
     {
         if (instance == null)
@@ -51,6 +62,14 @@ public class ThemeManager : MonoBehaviour
         {
             Destroy(gameObject);
             return;
+        }
+
+        if (boardFrameRenderer != null)
+        {
+            originalFrameSprite = boardFrameRenderer.sprite;
+            originalFrameColor = boardFrameRenderer.color;
+            originalFrameScale = boardFrameRenderer.transform.localScale;
+            originalFrameOrder = boardFrameRenderer.sortingOrder;
         }
     }
 
@@ -66,6 +85,9 @@ public class ThemeManager : MonoBehaviour
 
         if (UsingBlockArmada && backgroundImage != null)
             BlockArmadaShips.Attach(backgroundImage.rectTransform, gridBoard);
+
+        if (UsingBlockArmada)
+            BlockArmadaHud.Attach(blockArmadaHud);
 
         if (GameManager.instance != null)
             GameManager.instance.OnLevelRestartedEvent += HandleOnLevelRestartedEvent;
@@ -214,6 +236,8 @@ public class ThemeManager : MonoBehaviour
                 transitionSequence.Join(backgroundImage.DOColor(theme.backgroundTint, duration));
         }
 
+        ApplyBoardFrame(theme);
+
         // Grid cells — apply sprite and/or color
         if (gridBoard != null)
         {
@@ -252,6 +276,42 @@ public class ThemeManager : MonoBehaviour
 
     // Swaps the grid-glow particle instance to match the active theme, ready to be
     // burst-played by PlayGridGlowBurst() — it no longer plays continuously.
+    // A theme with a board frame sprite draws a whole board behind the cells,
+    // sized so its 8x8 slots line up with the grid (the Block Armada boards
+    // are 184 game px for 176 px of cells: a 4 px frame on each side).
+    private const float BoardImageToCells = 184f / 176f;
+
+    private void ApplyBoardFrame(ThemeData theme)
+    {
+        if (boardFrameRenderer == null)
+            return;
+
+        if (theme.boardFrameSprite == null)
+        {
+            boardFrameRenderer.sprite = originalFrameSprite;
+            boardFrameRenderer.color = originalFrameColor;
+            boardFrameRenderer.transform.localScale = originalFrameScale;
+            boardFrameRenderer.sortingOrder = originalFrameOrder;
+            return;
+        }
+
+        boardFrameRenderer.sprite = theme.boardFrameSprite;
+        boardFrameRenderer.color = Color.white;
+        boardFrameRenderer.sortingOrder = 0;      // behind the cells (1) and blocks (2)
+
+        if (gridBoard != null)
+        {
+            Vector2 spriteSize = theme.boardFrameSprite.bounds.size;
+            float targetW = gridBoard.width * gridBoard.cellSize * BoardImageToCells;
+            float targetH = gridBoard.height * gridBoard.cellSize * BoardImageToCells;
+            Vector3 parentScale = boardFrameRenderer.transform.parent != null
+                ? boardFrameRenderer.transform.parent.lossyScale : Vector3.one;
+            boardFrameRenderer.transform.localScale = new Vector3(
+                targetW / spriteSize.x / parentScale.x,
+                targetH / spriteSize.y / parentScale.y, 1f);
+        }
+    }
+
     private void ApplyGridGlowParticle(ThemeData theme)
     {
         gridGlowStopTween?.Kill();
