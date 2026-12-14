@@ -21,7 +21,7 @@ public class BlockArmadaArtImporter : AssetPostprocessor
     [Serializable] private class SheetData { public string image; public SheetFrame[] frames; public int density = 2; public float[] pivot; }
 
     // Bump when the settings below change, so Unity reimports the pack with them.
-    public override uint GetVersion() => 2;
+    public override uint GetVersion() => 3;
 
     private void OnPreprocessTexture()
     {
@@ -46,6 +46,7 @@ public class BlockArmadaArtImporter : AssetPostprocessor
         importer.ReadTextureSettings(settings);
         settings.spriteMeshType = SpriteMeshType.FullRect;   // pixel art: no tight mesh cutting into edge pixels
         settings.spriteExtrude = 0;
+        settings.spriteBorder = NineSliceBorder(path);
         importer.SetTextureSettings(settings);
 
         if (sheet != null) SliceSheet(importer, path, sheet);
@@ -70,6 +71,17 @@ public class BlockArmadaArtImporter : AssetPostprocessor
         if (rel.StartsWith("board/slots/"))
             return WorldPxPerUnit * CellSpritePrefabScale;
         return null;
+    }
+
+    // The blank boxes and buttons stretch to any width as 9-slice sprites: their rounded
+    // corners and outline (10 PNG px) keep their size.
+    private static Vector4 NineSliceBorder(string path)
+    {
+        const string Png = Root + "png/";
+        string rel = path.StartsWith(Png, StringComparison.Ordinal) ? path.Substring(Png.Length) : "";
+        if (rel == "ui/hud/hud_box_blank.png" || rel.StartsWith("ui/buttons/blank/"))
+            return new Vector4(10, 10, 10, 10);
+        return Vector4.zero;
     }
 
     /// <summary>The home-screen ships carry 4 PNG pixels per game pixel, everything else 2.</summary>

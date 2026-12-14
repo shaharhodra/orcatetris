@@ -43,6 +43,9 @@ public class AdventureTargetUI : MonoBehaviour
         public TextMeshProUGUI CountText;
     }
 
+    // The goal counters as set up in the scene (read by the Block Armada HUD to restyle them).
+    public TargetUIItem[] ManualItems => manualUIItems;
+
     // Runtime: one UI entry per target type
     private Dictionary<ColectionTypes, TargetUIEntry> entries = new Dictionary<ColectionTypes, TargetUIEntry>();
 

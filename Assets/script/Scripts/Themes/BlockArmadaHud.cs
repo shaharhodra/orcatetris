@@ -20,7 +20,16 @@ public class BlockArmadaHud : MonoBehaviour
         public TextMeshProUGUI bestText;
         public TextMeshProUGUI coinsText;
         public Image oldCoinImage;
+        [Tooltip("Adventure's goal counters; each gets its own box in the top row.")]
+        public AdventureTargetUI adventureTargets;
     }
+
+    private static readonly Rect GoalsRow = new Rect(35f, 7f, 132f, 25f);   // where score and best sit in Classic
+    private const float GoalGap = 3f, GoalMaxWidth = 42f;
+
+    private AdventureTargetUI.TargetUIItem[] goalItems;
+    private readonly System.Collections.Generic.List<Placed> goalPlaced = new System.Collections.Generic.List<Placed>();
+    private int goalsSignature = -1;
 
     private const float ScreenW = 195f;
 
@@ -32,7 +41,7 @@ public class BlockArmadaHud : MonoBehaviour
 
     private static readonly Color Gold = new Color(1f, 0.84f, 0.35f, 1f);
 
-    private struct Placed { public RectTransform rt; public Rect rect; }
+    private struct Placed { public RectTransform rt; public Rect rect; public bool center; }
     private readonly System.Collections.Generic.List<Placed> placed = new System.Collections.Generic.List<Placed>();
     private Vector2Int laidOutFor;
 
@@ -100,7 +109,128 @@ public class BlockArmadaHud : MonoBehaviour
         if (r.settingsButton != null)
             Track(r.settingsButton, SettingsRect);
 
+        if (r.adventureTargets != null)
+            BuildGoals(r.adventureTargets, decor);
+
         Layout();
+    }
+
+    // Adventure's goal counters: each one in a box (icon left, count right).
+    // Their roots stay the same objects, so the counting, the punch and the
+    // symbols flying into the icons keep working.
+    private void BuildGoals(AdventureTargetUI targets, BlockArmadaDecor decor)
+    {
+        goalItems = targets.ManualItems;
+        if (goalItems == null) return;
+
+        foreach (var item in goalItems)
+        {
+            if (item == null || item.Root == null) continue;
+
+            // The holder arranged the counters itself; from now on we place them.
+            var group = item.Root.parent != null ? item.Root.parent.GetComponent<LayoutGroup>() : null;
+            if (group != null) group.enabled = false;
+
+            // Hide the old backgrounds, keep the icon and the count.
+            for (int i = 0; i < item.Root.childCount; i++)
+            {
+                Transform child = item.Root.GetChild(i);
+                bool keep = (item.Icon != null && child == item.Icon.transform) ||
+                            (item.CountText != null && child == item.CountText.transform);
+                if (!keep) child.gameObject.SetActive(false);
+            }
+
+            var box = new GameObject("BA_GoalBox", typeof(RectTransform), typeof(Image));
+            var boxRt = (RectTransform)box.transform;
+            boxRt.SetParent(item.Root, false);
+            boxRt.SetAsFirstSibling();
+            boxRt.anchorMin = Vector2.zero;
+            boxRt.anchorMax = Vector2.one;
+            boxRt.offsetMin = boxRt.offsetMax = Vector2.zero;
+            var img = box.GetComponent<Image>();
+            img.sprite = decor.hudBox;
+            img.type = Image.Type.Sliced;
+            img.raycastTarget = false;
+
+            if (item.Icon != null)
+            {
+                RectTransform icon = item.Icon.rectTransform;
+                icon.anchorMin = new Vector2(0f, 0.2f);
+                icon.anchorMax = new Vector2(0f, 0.8f);
+                icon.pivot = new Vector2(0f, 0.5f);
+                item.Icon.preserveAspect = true;
+            }
+            if (item.CountText != null)
+            {
+                RectTransform text = item.CountText.rectTransform;
+                text.SetParent(item.Root, false);
+                var tmp = item.CountText;
+                tmp.enableAutoSizing = true;
+                tmp.fontSizeMin = 4f;
+                tmp.fontSizeMax = 200f;
+                tmp.alignment = TextAlignmentOptions.Center;
+                tmp.textWrappingMode = TextWrappingModes.NoWrap;
+                tmp.margin = Vector4.zero;
+                tmp.enableVertexGradient = false;
+                tmp.colorGradientPreset = null;
+                tmp.color = Color.white;
+            }
+        }
+    }
+
+    // Spreads the visible goal counters over the top row, centred; runs again
+    // whenever a level shows a different set of goals.
+    private void LayoutGoals()
+    {
+        goalPlaced.Clear();
+        if (goalItems == null) return;
+
+        var shown = new System.Collections.Generic.List<AdventureTargetUI.TargetUIItem>();
+        foreach (var item in goalItems)
+            if (item != null && item.Root != null && item.Root.gameObject.activeSelf) shown.Add(item);
+        if (shown.Count == 0) return;
+
+        int n = shown.Count;
+        float w = Mathf.Min(GoalMaxWidth, (GoalsRow.width - GoalGap * (n - 1)) / n);
+        float total = n * w + (n - 1) * GoalGap;
+        float x = GoalsRow.x + (GoalsRow.width - total) * 0.5f;
+
+        foreach (var item in shown)
+        {
+            var rect = new Rect(x, GoalsRow.y, w, GoalsRow.height);
+            goalPlaced.Add(new Placed { rt = (RectTransform)item.Root, rect = rect, center = true });
+
+            float iconW = 14f;
+            if (item.Icon != null)
+            {
+                RectTransform icon = item.Icon.rectTransform;
+                icon.anchorMin = new Vector2(3f / w, 0.18f);
+                icon.anchorMax = new Vector2((3f + iconW) / w, 0.82f);
+                icon.pivot = new Vector2(0.5f, 0.5f);
+                icon.offsetMin = icon.offsetMax = Vector2.zero;
+            }
+            if (item.CountText != null)
+            {
+                RectTransform text = item.CountText.rectTransform;
+                text.localScale = Vector3.one;
+                text.anchorMin = new Vector2((4f + iconW) / w, 0.18f);
+                text.anchorMax = new Vector2(1f - 3f / w, 0.86f);
+                text.pivot = new Vector2(0.5f, 0.5f);
+                text.offsetMin = text.offsetMax = Vector2.zero;
+            }
+            x += w + GoalGap;
+        }
+
+        foreach (Placed p in goalPlaced) PlaceOne(p);
+    }
+
+    private int GoalsSignature()
+    {
+        if (goalItems == null) return 0;
+        int sig = 0;
+        for (int i = 0; i < goalItems.Length; i++)
+            if (goalItems[i] != null && goalItems[i].Root != null && goalItems[i].Root.gameObject.activeSelf) sig |= 1 << i;
+        return sig;
     }
 
     private static RectTransform CanvasRoot(Transform t)
@@ -180,31 +310,46 @@ public class BlockArmadaHud : MonoBehaviour
     private void Layout()
     {
         laidOutFor = new Vector2Int(Screen.width, Screen.height);
-        foreach (Placed p in placed)
+        foreach (Placed p in placed) PlaceOne(p);
+        goalsSignature = GoalsSignature();
+        LayoutGoals();
+    }
+
+    private static void PlaceOne(Placed p)
+    {
+        if (p.rt == null) return;
+        RectTransform root = CanvasRoot(p.rt);
+        RectTransform parent = p.rt.parent as RectTransform;
+        if (root == null || parent == null) return;
+
+        float k = root.rect.width / ScreenW;      // canvas units per game pixel
+
+        // The rect is given relative to the canvas root's top left; convert
+        // that point into the parent's space.
+        Vector2 corner = p.center ? new Vector2(p.rect.x + p.rect.width * 0.5f, p.rect.y + p.rect.height * 0.5f)
+                                  : new Vector2(p.rect.x, p.rect.y);
+        Vector3 world = root.TransformPoint(new Vector3(root.rect.xMin + corner.x * k, root.rect.yMax - corner.y * k, 0f));
+        Vector2 local = parent.InverseTransformPoint(world);
+        Vector2 parentScale = new Vector2(parent.lossyScale.x / root.lossyScale.x,
+                                          parent.lossyScale.y / root.lossyScale.y);
+
+        p.rt.localScale = Vector3.one;
+        p.rt.localRotation = Quaternion.identity;
+        p.rt.anchorMin = p.rt.anchorMax = parent.pivot;
+        p.rt.pivot = p.center ? new Vector2(0.5f, 0.5f) : new Vector2(0f, 1f);
+        // The anchor sits on the parent's pivot, and InverseTransformPoint
+        // measures from the pivot too, so the local point is the position.
+        p.rt.anchoredPosition = local;
+        p.rt.sizeDelta = new Vector2(p.rect.width * k / parentScale.x, p.rect.height * k / parentScale.y);
+
+        // Sliced boxes inside keep a 5 game px border at this scale.
+        foreach (Image img in p.rt.GetComponentsInChildren<Image>(true))
         {
-            if (p.rt == null) continue;
-            RectTransform root = CanvasRoot(p.rt);
-            RectTransform parent = p.rt.parent as RectTransform;
-            if (root == null || parent == null) continue;
-
-            float k = root.rect.width / ScreenW;      // canvas units per game pixel
-
-            // The rect is given relative to the canvas root's top left; convert
-            // that point into the parent's space.
-            Vector3 topLeftWorld = root.TransformPoint(new Vector3(root.rect.xMin + p.rect.x * k,
-                                                                     root.rect.yMax - p.rect.y * k, 0f));
-            Vector2 local = parent.InverseTransformPoint(topLeftWorld);
-            Vector2 parentScale = new Vector2(parent.lossyScale.x / root.lossyScale.x,
-                                              parent.lossyScale.y / root.lossyScale.y);
-
-            p.rt.localScale = Vector3.one;
-            p.rt.localRotation = Quaternion.identity;
-            p.rt.anchorMin = p.rt.anchorMax = parent.pivot;
-            p.rt.pivot = new Vector2(0f, 1f);
-            // The anchor sits on the parent's pivot, and InverseTransformPoint
-            // measures from the pivot too, so the local point is the position.
-            p.rt.anchoredPosition = local;
-            p.rt.sizeDelta = new Vector2(p.rect.width * k / parentScale.x, p.rect.height * k / parentScale.y);
+            if (img.type != Image.Type.Sliced || img.sprite == null) continue;
+            Canvas c = img.canvas;
+            float refPpu = c != null ? c.referencePixelsPerUnit : 100f;
+            float borderUnits = 5f * k / parentScale.x;
+            img.pixelsPerUnitMultiplier = (10f * refPpu / img.sprite.pixelsPerUnit) / Mathf.Max(0.0001f, borderUnits);
         }
     }
 
@@ -213,8 +358,14 @@ public class BlockArmadaHud : MonoBehaviour
     private void Update()
     {
         // The canvases may not have their final size on the first frames, so
-        // lay out again for a few frames, then only when the screen changes.
+        // lay out again for a few frames, then only when the screen changes,
+        // and the goal counters whenever a level shows a different set.
         if (framesSinceBuild++ < 5 || laidOutFor.x != Screen.width || laidOutFor.y != Screen.height)
             Layout();
+        else if (goalItems != null && GoalsSignature() != goalsSignature)
+        {
+            goalsSignature = GoalsSignature();
+            LayoutGoals();
+        }
     }
 }

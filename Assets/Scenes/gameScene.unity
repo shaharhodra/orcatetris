@@ -11889,6 +11889,7 @@ MonoBehaviour:
     bestText: {fileID: 171392471}
     coinsText: {fileID: 1691677638}
     oldCoinImage: {fileID: 1125270609}
+    adventureTargets: {fileID: 1391310334}
   uiImages: []
 --- !u!4 &1810617435
 Transform:
