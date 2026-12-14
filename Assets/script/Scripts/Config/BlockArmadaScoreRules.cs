@@ -7,6 +7,8 @@ using System;
 ///   placing a piece      1 point per cell
 ///   clearing lines       10 x lines² x streak bonus, where the streak bonus grows by 0.5 for each
 ///                        clearing move in a row, up to x3.5 (a streak of 6)
+///   special tiles        3 points for each extra cell they clear, and every starfish set off
+///                        doubles the clearing points of that move
 ///   clearing the board   50 more
 ///
 /// A move that clears nothing ends the streak.
@@ -17,6 +19,7 @@ public sealed class BlockArmadaScoreRules
     public const int LineBase = 10;
     public const double StreakStep = 0.5;
     public const int MaxStreakSteps = 5;
+    public const int PointsPerExtraCell = 3;
     public const int BoardClearBonus = 50;
 
     /// <summary>Clearing moves in a row so far, this one included once scored.</summary>
@@ -25,7 +28,7 @@ public sealed class BlockArmadaScoreRules
     public void Reset() => Streak = 0;
 
     /// <summary>Points for one move, and moves the streak along.</summary>
-    public int ScoreMove(int placedCells, int linesCleared, bool boardCleared)
+    public int ScoreMove(int placedCells, int linesCleared, bool boardCleared, int extraCells = 0, int stars = 0)
     {
         int points = Math.Max(0, placedCells) * PointsPerPlacedCell;
         if (linesCleared <= 0)
@@ -36,7 +39,9 @@ public sealed class BlockArmadaScoreRules
 
         Streak++;
         double streakBonus = 1 + Math.Min(Streak - 1, MaxStreakSteps) * StreakStep;
-        points += (int)Math.Round(LineBase * linesCleared * linesCleared * streakBonus, MidpointRounding.AwayFromZero);
+        double clearing = LineBase * linesCleared * linesCleared * streakBonus + Math.Max(0, extraCells) * PointsPerExtraCell;
+        clearing *= Math.Pow(2, Math.Max(0, stars));
+        points += (int)Math.Round(clearing, MidpointRounding.AwayFromZero);
         if (boardCleared)
             points += BoardClearBonus;
         return points;

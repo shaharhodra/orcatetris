@@ -30,8 +30,15 @@ public struct LineClearResult
     public Dictionary<ColectionTypes, int> ClearedSymbols { get; }
     public List<ClearedSymbolVisual> ClearedSymbolVisuals { get; }
 
-    public LineClearResult(int rowsCleared, int columnsCleared, int cellsCleared, Dictionary<ColectionTypes, int> clearedSymbols = null, List<ClearedSymbolVisual> clearedSymbolVisuals = null)
+    // Block Armada special tiles (Classic, when their switch is on): blocks they cleared beyond
+    // the full lines, and how many starfish went off. Both 0 otherwise.
+    public int ExtraCellsCleared { get; }
+    public int StarsFired { get; }
+
+    public LineClearResult(int rowsCleared, int columnsCleared, int cellsCleared, Dictionary<ColectionTypes, int> clearedSymbols = null, List<ClearedSymbolVisual> clearedSymbolVisuals = null, int extraCellsCleared = 0, int starsFired = 0)
     {
+        ExtraCellsCleared = extraCellsCleared;
+        StarsFired = starsFired;
         RowsCleared = rowsCleared;
         ColumnsCleared = columnsCleared;
         CellsCleared = cellsCleared;

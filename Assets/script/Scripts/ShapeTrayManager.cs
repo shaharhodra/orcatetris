@@ -684,6 +684,10 @@ public class ShapeTrayManager : MonoBehaviour
                 handler.Init(board, placer, shape);
         }
 
+        // Block Armada special tiles: Classic only, and only with their switch on.
+        if (!isAdventureMode)
+            BlockArmadaSpecialBlock.Deal(activeShapes);
+
         CheckNoMovesAndMaybeRevive();
     }
 

@@ -34,5 +34,28 @@ public class BlockArmadaDecor : ScriptableObject
     public Sprite buttonEndless;   // ui/buttons/button_endless
     public Sprite buttonStory;     // ui/buttons/button_story_mode_locked
 
-    public static BlockArmadaDecor Load() => Resources.Load<BlockArmadaDecor>(ResourcePath);
+    [Header("Special tiles (board/special, 16 frames each)")]
+    public Sprite[] specialBomb;     // special_powder_keg
+    public Sprite[] specialAnchor;   // special_anchor
+    public Sprite[] specialTide;     // special_tide
+    public Sprite[] specialStar;     // special_starfish
+
+    public Sprite[] SpecialFrames(BlockArmadaSpecial type)
+    {
+        switch (type)
+        {
+            case BlockArmadaSpecial.Bomb: return specialBomb;
+            case BlockArmadaSpecial.Anchor: return specialAnchor;
+            case BlockArmadaSpecial.Tide: return specialTide;
+            case BlockArmadaSpecial.Star: return specialStar;
+            default: return null;
+        }
+    }
+
+    private static BlockArmadaDecor cached;
+    public static BlockArmadaDecor Load()
+    {
+        if (cached == null) cached = Resources.Load<BlockArmadaDecor>(ResourcePath);
+        return cached;
+    }
 }

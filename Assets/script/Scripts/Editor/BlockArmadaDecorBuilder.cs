@@ -67,6 +67,12 @@ public static class BlockArmadaDecorBuilder
         decor.buttonEndless = LoadSprite(Ui + "buttons/button_endless.png");
         decor.buttonStory = LoadSprite(Ui + "buttons/button_story_mode_locked.png");
 
+        string specials = Png + "board/special/";
+        decor.specialBomb = LoadFrames(specials, "special_powder_keg", 16);
+        decor.specialAnchor = LoadFrames(specials, "special_anchor", 16);
+        decor.specialTide = LoadFrames(specials, "special_tide", 16);
+        decor.specialStar = LoadFrames(specials, "special_starfish", 16);
+
         if (EditorJsonUtility.ToJson(decor) == before) return;
         EditorUtility.SetDirty(decor);
         AssetDatabase.SaveAssets();

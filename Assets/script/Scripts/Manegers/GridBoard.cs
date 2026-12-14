@@ -859,6 +859,29 @@ public class GridBoard : MonoBehaviour
                 shouldClear[x, y] = true;
         }
 
+        // Block Armada special tiles: anything they reach is cleared too. Only blocks dealt with
+        // the switch on carry a special, so without it nothing here changes.
+        int lineCells = 0, starsFired = 0;
+        bool anySpecial = false;
+        BlockArmadaSpecial[,] specials = null;
+        if (placedBlocks != null)
+        {
+            for (int x = 0; x < width && !anySpecial; x++)
+                for (int y = 0; y < height; y++)
+                    if (BlockArmadaSpecialBlock.Of(placedBlocks[x, y]) != BlockArmadaSpecial.None) { anySpecial = true; break; }
+        }
+        if (anySpecial)
+        {
+            for (int x = 0; x < width; x++)
+                for (int y = 0; y < height; y++)
+                    if (shouldClear[x, y] && cells[x, y] != null && cells[x, y].occupied) lineCells++;
+            specials = new BlockArmadaSpecial[width, height];
+            for (int x = 0; x < width; x++)
+                for (int y = 0; y < height; y++)
+                    specials[x, y] = BlockArmadaSpecialBlock.Of(placedBlocks[x, y]);
+            starsFired = BlockArmadaSpecialRules.Expand(specials, shouldClear);
+        }
+
         int cleared = 0;
         int rowsCleared = 0;
         int colsCleared = 0;
@@ -915,7 +938,8 @@ public class GridBoard : MonoBehaviour
             }
         }
 
-        return new LineClearResult(rowsCleared, colsCleared, cleared, clearedSymbols, clearedSymbolVisuals);
+        int extraCells = anySpecial ? Mathf.Max(0, cleared - lineCells) : 0;
+        return new LineClearResult(rowsCleared, colsCleared, cleared, clearedSymbols, clearedSymbolVisuals, extraCells, starsFired);
     }
 
     /// <summary>

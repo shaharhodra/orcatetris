@@ -143,6 +143,7 @@ public class ScoreManager : Singleton<ScoreManager>
         targetScore = 0;
         lastAwardedThreshold = 0;
         BlockArmadaRules.Reset();
+        BlockArmadaSpecialBlock.ResetRun();   // a new run: special tiles start again from the third tray
         OnScoreUpdatedEvent?.Invoke(Score);
     }
 

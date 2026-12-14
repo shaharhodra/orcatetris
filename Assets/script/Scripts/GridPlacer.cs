@@ -219,7 +219,8 @@ public class GridPlacer : MonoBehaviour
         {
             clearResult = board.ClearFullLinesDetailed();
             bool cleared = clearResult.LinesCleared > 0 && board.IsBoardEmpty();
-            scoreManager.AddScore(scoreManager.BlockArmadaRules.ScoreMove(offsets.Length, clearResult.LinesCleared, cleared));
+            scoreManager.AddScore(scoreManager.BlockArmadaRules.ScoreMove(offsets.Length, clearResult.LinesCleared, cleared,
+                clearResult.ExtraCellsCleared, clearResult.StarsFired));
         }
         else if (scoreManager != null && isClassicMode)
         {

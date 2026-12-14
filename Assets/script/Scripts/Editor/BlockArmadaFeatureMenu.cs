@@ -37,6 +37,22 @@ public static class BlockArmadaFeatureMenu
     [MenuItem(Root + "All Off", false, 101)]
     private static void AllOff() { foreach (var k in RemoteConfigKeys.BlockArmadaFeatureKeys) Set(k, false); }
 
+    [MenuItem(Root + "Test: Specials On Every Tray", false, 200)]
+    private static void EveryTray()
+    {
+        bool on = PlayerPrefs.GetInt(BlockArmadaSpecialBlock.TestEveryTrayPref, 0) != 1;
+        PlayerPrefs.SetInt(BlockArmadaSpecialBlock.TestEveryTrayPref, on ? 1 : 0);
+        PlayerPrefs.Save();
+        Debug.Log($"[BlockArmada] Specials on every tray (test): {(on ? "ON" : "off")}");
+    }
+
+    [MenuItem(Root + "Test: Specials On Every Tray", true)]
+    private static bool EveryTrayCheck()
+    {
+        Menu.SetChecked(Root + "Test: Specials On Every Tray", PlayerPrefs.GetInt(BlockArmadaSpecialBlock.TestEveryTrayPref, 0) == 1);
+        return true;
+    }
+
     private static bool IsSet(string key) => PlayerPrefs.GetInt(BlockArmadaFeatures.OverridePrefKey(key), 0) == 1;
 
     private static void Toggle(string key) => Set(key, !IsSet(key));
