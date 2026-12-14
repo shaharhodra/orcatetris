@@ -23,6 +23,9 @@ public class BlockArmadaDecor : ScriptableObject
     public Sprite hudBox;          // ui/hud/hud_box_blank
     public Sprite starIcon;        // ui/hud/star_score
     public Sprite coinIcon;        // ui/icons/icon_coin
+    public Sprite clockIcon;       // ui/icons/icon_clock_hud
+    public Sprite timeBarEmpty;    // ui/time_bar/time_bar_empty
+    public Sprite timeBarFull;     // ui/time_bar/time_bar_green_full
 
     [Header("Home screen")]
     public Sprite homeBackground;  // backgrounds/home_background
@@ -39,6 +42,7 @@ public class BlockArmadaDecor : ScriptableObject
     public Sprite[] specialAnchor;   // special_anchor
     public Sprite[] specialTide;     // special_tide
     public Sprite[] specialStar;     // special_starfish
+    public Sprite[] specialHourglass;// special_hourglass
 
     public Sprite[] SpecialFrames(BlockArmadaSpecial type)
     {
@@ -48,6 +52,7 @@ public class BlockArmadaDecor : ScriptableObject
             case BlockArmadaSpecial.Anchor: return specialAnchor;
             case BlockArmadaSpecial.Tide: return specialTide;
             case BlockArmadaSpecial.Star: return specialStar;
+            case BlockArmadaSpecial.Hourglass: return specialHourglass;
             default: return null;
         }
     }

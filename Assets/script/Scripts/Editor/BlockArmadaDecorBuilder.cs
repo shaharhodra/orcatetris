@@ -57,6 +57,9 @@ public static class BlockArmadaDecorBuilder
         decor.hudBox = LoadSprite(Ui + "hud/hud_box_blank.png");
         decor.starIcon = LoadSprite(Ui + "hud/star_score.png");
         decor.coinIcon = LoadSprite(Ui + "icons/icon_coin.png");
+        decor.clockIcon = LoadSprite(Ui + "icons/icon_clock_hud.png");
+        decor.timeBarEmpty = LoadSprite(Ui + "time_bar/time_bar_empty.png");
+        decor.timeBarFull = LoadSprite(Ui + "time_bar/time_bar_green_full.png");
 
         decor.homeBackground = LoadSprite(Png + "backgrounds/home_background.png");
         decor.homeSea = LoadFrames(Png + "backgrounds/", "home_sea", 32);
@@ -72,6 +75,7 @@ public static class BlockArmadaDecorBuilder
         decor.specialAnchor = LoadFrames(specials, "special_anchor", 16);
         decor.specialTide = LoadFrames(specials, "special_tide", 16);
         decor.specialStar = LoadFrames(specials, "special_starfish", 16);
+        decor.specialHourglass = LoadFrames(specials, "special_hourglass", 16);
 
         if (EditorJsonUtility.ToJson(decor) == before) return;
         EditorUtility.SetDirty(decor);

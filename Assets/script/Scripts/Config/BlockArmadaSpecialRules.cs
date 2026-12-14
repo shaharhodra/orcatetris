@@ -8,6 +8,7 @@ public enum BlockArmadaSpecial
     Anchor = 2,  // clears its whole column
     Tide = 3,    // clears its whole row and column
     Star = 4,    // starfish: doubles the points of the move that clears it
+    Hourglass = 5, // gives 10 s back (dealt only when the timer is on)
 }
 
 /// <summary>
@@ -31,25 +32,37 @@ public static class BlockArmadaSpecialRules
         BlockArmadaSpecial.Tide, BlockArmadaSpecial.Star,
     };
 
+    /// <summary>The pool when the timer is on too: hourglasses come as often as bombs, as in the HTML game.</summary>
+    public static readonly BlockArmadaSpecial[] DealPoolWithTimer =
+    {
+        BlockArmadaSpecial.Bomb, BlockArmadaSpecial.Bomb, BlockArmadaSpecial.Hourglass, BlockArmadaSpecial.Hourglass,
+        BlockArmadaSpecial.Anchor, BlockArmadaSpecial.Tide, BlockArmadaSpecial.Star,
+    };
+
     /// <summary>Whether the tray with this number (counting from 1) gets a special, for a roll in [0, 1).</summary>
     public static bool ShouldDeal(int trayNumber, double roll) =>
         trayNumber >= FirstTrayWithSpecials && roll < DealChance;
 
     /// <summary>The special for a roll in [0, 1).</summary>
-    public static BlockArmadaSpecial Pick(double roll)
+    public static BlockArmadaSpecial Pick(double roll, bool withTimer = false)
     {
-        int i = (int)(roll * DealPool.Length);
+        var pool = withTimer ? DealPoolWithTimer : DealPool;
+        int i = (int)(roll * pool.Length);
         if (i < 0) i = 0;
-        if (i >= DealPool.Length) i = DealPool.Length - 1;
-        return DealPool[i];
+        if (i >= pool.Length) i = pool.Length - 1;
+        return pool[i];
     }
 
     /// <summary>
     /// Sets off every special inside <paramref name="clear"/> and marks the cells they reach, until
     /// nothing new goes off. Both arrays are indexed [x, y]. Returns how many starfish went off.
     /// </summary>
-    public static int Expand(BlockArmadaSpecial[,] specials, bool[,] clear)
+    public static int Expand(BlockArmadaSpecial[,] specials, bool[,] clear) => Expand(specials, clear, out _);
+
+    /// <summary>As above, also counting the hourglasses that went off.</summary>
+    public static int Expand(BlockArmadaSpecial[,] specials, bool[,] clear, out int hourglasses)
     {
+        hourglasses = 0;
         int width = clear.GetLength(0), height = clear.GetLength(1);
         var fired = new bool[width, height];
         var queue = new Queue<(int x, int y)>();
@@ -89,6 +102,9 @@ public static class BlockArmadaSpecialRules
                     break;
                 case BlockArmadaSpecial.Star:
                     stars++;
+                    break;
+                case BlockArmadaSpecial.Hourglass:
+                    hourglasses++;
                     break;
             }
         }

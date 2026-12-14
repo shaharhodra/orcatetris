@@ -164,6 +164,17 @@ public class ReviveManager : MonoBehaviour
         reviveCountdownCoroutine = StartCoroutine(ReviveCountdownRoutine());
     }
 
+    /// <summary>
+    /// Block Armada's clock ran out (Classic with the timer switch on): the game ends at once,
+    /// with no revive, as in Block Armada.
+    /// </summary>
+    public void EndGameOutOfTime()
+    {
+        if (popupOpen)
+            return;
+        TriggerGameOver();
+    }
+
     public void ConfirmRevive()
     {
         if (!popupOpen)

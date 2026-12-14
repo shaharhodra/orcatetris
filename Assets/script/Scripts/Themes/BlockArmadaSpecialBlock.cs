@@ -41,7 +41,7 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
                 blocks.Add(child);
         if (blocks.Count == 0) return;
 
-        Make(blocks[Random.Range(0, blocks.Count)].gameObject, BlockArmadaSpecialRules.Pick(Random.value));
+        Make(blocks[Random.Range(0, blocks.Count)].gameObject, BlockArmadaSpecialRules.Pick(Random.value, BlockArmadaFeatures.Timer));
     }
 
     public static BlockArmadaSpecialBlock Make(GameObject blockObject, BlockArmadaSpecial type)

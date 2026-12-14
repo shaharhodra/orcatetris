@@ -142,6 +142,12 @@ public class ThemeManager : MonoBehaviour
         AnalyticsManager.instance?.SendEvent(
             AnalyticsManager.AnalyticsEvent.BoardCleared.ToString());
 
+        AdvanceTheme();
+    }
+
+    /// <summary>Moves to the next theme in the list, wrapping around (a board clear, or a new Block Armada wave).</summary>
+    public void AdvanceTheme()
+    {
         if (ActiveThemes == null || ActiveThemes.Length == 0)
             return;
 

@@ -12,7 +12,8 @@ public class BlockArmadaShips : MonoBehaviour
 {
     private const float BgW = 195f, BgH = 422f;
     private const float WaterLine = 117f;          // the ships are clipped here, as in Block Armada
-    private const float HudBottom = 38f;           // game px kept free at the top of the screen for the HUD
+    // Game px kept free at the top of the screen for the HUD; the timer adds a time bar row under it.
+    private static float HudBottom => BlockArmadaFeatures.Timer ? 60f : 38f;
     private const float BoardFrameWorld = 0.12f;   // the board frame reaches this far above the top cells
 
     private static readonly Rect HeroRect = new Rect(7f, 32f, 78f, 87f);

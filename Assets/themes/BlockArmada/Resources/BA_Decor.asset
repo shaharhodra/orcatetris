@@ -35,6 +35,9 @@ MonoBehaviour:
   hudBox: {fileID: 21300000, guid: a9c80e62ad2f9c54a9bb46e30f2cad6f, type: 3}
   starIcon: {fileID: 21300000, guid: 1dfcfad57cbd7164ba3adde9ca601124, type: 3}
   coinIcon: {fileID: 21300000, guid: f88126c0005bcd54db62aad3eece7dc9, type: 3}
+  clockIcon: {fileID: 21300000, guid: 324ca2f9048a74d41b2322ee2d1eb13e, type: 3}
+  timeBarEmpty: {fileID: 21300000, guid: 46b023fb51bc2eb478e687443d327ec3, type: 3}
+  timeBarFull: {fileID: 21300000, guid: 45daaf3f5191b2c459278457bf67b738, type: 3}
   homeBackground: {fileID: 21300000, guid: 70904f09267414a42a3dd6ad231f25d5, type: 3}
   homeSea:
   - {fileID: 21300000, guid: e8c15ef2c64f3e0469cb605d4b694fa7, type: 3}
@@ -159,3 +162,20 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6a96613412899424f97033a7ef6299f9, type: 3}
   - {fileID: 21300000, guid: 16f7eb83aeced234a9309b329cf8110f, type: 3}
   - {fileID: 21300000, guid: 69b3f3033046b0b469da81d94ed2fd80, type: 3}
+  specialHourglass:
+  - {fileID: 21300000, guid: e249bb7835e792a4cb16c55953f6490d, type: 3}
+  - {fileID: 21300000, guid: 69bde403d1afde8479d45920d90727b8, type: 3}
+  - {fileID: 21300000, guid: e4fdb55b6ba829e4a8aae86fbde93b87, type: 3}
+  - {fileID: 21300000, guid: dfa801d69fd38944da0d7d247be8d741, type: 3}
+  - {fileID: 21300000, guid: a3f3adc62fde2cc47acd6b907ce84a48, type: 3}
+  - {fileID: 21300000, guid: 43b9417a11eed014f8d237a5b40785c3, type: 3}
+  - {fileID: 21300000, guid: 09986f1f258e5f648b4535fade88d820, type: 3}
+  - {fileID: 21300000, guid: cd637b3695f35eb46a169f84b85b6cb9, type: 3}
+  - {fileID: 21300000, guid: 552aaa82b2cb9f5408a9f4de25a4b8f3, type: 3}
+  - {fileID: 21300000, guid: 7472a998fa78e8046bdaa2839a89fc75, type: 3}
+  - {fileID: 21300000, guid: e485e1771dba47d45aa1f3b60df6e0bc, type: 3}
+  - {fileID: 21300000, guid: b5a07f19aae6bce478306920a7494dd9, type: 3}
+  - {fileID: 21300000, guid: 2091052286e21904887d6c1f68e17aaa, type: 3}
+  - {fileID: 21300000, guid: cdc04619dc68f1c46925d8bac41089d1, type: 3}
+  - {fileID: 21300000, guid: ec8ba22c90e3ebe498e0bc65d8410a4e, type: 3}
+  - {fileID: 21300000, guid: 59060033935c1b14e9e4255d59ccf986, type: 3}

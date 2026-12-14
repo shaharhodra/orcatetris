@@ -16,6 +16,9 @@ public class SettingsMenuController : MonoBehaviour
     [SerializeField] private Toggle musicToggle;
     [SerializeField] private Toggle vibrationToggle;
 
+    /// <summary>Whether the settings panel is showing (Block Armada's clock stands still meanwhile).</summary>
+    public bool IsOpen => panelRoot != null && panelRoot.activeInHierarchy;
+
     private void Start()
     {
         SetupButton(settingsButton, Open);

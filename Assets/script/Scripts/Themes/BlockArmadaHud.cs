@@ -81,8 +81,15 @@ public class BlockArmadaHud : MonoBehaviour
             FitText(r.scoreText, box, 19f, 4f, Color.white);
         }
 
+        // Timer on (Classic): the clock takes the best box's place, as in Block Armada's top bar,
+        // and the time bar takes the coins row. The best score is still kept, just not shown.
+        bool timed = BlockArmadaFeatures.Timer && r.bestText != null;
+        if (timed)
+        {
+            BuildTimer(r, decor);
+        }
         // Best: a box with a small BEST label and the number.
-        if (r.bestText != null)
+        else if (r.bestText != null)
         {
             RectTransform box = MakeBox(CanvasRoot(r.bestText.transform), "BA_BestBox", decor.hudBox, BestRect,
                                         r.bestText.transform.parent);
@@ -97,7 +104,12 @@ public class BlockArmadaHud : MonoBehaviour
         }
 
         // Coins: their own box between the ships, coin icon on the left.
-        if (r.coinsText != null)
+        if (r.coinsText != null && timed)
+        {
+            r.coinsText.gameObject.SetActive(false);
+            if (r.oldCoinImage != null) r.oldCoinImage.enabled = false;
+        }
+        else if (r.coinsText != null)
         {
             RectTransform box = MakeBox(CanvasRoot(r.coinsText.transform), "BA_CoinsBox", decor.hudBox, CoinsRect, null);
             MakeIcon(box, "Coin", decor.coinIcon, new Rect(4f, 3f, 14f, 14f), CoinsRect);
@@ -113,6 +125,43 @@ public class BlockArmadaHud : MonoBehaviour
             BuildGoals(r.adventureTargets, decor);
 
         Layout();
+    }
+
+    private static readonly Rect TimeBarRect = new Rect(5.5f, 35f, 184f, 23f);   // 368 x 46 png px
+
+    private void BuildTimer(Refs r, BlockArmadaDecor decor)
+    {
+        RectTransform root = CanvasRoot(r.bestText.transform);
+
+        // The clock: a box with the clock icon and m:ss.
+        RectTransform box = MakeBox(root, "BA_ClockBox", decor.hudBox, BestRect, r.bestText.transform.parent);
+        MakeIcon(box, "Clock", decor.clockIcon, new Rect(5f, 7f, 10f, 11f), BestRect);
+        var clockText = new GameObject("ClockText", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+        clockText.font = r.bestText.font;
+        clockText.raycastTarget = false;
+        FitText(clockText, box, 17f, 5f, Color.white);
+        r.bestText.gameObject.SetActive(false);
+
+        // The time bar: the empty bar, and the full bar over it, cut from the left as time runs out.
+        Image fill = null;
+        if (decor.timeBarEmpty != null && decor.timeBarFull != null)
+        {
+            RectTransform bar = MakeBox(root, "BA_TimeBar", decor.timeBarEmpty, TimeBarRect, null);
+            var go = new GameObject("Fill", typeof(RectTransform), typeof(Image));
+            var rt = (RectTransform)go.transform;
+            rt.SetParent(bar, false);
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = new Vector2(373f / 368f, 1f);   // the full bar is 5 px wider than the empty one
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            fill = go.GetComponent<Image>();
+            fill.sprite = decor.timeBarFull;
+            fill.raycastTarget = false;
+            fill.type = Image.Type.Filled;
+            fill.fillMethod = Image.FillMethod.Horizontal;
+            fill.fillOrigin = (int)Image.OriginHorizontal.Right;
+        }
+
+        gameObject.AddComponent<BlockArmadaTimer>().Init(clockText, fill, root, r.bestText.font);
     }
 
     // Adventure's goal counters: each one in a box (icon left, count right).
