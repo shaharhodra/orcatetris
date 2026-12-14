@@ -49,6 +49,14 @@ public class BlockArmadaDecor : ScriptableObject
     public Sprite[] specialChest;    // special_treasure_chest
     public Sprite dockChestClosed;   // board/dock_chest_closed: the save box, holding a piece
     public Sprite dockChestOpen;     // board/dock_chest_open: the save box, empty
+    public Sprite[] specialOrcaA1;   // special_orca_letter_o: the first A tile
+    public Sprite[] specialOrcaA2;   // special_orca_letter_r: the second
+    public Sprite[] specialOrcaA3;   // special_orca_letter_c: the third
+    public Sprite orcaBig;           // orca/orca_big: the strike
+    public Sprite orcaFront;         // orca/orca_front: the call
+    public Sprite orcaButtonIcon;    // orca/orca_button_icon
+    public Sprite buttonRed;         // ui/buttons/blank/button_blank_red_h26 (9-slice)
+    public Sprite buttonSlate;       // ui/buttons/blank/button_blank_slate_h26 (9-slice)
 
     public Sprite[] SpecialFrames(BlockArmadaSpecial type)
     {
@@ -62,6 +70,9 @@ public class BlockArmadaDecor : ScriptableObject
             case BlockArmadaSpecial.Shark: return specialShark;
             case BlockArmadaSpecial.Skull: return specialCannonShot;
             case BlockArmadaSpecial.Chest: return specialChest;
+            case BlockArmadaSpecial.OrcaA1: return specialOrcaA1;
+            case BlockArmadaSpecial.OrcaA2: return specialOrcaA2;
+            case BlockArmadaSpecial.OrcaA3: return specialOrcaA3;
             default: return null;
         }
     }

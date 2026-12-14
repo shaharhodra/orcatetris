@@ -130,6 +130,9 @@ public class BlockArmadaHold : MonoBehaviour
         SoundManager.instance?.PlayButtonClick();
     }
 
+    /// <summary>Blocks cleared another way (the orca strike): a chest among them opens the box.</summary>
+    public void Cleared(LineClearResult result) => HandleLinesCleared(result);
+
     // ---- the drag handler asks these ----
 
     /// <summary>A tray piece is dragged: the box grows when the finger is over it.</summary>

@@ -21,6 +21,7 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
     {
         traysDealt = 0;
         chestDealt = false;
+        letterDealt = false;
     }
 
     // Editor-only test aid (Tools > Block Armada > Features > Specials On Every Tray).
@@ -34,20 +35,35 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
     /// <summary>Called once per fresh Classic tray: maybe makes one block of one piece special.</summary>
     public static void Deal(IList<Shape> tray)
     {
-        bool specials = BlockArmadaFeatures.SpecialTiles, chests = BlockArmadaFeatures.ChestHold;
-        if (!specials && !chests || tray == null || tray.Count == 0) return;
+        bool specials = BlockArmadaFeatures.SpecialTiles, chests = BlockArmadaFeatures.ChestHold, orca = BlockArmadaFeatures.Orca;
+        if (!specials && !chests && !orca || tray == null || tray.Count == 0) return;
         traysDealt++;
 
-        BlockArmadaSpecial type;
-        if (chests)
+        BlockArmadaSpecial type = BlockArmadaSpecial.None;
+        bool chestAllowed = chests && BlockArmadaHold.Current != null && !BlockArmadaHold.Current.IsOpen && !ChestInPlay(tray);
+        int chestTray = TestEveryTray ? 1 : BlockArmadaHoldRules.ForceChestTray;
+
+        // The ORCA letters come first, unless this tray must bring the first chest.
+        BlockArmadaOrca caller = BlockArmadaOrca.Current;
+        if (orca && caller != null)
         {
-            bool chestAllowed = BlockArmadaHold.Current != null && !BlockArmadaHold.Current.IsOpen && !ChestInPlay(tray);
+            bool chestForced = chestAllowed && !chestDealt && traysDealt >= chestTray;
+            if (BlockArmadaOrcaRules.DealLetter(traysDealt, TestEveryTray ? 0.0 : Random.value, caller.Used, caller.Ready,
+                    caller.Collected, LettersInPlay(tray), letterDealt, chestForced,
+                    TestEveryTray ? 1 : BlockArmadaOrcaRules.FirstLetterTray))
+            {
+                type = BlockArmadaOrcaRules.Letter(caller.Collected);
+                letterDealt = true;
+            }
+        }
+
+        if (type == BlockArmadaSpecial.None && chests)
+        {
             type = BlockArmadaHoldRules.Deal(traysDealt, TestEveryTray ? 0.0 : Random.value, Random.value,
-                specials, BlockArmadaFeatures.Timer, chestAllowed, chestDealt,
-                TestEveryTray ? 1 : BlockArmadaHoldRules.ForceChestTray);
+                specials, BlockArmadaFeatures.Timer, chestAllowed, chestDealt, chestTray);
             if (type == BlockArmadaSpecial.Chest) chestDealt = true;
         }
-        else
+        else if (type == BlockArmadaSpecial.None && specials)
         {
             if (!BlockArmadaSpecialRules.ShouldDeal(traysDealt, Random.value) && !TestEveryTray) return;
             type = BlockArmadaSpecialRules.Pick(Random.value, BlockArmadaFeatures.Timer);
@@ -67,6 +83,25 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
 
     // Whether a chest has been dealt in this run: the first one is sure to come by the 7th tray.
     private static bool chestDealt;
+
+    // Whether an ORCA letter has been dealt in this run: the first one is sure to come by the 10th tray.
+    private static bool letterDealt;
+
+    // ORCA letters still in the tray or on the board: only one at a time.
+    private static int LettersInPlay(IList<Shape> tray)
+    {
+        int n = 0;
+        foreach (Shape s in tray)
+            if (s != null)
+                foreach (BlockArmadaSpecialBlock b in s.GetComponentsInChildren<BlockArmadaSpecialBlock>())
+                    if (BlockArmadaOrcaRules.IsLetter(b.Type)) n++;
+        GridBoard board = FindFirstObjectByType<GridBoard>();
+        if (board != null)
+            for (int x = 0; x < board.Columns; x++)
+                for (int y = 0; y < board.Rows; y++)
+                    if (BlockArmadaOrcaRules.IsLetter(Of(board.GetPlacedBlock(new Vector2Int(x, y))))) n++;
+        return n;
+    }
 
     // A chest still in the tray or on the board: only one at a time.
     private static bool ChestInPlay(IList<Shape> tray)

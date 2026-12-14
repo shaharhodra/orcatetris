@@ -49,6 +49,15 @@ public class BlockArmadaTimer : MonoBehaviour
         Banner("-" + (int)seconds + "s", new Color(1f, 0.42f, 0.42f));
     }
 
+    /// <summary>The orca fills the clock.</summary>
+    public void Refill()
+    {
+        if (over) return;
+        clock.Add(BlockArmadaClock.Total);
+        ShowClock();
+        Banner("FULL TIME!", new Color(0.55f, 1f, 0.69f));
+    }
+
     private void Awake() => Current = this;
 
     public void Init(TextMeshProUGUI clockText, Image barFill, RectTransform canvasRoot, TMP_FontAsset font)
@@ -105,6 +114,7 @@ public class BlockArmadaTimer : MonoBehaviour
     // The clock stands still while a popup is up (revive, game over, settings).
     private bool Paused()
     {
+        if (BlockArmadaOrca.Busy) return true;   // aiming the orca
         if (revive != null && revive.IsPopupOpen) return true;
         return PopupShowing();
     }

@@ -82,6 +82,14 @@ public static class BlockArmadaDecorBuilder
         decor.specialChest = LoadFrames(specials, "special_treasure_chest", 16);
         decor.dockChestClosed = LoadSprite(Png + "board/dock_chest_closed.png");
         decor.dockChestOpen = LoadSprite(Png + "board/dock_chest_open.png");
+        decor.specialOrcaA1 = LoadFrames(specials, "special_orca_letter_o", 16);
+        decor.specialOrcaA2 = LoadFrames(specials, "special_orca_letter_r", 16);
+        decor.specialOrcaA3 = LoadFrames(specials, "special_orca_letter_c", 16);
+        decor.orcaBig = LoadSprite(Png + "orca/orca_big.png");
+        decor.orcaFront = LoadSprite(Png + "orca/orca_front.png");
+        decor.orcaButtonIcon = LoadSprite(Png + "orca/orca_button_icon.png");
+        decor.buttonRed = LoadSprite(Png + "ui/buttons/blank/button_blank_red_h26.png");
+        decor.buttonSlate = LoadSprite(Png + "ui/buttons/blank/button_blank_slate_h26.png");
 
         if (EditorJsonUtility.ToJson(decor) == before) return;
         EditorUtility.SetDirty(decor);

@@ -128,11 +128,31 @@ public class BlockArmadaHud : MonoBehaviour
         if (BlockArmadaFeatures.Enemies && r.scoreText != null)
             gameObject.AddComponent<BlockArmadaEnemies>().Init(CanvasRoot(r.scoreText.transform), r.scoreText.font);
 
+        // The orca (Classic, orca switch): the ORC plaque and her button between the ships.
+        if (BlockArmadaFeatures.Orca && r.scoreText != null)
+            BuildOrca(r, decor);
+
         // Treasure chest and save box (Classic, chest and hold switch).
         if (BlockArmadaFeatures.ChestHold)
             gameObject.AddComponent<BlockArmadaHold>().Init(r.scoreText != null ? r.scoreText.font : null);
 
         Layout();
+    }
+
+    private static readonly Rect OrcaPlaqueRect = new Rect(64f, 64f, 67f, 18f);
+    private static readonly Rect OrcaButtonRect = new Rect(57.5f, 62f, 80f, 26f);
+    private static readonly Rect OrcaHintRect = new Rect(30f, 89f, 135f, 10f);
+
+    private void BuildOrca(Refs r, BlockArmadaDecor decor)
+    {
+        RectTransform root = CanvasRoot(r.scoreText.transform);
+        RectTransform plaque = MakeBox(root, "BA_OrcaPlaque", decor.hudBox, OrcaPlaqueRect, null);
+        RectTransform button = MakeBox(root, "BA_OrcaButton", decor.buttonRed, OrcaButtonRect, null);
+        var hint = new GameObject("BA_OrcaHint", typeof(RectTransform));
+        var hintRt = (RectTransform)hint.transform;
+        hintRt.SetParent(root, false);
+        Track(hintRt, OrcaHintRect);
+        gameObject.AddComponent<BlockArmadaOrca>().Init(root, plaque, button, hintRt, r.scoreText.font);
     }
 
     private static readonly Rect TimeBarRect = new Rect(5.5f, 35f, 184f, 23f);   // 368 x 46 png px

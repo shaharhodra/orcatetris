@@ -12,6 +12,9 @@ public enum BlockArmadaSpecial
     Shark = 6,   // enemy: bites 10 s off the clock when its count runs out (never dealt)
     Skull = 7,   // enemy: a cannonball that landed on an empty cell, a plain block (never dealt)
     Chest = 8,   // treasure chest: clearing it opens the save box (Classic, chest and hold switch)
+    OrcaA1 = 9,  // the three A tiles: clear all three to spell ORCAAA and call the orca (orca switch)
+    OrcaA2 = 10,
+    OrcaA3 = 11,
 }
 
 /// <summary>
@@ -75,10 +78,15 @@ public static class BlockArmadaSpecialRules
         Expand(specials, clear, out hourglasses, out _);
 
     /// <summary>As above, also counting the chests that went off.</summary>
-    public static int Expand(BlockArmadaSpecial[,] specials, bool[,] clear, out int hourglasses, out int chests)
+    public static int Expand(BlockArmadaSpecial[,] specials, bool[,] clear, out int hourglasses, out int chests) =>
+        Expand(specials, clear, out hourglasses, out chests, out _);
+
+    /// <summary>As above, also counting the ORCA letters cleared.</summary>
+    public static int Expand(BlockArmadaSpecial[,] specials, bool[,] clear, out int hourglasses, out int chests, out int letters)
     {
         hourglasses = 0;
         chests = 0;
+        letters = 0;
         int width = clear.GetLength(0), height = clear.GetLength(1);
         var fired = new bool[width, height];
         var queue = new Queue<(int x, int y)>();
@@ -124,6 +132,11 @@ public static class BlockArmadaSpecialRules
                     break;
                 case BlockArmadaSpecial.Chest:
                     chests++;
+                    break;
+                case BlockArmadaSpecial.OrcaA1:
+                case BlockArmadaSpecial.OrcaA2:
+                case BlockArmadaSpecial.OrcaA3:
+                    letters++;
                     break;
             }
         }

@@ -85,7 +85,7 @@ public class BlockArmadaEnemies : MonoBehaviour
     {
         if (gameOver || board == null) return false;
         if (Timer != null) return Timer.Running;
-        return !BlockArmadaFx.PopupShowing() && !ShapeDragHandler.InputBlocked;
+        return !BlockArmadaFx.PopupShowing() && !ShapeDragHandler.InputBlocked && !BlockArmadaOrca.Busy;
     }
 
     private void Update()
@@ -120,6 +120,15 @@ public class BlockArmadaEnemies : MonoBehaviour
             if (s.marker != null) Destroy(s.marker.gameObject);
             Impact(s);
         }
+    }
+
+    /// <summary>The orca sends the pirates away: their aimed shots go, and the next comes later.</summary>
+    public void ScareAway()
+    {
+        foreach (Shot s in shots)
+            if (s.marker != null) Destroy(s.marker.gameObject);
+        shots.Clear();
+        nextPirate = Now + BlockArmadaEnemyRules.PirateGap(Random.value, Wave);
     }
 
     // ---- the pirates ----

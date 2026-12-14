@@ -897,9 +897,34 @@ public class GridBoard : MonoBehaviour
                 shouldClear[x, y] = true;
         }
 
+        int rowsFull = 0, colsFull = 0;
+        for (int y = 0; y < height; y++)
+            if (fullRows[y]) rowsFull++;
+        for (int x = 0; x < width; x++)
+            if (fullCols[x]) colsFull++;
+
+        return ClearMarked(shouldClear, rowsFull, colsFull, chainsHold: true);
+    }
+
+    /// <summary>
+    /// Block Armada's orca strike (Classic, orca switch): clears every block in the given cells
+    /// [x, y], chains and all, and sets off the specials it hits.
+    /// </summary>
+    public LineClearResult Strike(bool[,] cells)
+    {
+        if (this.cells == null || cells == null)
+            return new LineClearResult(0, 0, 0);
+        ClearPreviewClear();
+        var shouldClear = (bool[,])cells.Clone();
+        return ClearMarked(shouldClear, 0, 0, chainsHold: false);
+    }
+
+    // Clears the marked cells: the full lines, or the orca's cross, plus what specials reach.
+    private LineClearResult ClearMarked(bool[,] shouldClear, int rowsCleared, int colsCleared, bool chainsHold)
+    {
         // Block Armada special tiles: anything they reach is cleared too. Only blocks dealt with
         // the switch on carry a special, so without it nothing here changes.
-        int lineCells = 0, starsFired = 0, hourglassesFired = 0, chestsFired = 0;
+        int lineCells = 0, starsFired = 0, hourglassesFired = 0, chestsFired = 0, lettersFired = 0;
         bool anySpecial = false;
         BlockArmadaSpecial[,] specials = null;
         if (placedBlocks != null)
@@ -917,11 +942,11 @@ public class GridBoard : MonoBehaviour
             for (int x = 0; x < width; x++)
                 for (int y = 0; y < height; y++)
                     specials[x, y] = BlockArmadaSpecialBlock.Of(placedBlocks[x, y]);
-            starsFired = BlockArmadaSpecialRules.Expand(specials, shouldClear, out hourglassesFired, out chestsFired);
+            starsFired = BlockArmadaSpecialRules.Expand(specials, shouldClear, out hourglassesFired, out chestsFired, out lettersFired);
         }
 
         // Block Armada chained gems (enemies switch): the chain takes the hit, the gem stays.
-        if (placedBlocks != null)
+        if (placedBlocks != null && chainsHold)
         {
             bool[,] chained = null;
             for (int x = 0; x < width; x++)
@@ -940,20 +965,6 @@ public class GridBoard : MonoBehaviour
         }
 
         int cleared = 0;
-        int rowsCleared = 0;
-        int colsCleared = 0;
-
-        for (int y = 0; y < height; y++)
-        {
-            if (fullRows[y])
-                rowsCleared++;
-        }
-
-        for (int x = 0; x < width; x++)
-        {
-            if (fullCols[x])
-                colsCleared++;
-        }
 
         Dictionary<ColectionTypes, int> clearedSymbols = null;
         List<ClearedSymbolVisual> clearedSymbolVisuals = null;
@@ -996,7 +1007,7 @@ public class GridBoard : MonoBehaviour
         }
 
         int extraCells = anySpecial ? Mathf.Max(0, cleared - lineCells) : 0;
-        return new LineClearResult(rowsCleared, colsCleared, cleared, clearedSymbols, clearedSymbolVisuals, extraCells, starsFired, hourglassesFired, chestsFired);
+        return new LineClearResult(rowsCleared, colsCleared, cleared, clearedSymbols, clearedSymbolVisuals, extraCells, starsFired, hourglassesFired, chestsFired, lettersFired);
     }
 
     /// <summary>

@@ -233,3 +233,59 @@ MonoBehaviour:
   - {fileID: 21300000, guid: f03c9c45549ac7b428965b4ac3d1e60c, type: 3}
   dockChestClosed: {fileID: 21300000, guid: d11404245d34b414381cf0957c45f862, type: 3}
   dockChestOpen: {fileID: 21300000, guid: dff38c04cbcde1d45b4cedef7a125a22, type: 3}
+  specialOrcaA1:
+  - {fileID: 21300000, guid: fb382f2c609631040b177618fe7e8472, type: 3}
+  - {fileID: 21300000, guid: 8a6b18534bc482e49ba2335a3c290aa5, type: 3}
+  - {fileID: 21300000, guid: f0178979962cd2e45ab150dec21506b9, type: 3}
+  - {fileID: 21300000, guid: e850d10ce3cc24343a4142cda445045e, type: 3}
+  - {fileID: 21300000, guid: a2d9bb194a0575a4aa7c3ded804b89c9, type: 3}
+  - {fileID: 21300000, guid: 906891746d4279d4f9448c2d01ab71d4, type: 3}
+  - {fileID: 21300000, guid: c9d1f1e8dacd80042acc8ecb7b1eae23, type: 3}
+  - {fileID: 21300000, guid: 1dcbfdab5a346c942958a8df2fabd17a, type: 3}
+  - {fileID: 21300000, guid: 1b3bf9a9d16626f41867114002d7e29e, type: 3}
+  - {fileID: 21300000, guid: d47625732a84c2d4c9459719d899c6bc, type: 3}
+  - {fileID: 21300000, guid: b2aece5fa9277bc46997edfcd4823ea4, type: 3}
+  - {fileID: 21300000, guid: 923b18393a69d734d83007f40fc7bafd, type: 3}
+  - {fileID: 21300000, guid: 7cdfae40087782344803109fec5c0fbb, type: 3}
+  - {fileID: 21300000, guid: b8be9c4eb1783bb4e81eacd9c0b78898, type: 3}
+  - {fileID: 21300000, guid: 67a55b8c94b16d548a5166ce63da7a25, type: 3}
+  - {fileID: 21300000, guid: 25d28249feaf9564bad7e9145a79b652, type: 3}
+  specialOrcaA2:
+  - {fileID: 21300000, guid: db60f15d31d0e2740a3ec59f532644bb, type: 3}
+  - {fileID: 21300000, guid: 27aa58e630851af4898748864af6c9d9, type: 3}
+  - {fileID: 21300000, guid: 641c0e9254fc0984aa0e628c0620bd76, type: 3}
+  - {fileID: 21300000, guid: 323e6152289ff0a4dbcfa3384cef8d52, type: 3}
+  - {fileID: 21300000, guid: 83de7db2aea297d44a56246423fa6e0e, type: 3}
+  - {fileID: 21300000, guid: c16a1abb755854e42b2bb7c2705b7e42, type: 3}
+  - {fileID: 21300000, guid: 3bf07b4835b8c9c4d9a1367b47e88dbc, type: 3}
+  - {fileID: 21300000, guid: be2a0783ffd35ae4487356fb193d8607, type: 3}
+  - {fileID: 21300000, guid: 80c41822c97e9f14d865d341afabac2b, type: 3}
+  - {fileID: 21300000, guid: 7137b6d70a5b76e48a7028acff21ded2, type: 3}
+  - {fileID: 21300000, guid: d6f9e4fc1cef2344f8de803164b5aae8, type: 3}
+  - {fileID: 21300000, guid: ab4d820754f16d746887787f85aa74fa, type: 3}
+  - {fileID: 21300000, guid: 505478c5d0c68f04b870b263672de103, type: 3}
+  - {fileID: 21300000, guid: cf2bdb9b8b5131840983efbad2ed7e2c, type: 3}
+  - {fileID: 21300000, guid: 3767911ae9f21c944ae7370454913afb, type: 3}
+  - {fileID: 21300000, guid: e09f60915b9db354f8ab0b39801e57d4, type: 3}
+  specialOrcaA3:
+  - {fileID: 21300000, guid: 6d0c3d84394660d49bb37de2186ef5fd, type: 3}
+  - {fileID: 21300000, guid: 106e0dd16d3a92c45957c18ba4dda31b, type: 3}
+  - {fileID: 21300000, guid: 5666c443a77b7d9499430ab23693a314, type: 3}
+  - {fileID: 21300000, guid: 15f88ec0c11331848a9d7d34b35d2dfc, type: 3}
+  - {fileID: 21300000, guid: 5d2d99d3489a59f47b06be4e1ed5e13b, type: 3}
+  - {fileID: 21300000, guid: c8ebaba2aa604494d9f46c798a6a8d29, type: 3}
+  - {fileID: 21300000, guid: 443ddcf1dbb28d641bed2dcc242b7316, type: 3}
+  - {fileID: 21300000, guid: 8a84626f1908c2247bdd9fd3a01f3cdb, type: 3}
+  - {fileID: 21300000, guid: b1ce914abf81a77438bfb73b1596e9f9, type: 3}
+  - {fileID: 21300000, guid: bff113adf2808fd43af6b4cb9e4a0f5f, type: 3}
+  - {fileID: 21300000, guid: 058e83a82f339364790a46a280018c6e, type: 3}
+  - {fileID: 21300000, guid: 46be7e4fa077d53438420733c7168377, type: 3}
+  - {fileID: 21300000, guid: 431b4d08e4424ae4e8a78683e121907b, type: 3}
+  - {fileID: 21300000, guid: a14734de4b263e243a7e0d0f67ffbd94, type: 3}
+  - {fileID: 21300000, guid: 0bdb1ff9e2d3d2b4fab99100943ff7dc, type: 3}
+  - {fileID: 21300000, guid: 0800c1aaa4b503442ab570a6d5ce8fee, type: 3}
+  orcaBig: {fileID: 21300000, guid: fe871e11e7e915d48bef294c3d729804, type: 3}
+  orcaFront: {fileID: 21300000, guid: 299d84d01f7c4274890ffba465e6b397, type: 3}
+  orcaButtonIcon: {fileID: 21300000, guid: 0123b1cbce1713e49b19cabfca3df7f9, type: 3}
+  buttonRed: {fileID: 21300000, guid: 9ed0fa301f9866a44a3438c05ab5ec53, type: 3}
+  buttonSlate: {fileID: 21300000, guid: a17787b008039e9449570094d5b92224, type: 3}
