@@ -289,3 +289,6 @@ MonoBehaviour:
   orcaButtonIcon: {fileID: 21300000, guid: 0123b1cbce1713e49b19cabfca3df7f9, type: 3}
   buttonRed: {fileID: 21300000, guid: 9ed0fa301f9866a44a3438c05ab5ec53, type: 3}
   buttonSlate: {fileID: 21300000, guid: a17787b008039e9449570094d5b92224, type: 3}
+  panelCard: {fileID: 21300000, guid: 1a0678f0de63bf74a90419a786914576, type: 3}
+  badgeNewPower: {fileID: 21300000, guid: f88c06220c0588e44bb6f90984a1d2dd, type: 3}
+  badgeWatchOut: {fileID: 21300000, guid: 5deec5bf46da5bf4286fd6baee602717, type: 3}

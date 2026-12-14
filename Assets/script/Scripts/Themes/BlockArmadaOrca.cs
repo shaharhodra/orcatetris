@@ -197,6 +197,7 @@ public class BlockArmadaOrca : MonoBehaviour
         button.DOKill();
         button.DOScale(1f, 0.35f).SetEase(Ease.OutBack).SetLink(button.gameObject);
         BlockArmadaFx.Banner(root, font, "ORCA IS HERE!", new Color(1f, 0.42f, 0.42f));
+        BlockArmadaTutorial.Teach(BlockArmadaTutorialRules.Orca);
         SoundManager.instance?.PlayButtonClick();
     }
 

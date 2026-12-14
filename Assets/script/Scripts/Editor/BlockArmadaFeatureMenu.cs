@@ -53,6 +53,14 @@ public static class BlockArmadaFeatureMenu
         return true;
     }
 
+    [MenuItem(Root + "Test: Reset Tutorial Cards", false, 202)]
+    private static void ResetTutorialCards()
+    {
+        PlayerPrefs.DeleteKey(BlockArmadaTutorial.SeenPref);
+        PlayerPrefs.Save();
+        Debug.Log("[BlockArmada] Tutorial cards reset: each shows again the next time it comes up.");
+    }
+
     [MenuItem(Root + "Test: Enemies Early", false, 201)]
     private static void EnemiesEarly()
     {

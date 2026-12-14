@@ -79,6 +79,7 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
         if (blocks.Count == 0) return;
 
         Make(blocks[Random.Range(0, blocks.Count)].gameObject, type);
+        BlockArmadaTutorial.Teach(type);
     }
 
     // Whether a chest has been dealt in this run: the first one is sure to come by the 7th tray.

@@ -57,6 +57,9 @@ public class BlockArmadaDecor : ScriptableObject
     public Sprite orcaButtonIcon;    // orca/orca_button_icon
     public Sprite buttonRed;         // ui/buttons/blank/button_blank_red_h26 (9-slice)
     public Sprite buttonSlate;       // ui/buttons/blank/button_blank_slate_h26 (9-slice)
+    public Sprite panelCard;         // ui/panels/panel_pause: the tutorial card
+    public Sprite badgeNewPower;     // ui/panels/badge_new_power
+    public Sprite badgeWatchOut;     // ui/panels/badge_watch_out
 
     public Sprite[] SpecialFrames(BlockArmadaSpecial type)
     {

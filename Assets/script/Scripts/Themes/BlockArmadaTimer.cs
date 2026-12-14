@@ -115,6 +115,7 @@ public class BlockArmadaTimer : MonoBehaviour
     private bool Paused()
     {
         if (BlockArmadaOrca.Busy) return true;   // aiming the orca
+        if (BlockArmadaTutorial.Showing) return true;   // a tutorial card is up
         if (revive != null && revive.IsPopupOpen) return true;
         return PopupShowing();
     }

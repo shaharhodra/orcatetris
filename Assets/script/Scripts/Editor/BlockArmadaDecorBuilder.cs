@@ -90,6 +90,9 @@ public static class BlockArmadaDecorBuilder
         decor.orcaButtonIcon = LoadSprite(Png + "orca/orca_button_icon.png");
         decor.buttonRed = LoadSprite(Png + "ui/buttons/blank/button_blank_red_h26.png");
         decor.buttonSlate = LoadSprite(Png + "ui/buttons/blank/button_blank_slate_h26.png");
+        decor.panelCard = LoadSprite(Png + "ui/panels/panel_pause.png");
+        decor.badgeNewPower = LoadSprite(Png + "ui/panels/badge_new_power.png");
+        decor.badgeWatchOut = LoadSprite(Png + "ui/panels/badge_watch_out.png");
 
         if (EditorJsonUtility.ToJson(decor) == before) return;
         EditorUtility.SetDirty(decor);

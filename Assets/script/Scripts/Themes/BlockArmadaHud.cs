@@ -132,6 +132,10 @@ public class BlockArmadaHud : MonoBehaviour
         if (BlockArmadaFeatures.Orca && r.scoreText != null)
             BuildOrca(r, decor);
 
+        // Tutorial cards (Classic, tutorial cards switch): the first time each tile or enemy shows up.
+        if (BlockArmadaFeatures.TutorialCards && r.scoreText != null)
+            gameObject.AddComponent<BlockArmadaTutorial>().Init(CanvasRoot(r.scoreText.transform), r.scoreText.font);
+
         // Treasure chest and save box (Classic, chest and hold switch).
         if (BlockArmadaFeatures.ChestHold)
             gameObject.AddComponent<BlockArmadaHold>().Init(r.scoreText != null ? r.scoreText.font : null);

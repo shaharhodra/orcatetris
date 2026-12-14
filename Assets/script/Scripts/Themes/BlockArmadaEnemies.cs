@@ -85,7 +85,7 @@ public class BlockArmadaEnemies : MonoBehaviour
     {
         if (gameOver || board == null) return false;
         if (Timer != null) return Timer.Running;
-        return !BlockArmadaFx.PopupShowing() && !ShapeDragHandler.InputBlocked && !BlockArmadaOrca.Busy;
+        return !BlockArmadaFx.PopupShowing() && !ShapeDragHandler.InputBlocked && !BlockArmadaOrca.Busy && !BlockArmadaTutorial.Showing;
     }
 
     private void Update()
@@ -177,6 +177,7 @@ public class BlockArmadaEnemies : MonoBehaviour
         var shot = new Shot { cell = pool[Random.Range(0, pool.Count)], chain = chain, at = Now };
         shot.marker = MakeMarker(shot.cell, chain);
         shots.Add(shot);
+        BlockArmadaTutorial.Teach(chain ? BlockArmadaTutorialRules.Chain : BlockArmadaTutorialRules.Skull);
         SoundManager.instance?.PlayButtonClick();
     }
 
@@ -247,6 +248,7 @@ public class BlockArmadaEnemies : MonoBehaviour
         shark.SetCount(BlockArmadaEnemyRules.SharkCount(Wave));
         block.transform.DOPunchScale(Vector3.one * 0.35f, 0.3f, 6, 0.5f);
         BlockArmadaFx.Say(canvasRoot, font, "SHARK BITE!", Red, board.GridToWorld(cell));
+        BlockArmadaTutorial.Teach(BlockArmadaTutorialRules.Shark);
         return true;
     }
 
