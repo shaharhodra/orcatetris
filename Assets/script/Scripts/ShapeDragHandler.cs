@@ -75,6 +75,17 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
             mainCam = Camera.main;
     }
 
+    /// <summary>Moves the piece's resting place (the Block Armada save box), at this resting size.</summary>
+    public void SetHome(Vector3 position, float idleFactor)
+    {
+        startPos = position;
+        idleScaleFactor = idleFactor;
+        scaleTween?.Kill();
+        transform.DOKill();
+        transform.DOMove(position, 0.2f).SetEase(Ease.OutQuad);
+        scaleTween = transform.DOScale(originalScale * idleFactor, 0.2f).SetEase(Ease.OutQuad);
+    }
+
     public void IBeginDragHandler_OnBeginDrag(PointerEventData eventData) {}
 
     public void OnPointerDown(PointerEventData eventData)
@@ -184,6 +195,10 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         Vector3 targetPos = worldPos + dragOffset + Vector3.right * dynamicOffsetX + Vector3.up * dynamicOffsetY;
         transform.position = targetPos;
 
+        // Block Armada save box (Classic, chest and hold switch): grows under the finger.
+        if (BlockArmadaHold.Current != null)
+            BlockArmadaHold.Current.Hover(shape, worldPos);
+
         UpdatePlacementFeedback();
     }
 
@@ -227,6 +242,27 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
 
         pointerDown = false;
 
+        // Block Armada save box (Classic, chest and hold switch): a piece dropped on it is kept.
+        BlockArmadaHold hold = BlockArmadaHold.Current;
+        if (hold != null)
+        {
+            hold.EndHover();
+            if (mainCam != null)
+            {
+                float z = Mathf.Abs(transform.position.z - mainCam.transform.position.z);
+                Vector3 pointer = mainCam.ScreenToWorldPoint(new Vector3(eventData.position.x, eventData.position.y, z));
+                if (hold.TryStash(shape, pointer))
+                {
+                    SetAlpha(1f);
+                    RestoreSortingOrder();
+                    HideAndDestroyGhost();
+                    if (board != null)
+                        board.ClearPreviewClear();
+                    return;
+                }
+            }
+        }
+
         // נשתמש בתא החוקי האחרון שנמצא (עם הרדיוס), ואם אין – בתא מתחת לצורה
         Vector2Int cell = lastValidCell.HasValue
             ? lastValidCell.Value
@@ -235,6 +271,9 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         bool canPlace = boardPlacer.CanPlaceShape(shape, cell);
         if (canPlace)
         {
+            if (hold != null)
+                hold.Played(shape);
+
             bool linesCleared = boardPlacer.PlaceShape(shape, cell);
 
             // Skip the generic "place" sound when a line/board-clear sound is about to

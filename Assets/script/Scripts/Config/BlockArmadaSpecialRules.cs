@@ -11,6 +11,7 @@ public enum BlockArmadaSpecial
     Hourglass = 5, // gives 10 s back (dealt only when the timer is on)
     Shark = 6,   // enemy: bites 10 s off the clock when its count runs out (never dealt)
     Skull = 7,   // enemy: a cannonball that landed on an empty cell, a plain block (never dealt)
+    Chest = 8,   // treasure chest: clearing it opens the save box (Classic, chest and hold switch)
 }
 
 /// <summary>
@@ -41,14 +42,22 @@ public static class BlockArmadaSpecialRules
         BlockArmadaSpecial.Anchor, BlockArmadaSpecial.Tide, BlockArmadaSpecial.Star,
     };
 
+    /// <summary>The pool when the chest and hold box is on: two chests, as in the HTML game.</summary>
+    public static BlockArmadaSpecial[] Pool(bool withTimer, bool withChest)
+    {
+        var pool = new List<BlockArmadaSpecial>(withTimer ? DealPoolWithTimer : DealPool);
+        if (withChest) { pool.Add(BlockArmadaSpecial.Chest); pool.Add(BlockArmadaSpecial.Chest); }
+        return pool.ToArray();
+    }
+
     /// <summary>Whether the tray with this number (counting from 1) gets a special, for a roll in [0, 1).</summary>
     public static bool ShouldDeal(int trayNumber, double roll) =>
         trayNumber >= FirstTrayWithSpecials && roll < DealChance;
 
     /// <summary>The special for a roll in [0, 1).</summary>
-    public static BlockArmadaSpecial Pick(double roll, bool withTimer = false)
+    public static BlockArmadaSpecial Pick(double roll, bool withTimer = false, bool withChest = false)
     {
-        var pool = withTimer ? DealPoolWithTimer : DealPool;
+        var pool = withChest ? Pool(withTimer, true) : withTimer ? DealPoolWithTimer : DealPool;
         int i = (int)(roll * pool.Length);
         if (i < 0) i = 0;
         if (i >= pool.Length) i = pool.Length - 1;
@@ -62,9 +71,14 @@ public static class BlockArmadaSpecialRules
     public static int Expand(BlockArmadaSpecial[,] specials, bool[,] clear) => Expand(specials, clear, out _);
 
     /// <summary>As above, also counting the hourglasses that went off.</summary>
-    public static int Expand(BlockArmadaSpecial[,] specials, bool[,] clear, out int hourglasses)
+    public static int Expand(BlockArmadaSpecial[,] specials, bool[,] clear, out int hourglasses) =>
+        Expand(specials, clear, out hourglasses, out _);
+
+    /// <summary>As above, also counting the chests that went off.</summary>
+    public static int Expand(BlockArmadaSpecial[,] specials, bool[,] clear, out int hourglasses, out int chests)
     {
         hourglasses = 0;
+        chests = 0;
         int width = clear.GetLength(0), height = clear.GetLength(1);
         var fired = new bool[width, height];
         var queue = new Queue<(int x, int y)>();
@@ -107,6 +121,9 @@ public static class BlockArmadaSpecialRules
                     break;
                 case BlockArmadaSpecial.Hourglass:
                     hourglasses++;
+                    break;
+                case BlockArmadaSpecial.Chest:
+                    chests++;
                     break;
             }
         }

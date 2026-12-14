@@ -128,6 +128,10 @@ public class BlockArmadaHud : MonoBehaviour
         if (BlockArmadaFeatures.Enemies && r.scoreText != null)
             gameObject.AddComponent<BlockArmadaEnemies>().Init(CanvasRoot(r.scoreText.transform), r.scoreText.font);
 
+        // Treasure chest and save box (Classic, chest and hold switch).
+        if (BlockArmadaFeatures.ChestHold)
+            gameObject.AddComponent<BlockArmadaHold>().Init(r.scoreText != null ? r.scoreText.font : null);
+
         Layout();
     }
 

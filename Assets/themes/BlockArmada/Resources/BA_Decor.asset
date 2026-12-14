@@ -214,3 +214,22 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 8fe958239e8359849a52f06e5f19de79, type: 3}
   - {fileID: 21300000, guid: da83a95365477f3428f9ed64df3dedde, type: 3}
   chainOverlay: {fileID: 21300000, guid: 28dedf4eb3982e145a6e9a2ffcb9a478, type: 3}
+  specialChest:
+  - {fileID: 21300000, guid: ced2045a7e58dda4983417db4c00afc5, type: 3}
+  - {fileID: 21300000, guid: e235d6d75dfa49b42bea805e4fc63f34, type: 3}
+  - {fileID: 21300000, guid: 793c941454c68a44b9906048eb3250bd, type: 3}
+  - {fileID: 21300000, guid: 2ba94ba2b4db0d14c9dc5a7ee019b2da, type: 3}
+  - {fileID: 21300000, guid: 95da12a9d5c4ebd4aa4bfae98e1b706f, type: 3}
+  - {fileID: 21300000, guid: 562c9acaef85129448ae37f528b52ca8, type: 3}
+  - {fileID: 21300000, guid: 902f7d2d51e5ac54aa3c893a5e450395, type: 3}
+  - {fileID: 21300000, guid: 484aeaf909a635c4a8aa67bc3eb4dc44, type: 3}
+  - {fileID: 21300000, guid: 9b2eb6eeda0159249bdc7a7e745a34a3, type: 3}
+  - {fileID: 21300000, guid: 18e510a73ec5388408ea393828320a2a, type: 3}
+  - {fileID: 21300000, guid: 01f0c8234508d14439b39100010b2cae, type: 3}
+  - {fileID: 21300000, guid: ab9206f351e54db49af727526b887637, type: 3}
+  - {fileID: 21300000, guid: 2b37d2091a6636a429490fd1cac16f45, type: 3}
+  - {fileID: 21300000, guid: 96a8e645baa68a146a4752a55f24f686, type: 3}
+  - {fileID: 21300000, guid: 7c627f454c20fb84e866821f5168af62, type: 3}
+  - {fileID: 21300000, guid: f03c9c45549ac7b428965b4ac3d1e60c, type: 3}
+  dockChestClosed: {fileID: 21300000, guid: d11404245d34b414381cf0957c45f862, type: 3}
+  dockChestOpen: {fileID: 21300000, guid: dff38c04cbcde1d45b4cedef7a125a22, type: 3}

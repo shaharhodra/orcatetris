@@ -35,9 +35,11 @@ public struct LineClearResult
     public int ExtraCellsCleared { get; }
     public int StarsFired { get; }
     public int HourglassesFired { get; }
+    public int ChestsFired { get; }
 
-    public LineClearResult(int rowsCleared, int columnsCleared, int cellsCleared, Dictionary<ColectionTypes, int> clearedSymbols = null, List<ClearedSymbolVisual> clearedSymbolVisuals = null, int extraCellsCleared = 0, int starsFired = 0, int hourglassesFired = 0)
+    public LineClearResult(int rowsCleared, int columnsCleared, int cellsCleared, Dictionary<ColectionTypes, int> clearedSymbols = null, List<ClearedSymbolVisual> clearedSymbolVisuals = null, int extraCellsCleared = 0, int starsFired = 0, int hourglassesFired = 0, int chestsFired = 0)
     {
+        ChestsFired = chestsFired;
         ExtraCellsCleared = extraCellsCleared;
         StarsFired = starsFired;
         HourglassesFired = hourglassesFired;

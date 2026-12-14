@@ -46,6 +46,9 @@ public class BlockArmadaDecor : ScriptableObject
     public Sprite[] specialShark;    // special_shark
     public Sprite[] specialCannonShot;// special_cannon_shot: the skull ball, aimed and landed
     public Sprite chainOverlay;      // board/chain_overlay
+    public Sprite[] specialChest;    // special_treasure_chest
+    public Sprite dockChestClosed;   // board/dock_chest_closed: the save box, holding a piece
+    public Sprite dockChestOpen;     // board/dock_chest_open: the save box, empty
 
     public Sprite[] SpecialFrames(BlockArmadaSpecial type)
     {
@@ -58,6 +61,7 @@ public class BlockArmadaDecor : ScriptableObject
             case BlockArmadaSpecial.Hourglass: return specialHourglass;
             case BlockArmadaSpecial.Shark: return specialShark;
             case BlockArmadaSpecial.Skull: return specialCannonShot;
+            case BlockArmadaSpecial.Chest: return specialChest;
             default: return null;
         }
     }

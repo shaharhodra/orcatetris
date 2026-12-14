@@ -593,6 +593,15 @@ public class ShapeTrayManager : MonoBehaviour
         CheckNoMovesAndMaybeRevive();
     }
 
+    /// <summary>
+    /// A tray piece left the tray without being placed (kept in the Block Armada save box):
+    /// deals a new tray if it was the last one, as placing it would.
+    /// </summary>
+    public void ReleaseShape(Shape shape)
+    {
+        HandleShapePlaced(shape);
+    }
+
     private void RefillIfNeeded()
     {
         if (activeShapes.Count > 0)
@@ -1011,6 +1020,11 @@ public class ShapeTrayManager : MonoBehaviour
             if (HasAnyMoveForShape(s))
                 return true;
         }
+
+        // Block Armada save box (Classic, chest and hold switch): its piece, or room to keep one.
+        var hold = BlockArmadaHold.Current;
+        if (hold != null && hold.GivesMove(activeShapes.Count(shape => shape != null), HasAnyMoveForShape))
+            return true;
 
         return false;
     }

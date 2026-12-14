@@ -17,7 +17,11 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
     // Trays dealt in this Classic run, counting from 1; reset when a run starts over.
     private static int traysDealt;
 
-    public static void ResetRun() => traysDealt = 0;
+    public static void ResetRun()
+    {
+        traysDealt = 0;
+        chestDealt = false;
+    }
 
     // Editor-only test aid (Tools > Block Armada > Features > Specials On Every Tray).
     public const string TestEveryTrayPref = "ba_test_specials_every_tray";
@@ -30,9 +34,25 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
     /// <summary>Called once per fresh Classic tray: maybe makes one block of one piece special.</summary>
     public static void Deal(IList<Shape> tray)
     {
-        if (!BlockArmadaFeatures.SpecialTiles || tray == null || tray.Count == 0) return;
+        bool specials = BlockArmadaFeatures.SpecialTiles, chests = BlockArmadaFeatures.ChestHold;
+        if (!specials && !chests || tray == null || tray.Count == 0) return;
         traysDealt++;
-        if (!BlockArmadaSpecialRules.ShouldDeal(traysDealt, Random.value) && !TestEveryTray) return;
+
+        BlockArmadaSpecial type;
+        if (chests)
+        {
+            bool chestAllowed = BlockArmadaHold.Current != null && !BlockArmadaHold.Current.IsOpen && !ChestInPlay(tray);
+            type = BlockArmadaHoldRules.Deal(traysDealt, TestEveryTray ? 0.0 : Random.value, Random.value,
+                specials, BlockArmadaFeatures.Timer, chestAllowed, chestDealt,
+                TestEveryTray ? 1 : BlockArmadaHoldRules.ForceChestTray);
+            if (type == BlockArmadaSpecial.Chest) chestDealt = true;
+        }
+        else
+        {
+            if (!BlockArmadaSpecialRules.ShouldDeal(traysDealt, Random.value) && !TestEveryTray) return;
+            type = BlockArmadaSpecialRules.Pick(Random.value, BlockArmadaFeatures.Timer);
+        }
+        if (type == BlockArmadaSpecial.None) return;
 
         Shape shape = tray[Random.Range(0, tray.Count)];
         if (shape == null) return;
@@ -42,7 +62,25 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
                 blocks.Add(child);
         if (blocks.Count == 0) return;
 
-        Make(blocks[Random.Range(0, blocks.Count)].gameObject, BlockArmadaSpecialRules.Pick(Random.value, BlockArmadaFeatures.Timer));
+        Make(blocks[Random.Range(0, blocks.Count)].gameObject, type);
+    }
+
+    // Whether a chest has been dealt in this run: the first one is sure to come by the 7th tray.
+    private static bool chestDealt;
+
+    // A chest still in the tray or on the board: only one at a time.
+    private static bool ChestInPlay(IList<Shape> tray)
+    {
+        foreach (Shape s in tray)
+            if (s != null)
+                foreach (BlockArmadaSpecialBlock b in s.GetComponentsInChildren<BlockArmadaSpecialBlock>())
+                    if (b.Type == BlockArmadaSpecial.Chest) return true;
+        GridBoard board = FindFirstObjectByType<GridBoard>();
+        if (board != null)
+            for (int x = 0; x < board.Columns; x++)
+                for (int y = 0; y < board.Rows; y++)
+                    if (Of(board.GetPlacedBlock(new Vector2Int(x, y))) == BlockArmadaSpecial.Chest) return true;
+        return false;
     }
 
     public static BlockArmadaSpecialBlock Make(GameObject blockObject, BlockArmadaSpecial type)
