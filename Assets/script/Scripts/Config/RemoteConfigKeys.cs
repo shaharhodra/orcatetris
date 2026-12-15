@@ -95,6 +95,8 @@ public static class RemoteConfigKeys
     // board is built, so a change shows from the next game. Drag values apply to every mode.
     public const string ClassicBoardWidth = "classic_board_width"; // columns on the Classic board
     public const string ClassicBoardHeight = "classic_board_height"; // rows on the Classic board
+    public const string LayoutBoardWidth = "layout_board_width";        // share of the screen width the board fills (0 = old fit)
+    public const string LayoutBoardTop = "layout_board_top";            // board top, in game px from the top of a 195x422 screen
     public const string DragLiftMin = "drag_lift_min";                   // world units the piece sits above the finger at first
     public const string DragLiftMax = "drag_lift_max";                   // ...and at most, after dragging up
     public const string DragLiftRangePixels = "drag_lift_range_pixels";  // screen px of upward drag to reach the max lift
@@ -182,6 +184,8 @@ public static class RemoteConfigKeys
 
         { ClassicBoardWidth, (5, 12) },
         { ClassicBoardHeight, (5, 12) },
+        { LayoutBoardWidth, (0, 1) },
+        { LayoutBoardTop, (20, 300) },
         { DragLiftMin, (0, 5) },
         { DragLiftMax, (0, 8) },
         { DragLiftRangePixels, (1, 5000) },
@@ -290,15 +294,18 @@ public static class RemoteConfigKeys
             { DebugLogShapeSelection, false },
             { DebugLogGridPlacer, false },
 
-            // Board and drag: the values the game shipped with.
+            // Board and drag. Drag moves the piece 1:1 with the finger, a steady lift above it
+            // (it used to add up to 1.5 sideways and 2 more up as the finger moved: too jumpy).
             { ClassicBoardWidth, 8L },
             { ClassicBoardHeight, 8L },
+            { LayoutBoardWidth, 0.94d },
+            { LayoutBoardTop, 92d },
             { DragLiftMin, 1d },
-            { DragLiftMax, 3d },
+            { DragLiftMax, 1d },
             { DragLiftRangePixels, 600d },
-            { DragSideMax, 1.5d },
+            { DragSideMax, 0d },
             { DragSideRangePixels, 600d },
-            { DragTrayScale, 0.5d },
+            { DragTrayScale, 0.65d },
             { DragHeldScale, 1d },
             { DragPickUpSeconds, 0.15d },
             { DragReturnSeconds, 0d },

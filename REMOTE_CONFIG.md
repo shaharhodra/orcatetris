@@ -8,7 +8,7 @@ Every value the game reads from Firebase Remote Config. Generated from
 - **Allowed** is the range the game accepts. A value outside it is ignored and the default kept.
 - In the console, add the key exactly as written, of type Number or Boolean (ad IDs are String), then **Publish**.
 - New values are fetched when the game starts and take effect from the next game, never in the middle of one.
-- Board size applies to Classic only. Drag values apply to Classic and Adventure.
+- Board size applies to Classic only. Layout and drag values apply to Classic and Adventure.
 
 
 ## Ads
@@ -86,12 +86,14 @@ Every value the game reads from Firebase Remote Config. Generated from
 |---|---|---|---|
 | `classic_board_width` | 8 | 5 – 12 | columns on the Classic board |
 | `classic_board_height` | 8 | 5 – 12 | rows on the Classic board |
+| `layout_board_width` | 0.94 | 0 – 1 | share of the screen width the board fills (0 = old fit) |
+| `layout_board_top` | 92 | 20 – 300 | board top, in game px from the top of a 195x422 screen |
 | `drag_lift_min` | 1 | 0 – 5 | world units the piece sits above the finger at first |
-| `drag_lift_max` | 3 | 0 – 8 | ...and at most, after dragging up |
+| `drag_lift_max` | 1 | 0 – 8 | ...and at most, after dragging up |
 | `drag_lift_range_pixels` | 600 | 1 – 5000 | screen px of upward drag to reach the max lift |
-| `drag_side_max` | 1.5 | 0 – 5 | extra sideways lead, in world units |
+| `drag_side_max` | 0 | 0 – 5 | extra sideways lead, in world units |
 | `drag_side_range_pixels` | 600 | 1 – 5000 | screen px of sideways drag to reach it |
-| `drag_tray_scale` | 0.5 | 0.1 – 2 | piece size in the tray (1 = board size) |
+| `drag_tray_scale` | 0.65 | 0.1 – 2 | piece size in the tray (1 = board size) |
 | `drag_held_scale` | 1 | 0.1 – 2 | piece size while held |
 | `drag_pick_up_seconds` | 0.15 | 0 – 2 | grow / shrink time when picked up or let go |
 | `drag_return_seconds` | 0 | 0 – 2 | time to slide back to the tray after a bad drop (0 = jump back) |
