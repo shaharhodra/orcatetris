@@ -9,9 +9,8 @@ using UnityEngine;
 /// directly, for three reasons. It works before — and without — a successful fetch, falling back to
 /// <see cref="RemoteConfigKeys.BuildDefaults"/>, so the editor, offline players and a throttled
 /// fetch all behave identically to a shipped build. It gives the const-to-static refactor in
-/// <c>AdventureLevelCurves</c> and <c>TraySelectionCore</c> a single well-defined source. And if
-/// value clamping is ever wanted, this is the only file that would need it — see the note on
-/// <see cref="ApplyPending"/>.
+/// <c>AdventureLevelCurves</c> and <c>TraySelectionCore</c> a single well-defined source. And it is
+/// where fetched values are checked against their allowed ranges — see <see cref="ApplyPending"/>.
 ///
 /// === Why config is snapshotted rather than read live ===
 ///
@@ -47,10 +46,8 @@ public static class GameSettings
     /// <summary>
     /// Promotes staged values to active. Call at a level boundary only — never mid-level.
     ///
-    /// This is also the single choke point where value clamping would go, if the "anything goes"
-    /// stance on remote values is ever revisited. Nothing validates these numbers today, and the
-    /// solvability suite only ever exercises the compiled-in defaults, so a bad value published to
-    /// the console reaches every player without any test having had a chance to object.
+    /// It is also where fetched values are checked: a number outside its range in
+    /// <see cref="RemoteConfigKeys.Ranges"/> is dropped and the default kept (see <see cref="IsAllowed"/>).
     /// </summary>
     public static void ApplyPending()
     {
@@ -61,7 +58,12 @@ public static class GameSettings
         // than keeping whatever it happened to be last session.
         var merged = RemoteConfigKeys.BuildDefaults();
         foreach (var kvp in pendingValues)
-            merged[kvp.Key] = kvp.Value;
+        {
+            if (IsAllowed(kvp.Key, kvp.Value))
+                merged[kvp.Key] = kvp.Value;
+            else
+                Debug.LogWarning($"[GameSettings] '{kvp.Key}' = {kvp.Value} is outside its allowed range; keeping the default {merged[kvp.Key]}.");
+        }
 
         activeValues = merged;
         pendingValues = null;
@@ -98,6 +100,20 @@ public static class GameSettings
     public static string GetString(string key)
     {
         return TryGet(key, out var value) ? Convert.ToString(value) : string.Empty;
+    }
+
+    /// <summary>
+    /// True when a fetched value may be used: numbers must be finite and inside the key's range in
+    /// <see cref="RemoteConfigKeys.Ranges"/>. Keys without a range (switches, ad unit IDs) are always allowed.
+    /// </summary>
+    public static bool IsAllowed(string key, object value)
+    {
+        if (!RemoteConfigKeys.Ranges.TryGetValue(key, out var range))
+            return true;
+        double v;
+        try { v = Convert.ToDouble(value); }
+        catch { return false; }
+        return !double.IsNaN(v) && !double.IsInfinity(v) && v >= range.min && v <= range.max;
     }
 
     private static bool TryGet(string key, out object value)

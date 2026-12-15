@@ -13,10 +13,10 @@ public static class BlockArmadaAlertRules
     public enum Kind { Hurry, Shark, Full, Pirate, Orca, Close, Wave, Safe }
 
     /// <summary>How long one banner stays, in seconds (in, hold, out).</summary>
-    public const float Duration = 2.1f;
+    public static float Duration => GameSettings.GetFloat(RemoteConfigKeys.BaAlertSeconds);
 
     /// <summary>A clear with this many seconds or fewer left is a close call.</summary>
-    public const float CloseCallSeconds = 6f;
+    public static float CloseCallSeconds => GameSettings.GetFloat(RemoteConfigKeys.BaCloseCallSeconds);
 
     /// <summary>The words and the plate's colours (light, accent, base, shade, dark), as hex.</summary>
     public struct Look

@@ -18,24 +18,24 @@ using System.Collections.Generic;
 /// </summary>
 public static class BlockArmadaEnemyRules
 {
-    public const float FirstPirateAt = 45f;
-    public const float FirstSharkAt = 80f;
-    public const float SharkRetry = 5f;          // no room for a shark yet: try again soon
-    public const float ShotFiresAfter = 1.5f;
-    public const float ShotLandsAfter = 2.15f;
-    public const int ChainMinGems = 8;
-    public const double ChainChance = 0.4;
-    public const int SharkMinGems = 4;
-    public const int BlockedPoints = 20;
-    public const float BiteSeconds = 10f;
+    public static float FirstPirateAt => GameSettings.GetFloat(RemoteConfigKeys.BaFirstPirateAt);
+    public static float FirstSharkAt => GameSettings.GetFloat(RemoteConfigKeys.BaFirstSharkAt);
+    public static float SharkRetry => GameSettings.GetFloat(RemoteConfigKeys.BaSharkRetry);          // no room for a shark yet: try again soon
+    public static float ShotFiresAfter => GameSettings.GetFloat(RemoteConfigKeys.BaShotFiresAfter);
+    public static float ShotLandsAfter => GameSettings.GetFloat(RemoteConfigKeys.BaShotLandsAfter);
+    public static int ChainMinGems => GameSettings.GetInt(RemoteConfigKeys.BaChainMinGems);
+    public static double ChainChance => GameSettings.GetDouble(RemoteConfigKeys.BaChainChance);
+    public static int SharkMinGems => GameSettings.GetInt(RemoteConfigKeys.BaSharkMinGems);
+    public static int BlockedPoints => GameSettings.GetInt(RemoteConfigKeys.BaBlockedPoints);
+    public static float BiteSeconds => GameSettings.GetFloat(RemoteConfigKeys.BaBiteSeconds);
 
-    private static float WaveFactor(int wave) => 1f - 0.08f * Math.Max(0, wave);
+    private static float WaveFactor(int wave) => Math.Max(0.2f, 1f - GameSettings.GetFloat(RemoteConfigKeys.BaWaveSpeedUp) * Math.Max(0, wave));
 
     /// <summary>Seconds to the next pirate shot, for a roll in [0, 1).</summary>
-    public static float PirateGap(double roll, int wave) => (float)(24.0 + 10.0 * roll) * WaveFactor(wave);
+    public static float PirateGap(double roll, int wave) => (float)(GameSettings.GetDouble(RemoteConfigKeys.BaPirateGapMin) + GameSettings.GetDouble(RemoteConfigKeys.BaPirateGapRandom) * roll) * WaveFactor(wave);
 
     /// <summary>Seconds to the next shark, for a roll in [0, 1).</summary>
-    public static float SharkGap(double roll, int wave) => (float)(45.0 + 15.0 * roll) * WaveFactor(wave);
+    public static float SharkGap(double roll, int wave) => (float)(GameSettings.GetDouble(RemoteConfigKeys.BaSharkGapMin) + GameSettings.GetDouble(RemoteConfigKeys.BaSharkGapRandom) * roll) * WaveFactor(wave);
 
     /// <summary>A chain shot needs enough plain gems on the board; otherwise it is a cannonball.</summary>
     public static bool ShotIsChain(int plainGems, double roll) => plainGems >= ChainMinGems && roll < ChainChance;

@@ -119,6 +119,47 @@ namespace OrcaTetris.Adventure.Tests
             }
         }
 
+        /// <summary>Every range belongs to a real key, and every default sits inside its own range.</summary>
+        [Test]
+        public void EveryDefaultIsInsideItsAllowedRange()
+        {
+            var defaults = Defaults;
+            foreach (var kvp in RemoteConfigKeys.Ranges)
+            {
+                Assert.IsTrue(defaults.TryGetValue(kvp.Key, out var value), $"Range for unknown key '{kvp.Key}'.");
+                Assert.LessOrEqual(kvp.Value.min, kvp.Value.max, $"'{kvp.Key}' has min above max.");
+                Assert.IsTrue(GameSettings.IsAllowed(kvp.Key, value), $"Default {value} of '{kvp.Key}' is outside its range.");
+            }
+        }
+
+        /// <summary>A value outside its range is dropped and the default kept; one inside is used.</summary>
+        [Test]
+        public void OutOfRangeRemoteValuesKeepTheDefault()
+        {
+            try
+            {
+                GameSettings.ResetToDefaultsForTests();
+                GameSettings.StageRemoteValues(new Dictionary<string, object>
+                {
+                    { RemoteConfigKeys.ClassicBoardWidth, 50L },   // too big
+                    { RemoteConfigKeys.BaClockSeconds, -5d },      // negative
+                    { RemoteConfigKeys.ClassicBoardHeight, 10L },  // fine
+                });
+                UnityEngine.TestTools.LogAssert.ignoreFailingMessages = true;
+                GameSettings.ApplyPending();
+
+                Assert.AreEqual(8, GameSettings.GetInt(RemoteConfigKeys.ClassicBoardWidth));
+                Assert.AreEqual(60f, GameSettings.GetFloat(RemoteConfigKeys.BaClockSeconds));
+                Assert.AreEqual(10, GameSettings.GetInt(RemoteConfigKeys.ClassicBoardHeight));
+                Assert.AreEqual(60f, BlockArmadaClock.Total);
+            }
+            finally
+            {
+                UnityEngine.TestTools.LogAssert.ignoreFailingMessages = false;
+                GameSettings.ResetToDefaultsForTests();
+            }
+        }
+
         private static void AssertLong(Dictionary<string, object> defaults, string key, long expected)
         {
             Assert.IsTrue(defaults.TryGetValue(key, out var value), $"Schema is missing '{key}'.");

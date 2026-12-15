@@ -28,8 +28,8 @@ public enum BlockArmadaSpecial
 /// </summary>
 public static class BlockArmadaSpecialRules
 {
-    public const int FirstTrayWithSpecials = 3;
-    public const double DealChance = 0.25;
+    public static int FirstTrayWithSpecials => GameSettings.GetInt(RemoteConfigKeys.BaFirstSpecialTray);
+    public static double DealChance => GameSettings.GetDouble(RemoteConfigKeys.BaSpecialChance);
 
     /// <summary>What a dealt special can be; a bomb is listed twice so it comes twice as often.</summary>
     public static readonly BlockArmadaSpecial[] DealPool =

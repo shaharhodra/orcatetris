@@ -15,12 +15,12 @@ using System;
 /// </summary>
 public sealed class BlockArmadaScoreRules
 {
-    public const int PointsPerPlacedCell = 1;
-    public const int LineBase = 10;
-    public const double StreakStep = 0.5;
-    public const int MaxStreakSteps = 5;
-    public const int PointsPerExtraCell = 3;
-    public const int BoardClearBonus = 50;
+    public static int PointsPerPlacedCell => GameSettings.GetInt(RemoteConfigKeys.BaPointsPerPlacedCell);
+    public static int LineBase => GameSettings.GetInt(RemoteConfigKeys.BaLineBase);
+    public static double StreakStep => GameSettings.GetDouble(RemoteConfigKeys.BaStreakStep);
+    public static int MaxStreakSteps => GameSettings.GetInt(RemoteConfigKeys.BaMaxStreakSteps);
+    public static int PointsPerExtraCell => GameSettings.GetInt(RemoteConfigKeys.BaPointsPerExtraCell);
+    public static int BoardClearBonus => GameSettings.GetInt(RemoteConfigKeys.BaBoardClearBonus);
 
     /// <summary>Clearing moves in a row so far, this one included once scored.</summary>
     public int Streak { get; private set; }

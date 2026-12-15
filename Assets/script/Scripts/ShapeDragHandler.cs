@@ -54,6 +54,7 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
 
     private void Awake()
     {
+        ApplyRemoteSettings();
         mainCam = Camera.main;
         startPos = transform.position;
         originalScale = transform.localScale;
@@ -63,6 +64,24 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         {
             transform.localScale = originalScale * idleScaleFactor;
         }
+    }
+
+    // The drag feel comes from Remote Config (RemoteConfigKeys.Drag*), read when the piece is made.
+    private float returnSeconds;
+    private Tween returnTween;
+
+    private void ApplyRemoteSettings()
+    {
+        minFingerOffsetX = 0f;
+        maxFingerOffsetX = GameSettings.GetFloat(RemoteConfigKeys.DragSideMax);
+        horizontalOffsetRangePixels = GameSettings.GetFloat(RemoteConfigKeys.DragSideRangePixels);
+        minFingerOffsetY = GameSettings.GetFloat(RemoteConfigKeys.DragLiftMin);
+        maxFingerOffsetY = Mathf.Max(minFingerOffsetY, GameSettings.GetFloat(RemoteConfigKeys.DragLiftMax));
+        verticalOffsetRangePixels = GameSettings.GetFloat(RemoteConfigKeys.DragLiftRangePixels);
+        idleScaleFactor = GameSettings.GetFloat(RemoteConfigKeys.DragTrayScale);
+        pressedScaleFactor = GameSettings.GetFloat(RemoteConfigKeys.DragHeldScale);
+        pressScaleDuration = GameSettings.GetFloat(RemoteConfigKeys.DragPickUpSeconds);
+        returnSeconds = GameSettings.GetFloat(RemoteConfigKeys.DragReturnSeconds);
     }
 
     public void Init(GridBoard newBoard, GridPlacer newBoardPlacer, Shape newShape)
@@ -147,6 +166,7 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
             return;
 
         beganDrag = true;
+        returnTween?.Kill();
 
         if (mainCam == null)
             mainCam = Camera.main;
@@ -305,7 +325,11 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         }
         else
         {
-            transform.position = startPos;
+            returnTween?.Kill();
+            if (returnSeconds > 0f)
+                returnTween = transform.DOMove(startPos, returnSeconds).SetEase(Ease.OutQuad);
+            else
+                transform.position = startPos;
             SetAlpha(1f);
             RestoreSortingOrder();
 

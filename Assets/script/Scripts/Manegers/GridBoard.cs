@@ -71,6 +71,22 @@ public class GridBoard : MonoBehaviour
     public int Rows => height;
     public int Columns => width;
 
+    // Classic's board size comes from Remote Config (classic_board_width / _height). It is set here,
+    // before anything else in the scene reads the board, and stays fixed until the scene reloads.
+    // Adventure keeps the scene's 8x8: its levels are built for it.
+    private void Awake()
+    {
+        // A new game is starting, so this is a level boundary: take in a fetch that arrived since
+        // the last one now, or the board would only get its new size a game later.
+        GameSettings.ApplyPending();
+
+        if (AppManager.instance != null && AppManager.instance.CurrentGameMode == AppManager.GameMode.Classic)
+        {
+            width = GameSettings.GetInt(RemoteConfigKeys.ClassicBoardWidth);
+            height = GameSettings.GetInt(RemoteConfigKeys.ClassicBoardHeight);
+        }
+    }
+
     private void Start()
     {
         // Debug.Log($"[GridBoard] Start on {gameObject.name}, buildOnStart = {buildOnStart}, size = {width}x{height}");

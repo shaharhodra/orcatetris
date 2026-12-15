@@ -16,20 +16,9 @@ public class GridPlacer : MonoBehaviour
     public event Action OnNoLinesCleared;
     public event Action<List<Vector2Int>> OnBlocksPlacedBeforeClear;
 
-    [Header("Scoring")]
-    [SerializeField] private int scorePerPlacedCell = 1;
-    [SerializeField] private int scorePerClearedCell = 2;
-
-    /// <summary>
-    /// Overwrites the scoring values from Remote Config. Called by GameConfigApplier after the
-    /// scene's Awake pass — the scene file's serialized overrides land before that, and these two
-    /// fields are a good example of why that ordering matters: the code defaults are 1 and 2, but
-    /// the scene ships 10 and 100.
-    /// </summary>
+    /// <summary>Reads the GridPlacer debug switch from Remote Config (called by GameConfigApplier).</summary>
     public void ApplyRemoteSettings()
     {
-        scorePerPlacedCell = GameSettings.GetInt(RemoteConfigKeys.ScorePerPlacedCell);
-        scorePerClearedCell = GameSettings.GetInt(RemoteConfigKeys.ScorePerClearedCell);
         debugLogs = GameSettings.GetBool(RemoteConfigKeys.DebugLogGridPlacer);
     }
 
@@ -221,13 +210,6 @@ public class GridPlacer : MonoBehaviour
             bool cleared = clearResult.LinesCleared > 0 && board.IsBoardEmpty();
             scoreManager.AddScore(scoreManager.BlockArmadaRules.ScoreMove(offsets.Length, clearResult.LinesCleared, cleared,
                 clearResult.ExtraCellsCleared, clearResult.StarsFired));
-        }
-        else if (scoreManager != null && isClassicMode)
-        {
-            scoreManager.AddScore(offsets.Length * scorePerPlacedCell);
-            clearResult = board.ClearFullLinesDetailed();
-            if (clearResult.CellsCleared > 0)
-                scoreManager.AddScore(clearResult.CellsCleared * scorePerClearedCell);
         }
         else
         {

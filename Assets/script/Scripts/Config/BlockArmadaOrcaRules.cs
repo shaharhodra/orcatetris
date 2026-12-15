@@ -13,11 +13,11 @@ using System;
 public static class BlockArmadaOrcaRules
 {
     public const int Letters = 3;
-    public const int FirstLetterTray = 6;
-    public const int ForceLetterTray = 10;
-    public const double LetterChance = 0.15;
-    public const int PointsPerBlock = 20;
-    public const int StrikeBonus = 100;
+    public static int FirstLetterTray => GameSettings.GetInt(RemoteConfigKeys.BaOrcaFirstLetterTray);
+    public static int ForceLetterTray => GameSettings.GetInt(RemoteConfigKeys.BaOrcaForceLetterTray);
+    public static double LetterChance => GameSettings.GetDouble(RemoteConfigKeys.BaOrcaLetterChance);
+    public static int PointsPerBlock => GameSettings.GetInt(RemoteConfigKeys.BaOrcaPointsPerBlock);
+    public static int StrikeBonus => GameSettings.GetInt(RemoteConfigKeys.BaOrcaStrikeBonus);
 
     /// <summary>
     /// Whether a fresh tray gets the next A tile. <paramref name="collected"/>: A tiles cleared so
@@ -25,8 +25,9 @@ public static class BlockArmadaOrcaRules
     /// this tray must deal the first chest, which comes first.
     /// </summary>
     public static bool DealLetter(int trayNumber, double roll, bool used, bool ready, int collected, int live,
-        bool letterDealtBefore, bool chestForced, int firstTray = FirstLetterTray)
+        bool letterDealtBefore, bool chestForced, int firstTray = -1)
     {
+        if (firstTray < 0) firstTray = FirstLetterTray;
         bool allowed = !used && !ready && collected + live < Letters && live == 0;
         if (!allowed || trayNumber < firstTray || chestForced) return false;
         bool forced = trayNumber >= ForceLetterTray && collected == 0 && !letterDealtBefore;

@@ -11,13 +11,13 @@ using System;
 /// </summary>
 public sealed class BlockArmadaClock
 {
-    public const float Total = 60f;
-    public const float WaveSeconds = 30f;
-    public const int MaxWave = 5;              // 0-based: waves 1 to 6
-    public const float DrainPerWave = 0.15f;
-    public const float SecondsPerLine = 3f;
-    public const float BoardClearSeconds = 5f;
-    public const float HourglassSeconds = 10f;
+    public static float Total => GameSettings.GetFloat(RemoteConfigKeys.BaClockSeconds);
+    public static float WaveSeconds => GameSettings.GetFloat(RemoteConfigKeys.BaWaveSeconds);
+    public static int MaxWave => GameSettings.GetInt(RemoteConfigKeys.BaMaxWave);              // 0-based: waves 1 to 6
+    public static float DrainPerWave => GameSettings.GetFloat(RemoteConfigKeys.BaDrainPerWave);
+    public static float SecondsPerLine => GameSettings.GetFloat(RemoteConfigKeys.BaSecondsPerLine);
+    public static float BoardClearSeconds => GameSettings.GetFloat(RemoteConfigKeys.BaBoardClearSeconds);
+    public static float HourglassSeconds => GameSettings.GetFloat(RemoteConfigKeys.BaHourglassSeconds);
 
     public float Left { get; private set; } = Total;
     public float Played { get; private set; }

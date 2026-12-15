@@ -9,7 +9,7 @@
 /// </summary>
 public static class BlockArmadaHoldRules
 {
-    public const int ForceChestTray = 7;
+    public static int ForceChestTray => GameSettings.GetInt(RemoteConfigKeys.BaForceChestTray);
 
     /// <summary>
     /// The special for a fresh tray (or None). <paramref name="chestAllowed"/>: no box is open and
@@ -17,8 +17,9 @@ public static class BlockArmadaHoldRules
     /// them only chests are dealt.
     /// </summary>
     public static BlockArmadaSpecial Deal(int trayNumber, double dealRoll, double pickRoll,
-        bool specialTiles, bool timer, bool chestAllowed, bool chestDealtBefore, int forceTray = ForceChestTray)
+        bool specialTiles, bool timer, bool chestAllowed, bool chestDealtBefore, int forceTray = -1)
     {
+        if (forceTray < 0) forceTray = ForceChestTray;
         if (chestAllowed && !chestDealtBefore && trayNumber >= forceTray)
             return BlockArmadaSpecial.Chest;
         if (!BlockArmadaSpecialRules.ShouldDeal(trayNumber, dealRoll))

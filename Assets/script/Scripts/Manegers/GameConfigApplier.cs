@@ -60,8 +60,8 @@ public static class GameConfigApplier
     ///
     /// Called from <see cref="GameConfigSceneBinder"/> after Awake, because Unity applies scene
     /// overrides during load — anything written earlier is overwritten by the scene file. Scene
-    /// values are also frequently NOT the code defaults (scorePerPlacedCell is 1 in code and 10 in
-    /// the scene), which is why the defaults in RemoteConfigKeys were read from the scene.
+    /// values are also frequently NOT the code defaults (noMovesReviveDelay is 0.7 in code and
+    /// 5 in the scene), which is why the defaults in RemoteConfigKeys were read from the scene.
     /// </summary>
     public static void ApplySceneComponents()
     {
