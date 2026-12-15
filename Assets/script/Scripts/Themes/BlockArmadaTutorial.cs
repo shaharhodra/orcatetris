@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Block Armada's tutorial cards in Classic (only with the tutorial cards switch on): the first
+// Block Armada's tutorial cards in Classic: the first
 // time a tile or an enemy shows up, a card drops in to explain it. Tap to go on. The clock and
 // the enemies wait while a card is up. Each card is shown once per player. Built by
 // BlockArmadaHud. See BlockArmadaTutorialRules.

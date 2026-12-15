@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // What a Block Armada special tile looks and sounds like when it goes off, as in the HTML game
-// (Classic, with any of the special tiles, chest or orca switches on):
+// (Classic):
 //   powder keg - white flash, fireball, shock rings, debris, embers and smoke, BOOM!
 //   anchor     - drops down its column and lands with a splash, ANCHOR!
 //   tide       - four wave fronts race out along its row and its column, TIDE!

@@ -2,7 +2,7 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
-// Block Armada's save box in Classic (only with the chest and hold switch on): clearing a
+// Block Armada's save box in Classic: clearing a
 // treasure chest opens it under the tray. Drop a piece in it to keep it for later, then drag
 // it out and play it; the box goes once its piece is played. Built by BlockArmadaHud.
 // See BlockArmadaHoldRules.

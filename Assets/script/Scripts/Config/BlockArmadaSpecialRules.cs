@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-/// <summary>The special tiles Block Armada deals into Classic (when their switch is on).</summary>
+/// <summary>The special tiles Block Armada deals into Classic.</summary>
 public enum BlockArmadaSpecial
 {
     None = 0,

@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Block Armada's orca in Classic (only with the orca switch on): clear the three A tiles to
+// Block Armada's orca in Classic: clear the three A tiles to
 // spell ORCAAA and call her, once per game. Tap the ORCA! button, then pick a spot on the
 // board: she smashes two rows and two columns there. The clock stands still while you aim.
 // BlockArmadaHud places the plaque, the button and the hint; this fills them in.

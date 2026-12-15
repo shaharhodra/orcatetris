@@ -30,7 +30,7 @@ public struct LineClearResult
     public Dictionary<ColectionTypes, int> ClearedSymbols { get; }
     public List<ClearedSymbolVisual> ClearedSymbolVisuals { get; }
 
-    // Block Armada special tiles (Classic, when their switch is on): blocks they cleared beyond
+    // Block Armada special tiles (Classic): blocks they cleared beyond
     // the full lines, and how many starfish went off. Both 0 otherwise.
     public int ExtraCellsCleared { get; }
     public int StarsFired { get; }

@@ -17,7 +17,7 @@ public class ScoreManager : Singleton<ScoreManager>
     // old one stays as it was.
     public const string HIGH_SCORE_BLOCK_ARMADA = "high_score_block_armada";
 
-    /// <summary>The Block Armada scoring rule and its streak (used only when its switch is on).</summary>
+    /// <summary>The Block Armada scoring rule and its streak (Classic only).</summary>
     public BlockArmadaScoreRules BlockArmadaRules { get; } = new BlockArmadaScoreRules();
 
     private static string HighScoreKey => BlockArmadaFeatures.Scoring ? HIGH_SCORE_BLOCK_ARMADA : HIGH_SCORE;

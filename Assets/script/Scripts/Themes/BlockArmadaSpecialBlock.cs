@@ -4,7 +4,7 @@ using UnityEngine;
 
 // Marks one block of a piece as a Block Armada special tile and draws it: an animated
 // special sprite on top of the gem, moving with the block from the tray to the board.
-// Only ever added in Classic with the special tiles switch on (see Deal).
+// Only ever added in Classic (see Deal).
 public class BlockArmadaSpecialBlock : MonoBehaviour
 {
     public BlockArmadaSpecial Type { get; private set; }

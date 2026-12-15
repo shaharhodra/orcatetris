@@ -165,7 +165,7 @@ public class ReviveManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Block Armada's clock ran out (Classic with the timer switch on): the game ends at once,
+    /// Block Armada's clock ran out (Classic): the game ends at once,
     /// with no revive, as in Block Armada.
     /// </summary>
     public void EndGameOutOfTime()
@@ -420,7 +420,7 @@ public class ReviveManager : MonoBehaviour
             return;
         }
 
-        // Classic with Block Armada's end screen switch on: its own end screen instead.
+        // Classic: its own end screen instead.
         if (BlockArmadaEndScreen.ShowEnd(OnGameOverPopupDismissed))
             return;
 

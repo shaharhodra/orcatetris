@@ -2,7 +2,7 @@ using System;
 
 /// <summary>
 /// Block Armada's orca, as in the HTML game, kept free of Unity so it can be tested. Used in
-/// Classic only, when <see cref="RemoteConfigKeys.BaOrca"/> is on.
+/// Classic only.
 ///
 /// Three A tiles are dealt one at a time (never two in play): from the 6th tray, 15% of trays,
 /// and the first one by the 10th tray at the latest. Clearing all three spells ORCAAA and calls

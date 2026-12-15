@@ -5,8 +5,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Block Armada's pause screen and end screen in Classic (only with the pause and end screen
-// switch on). The gear opens the pause screen: RESUME, RESTART, home, and the music and
+// Block Armada's pause screen and end screen in Classic. The gear opens the pause screen: RESUME, RESTART, home, and the music and
 // vibration switches. When the run ends (after the revive offer, as before), the end screen
 // counts up the run: why it ended (BOARD FULL or OUT OF TIME), lines, best combo, powers used,
 // shots blocked, the score, the coins and the best. The clock and the pirates wait while either

@@ -1,7 +1,7 @@
 using DG.Tweening;
 using UnityEngine;
 
-// A gem the pirates locked in chains (Classic, enemies switch on). Clearing its line breaks
+// A gem the pirates locked in chains (Classic). Clearing its line breaks
 // the chain and leaves the gem; clearing it again clears it.
 public class BlockArmadaChain : MonoBehaviour
 {

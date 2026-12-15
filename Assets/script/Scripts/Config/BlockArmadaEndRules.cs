@@ -1,6 +1,6 @@
 /// <summary>
-/// Block Armada's end screen, kept free of Unity so it can be tested. Used in Classic only, when
-/// <see cref="RemoteConfigKeys.BaPauseEndScreen"/> is on: why the run ended, and the four numbers
+/// Block Armada's end screen, kept free of Unity so it can be tested. Used in Classic only:
+/// why the run ended, and the four numbers
 /// the end screen counts up (lines, best combo, powers used, shots blocked).
 /// </summary>
 public static class BlockArmadaEndRules

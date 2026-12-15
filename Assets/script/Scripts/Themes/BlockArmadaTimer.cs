@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Block Armada's clock in Classic (only with the timer switch on): it runs down from 60 s,
+// Block Armada's clock in Classic: it runs down from 60 s,
 // faster every 30 s wave, clears give time back, and at 0 the game ends. Built by
 // BlockArmadaHud, which places the clock box and the time bar.
 public class BlockArmadaTimer : MonoBehaviour

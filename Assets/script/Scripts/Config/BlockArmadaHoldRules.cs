@@ -1,6 +1,6 @@
 /// <summary>
 /// Block Armada's treasure chest and save box, as in the HTML game, kept free of Unity so they can
-/// be tested. Used in Classic only, when <see cref="RemoteConfigKeys.BaChestHold"/> is on.
+/// be tested. Used in Classic only.
 ///
 /// A chest is a special tile. The first one comes on the 7th tray at the latest; after that chests
 /// come with the other specials (two in the pool). Only one chest or box at a time. Clearing the

@@ -124,7 +124,7 @@ public class BlockArmadaHud : MonoBehaviour
         if (r.adventureTargets != null)
             BuildGoals(r.adventureTargets, decor);
 
-        // Enemies (Classic, enemies switch on): the pirates and the shark.
+        // Enemies (Classic): the pirates and the shark.
         if (BlockArmadaFeatures.Enemies && r.scoreText != null)
             gameObject.AddComponent<BlockArmadaEnemies>().Init(CanvasRoot(r.scoreText.transform), r.scoreText.font);
 

@@ -2,7 +2,7 @@ using System;
 
 /// <summary>
 /// Block Armada's clock and waves, as in the HTML game, kept free of Unity so they can be tested.
-/// Used in Classic only, when <see cref="RemoteConfigKeys.BaTimer"/> is on.
+/// Used in Classic only.
 ///
 ///   the clock starts at 60 s and never goes above it
 ///   every 30 s of play is a new wave, up to wave 6; each wave drains the clock 15% faster

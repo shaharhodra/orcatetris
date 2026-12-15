@@ -609,7 +609,7 @@ public class GridBoard : MonoBehaviour
         }
     }
 
-    // ===== Block Armada enemies (Classic, enemies switch on) =====
+    // ===== Block Armada enemies (Classic) =====
 
     /// <summary>Raised when a chained gem's chain breaks instead of the gem clearing.</summary>
     public event System.Action<Vector2Int> OnChainBroken;
@@ -922,8 +922,8 @@ public class GridBoard : MonoBehaviour
     // Clears the marked cells: the full lines, or the orca's cross, plus what specials reach.
     private LineClearResult ClearMarked(bool[,] shouldClear, int rowsCleared, int colsCleared, bool chainsHold)
     {
-        // Block Armada special tiles: anything they reach is cleared too. Only blocks dealt with
-        // the switch on carry a special, so without it nothing here changes.
+        // Block Armada special tiles: anything they reach is cleared too. Only Classic deals
+        // specials, so in Adventure nothing here changes.
         int lineCells = 0, starsFired = 0, hourglassesFired = 0, chestsFired = 0, lettersFired = 0, powersFired = 0;
         bool anySpecial = false;
         BlockArmadaSpecial[,] specials = null;

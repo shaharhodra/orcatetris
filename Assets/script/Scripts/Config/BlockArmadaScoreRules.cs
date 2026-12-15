@@ -1,8 +1,8 @@
 using System;
 
 /// <summary>
-/// Block Armada's scoring rule, as in the HTML game. Used in Classic only, and only when
-/// <see cref="RemoteConfigKeys.BaScoring"/> is on; otherwise the old per-cell scoring applies.
+/// Block Armada's scoring rule, as in the HTML game. Used in Classic only;
+/// Adventure keeps the old per-cell scoring.
 ///
 ///   placing a piece      1 point per cell
 ///   clearing lines       10 x lines² x streak bonus, where the streak bonus grows by 0.5 for each

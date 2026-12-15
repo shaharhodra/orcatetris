@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 /// <summary>
 /// Block Armada's tutorial cards, as in the HTML game, kept free of Unity so they can be tested.
-/// Used in Classic only, when <see cref="RemoteConfigKeys.BaTutorialCards"/> is on. The first
+/// Used in Classic only. The first
 /// time a tile or an enemy shows up, a card explains it: a green NEW POWER! card for what helps,
 /// a red WATCH OUT! card for what hurts. Each card is shown once per player.
 /// </summary>

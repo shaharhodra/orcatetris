@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Kind = BlockArmadaAlertRules.Kind;
 
-// Block Armada's alert banners in Classic (only with the alert banners switch on). One at a time
+// Block Armada's alert banners in Classic. One at a time
 // drops in from the top, holds about two seconds and leaves; while it is in, the sides of the
 // screen glow in its colour. The plate, the round badge and its icon are drawn pixel by pixel as
 // the HTML game draws them, in game pixels (the screen is 195 wide). Built by BlockArmadaHud.

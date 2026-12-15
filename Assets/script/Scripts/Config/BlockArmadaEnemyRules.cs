@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 /// <summary>
 /// Block Armada's enemies, as in the HTML game, kept free of Unity so they can be tested. Used in
-/// Classic only, when <see cref="RemoteConfigKeys.BaEnemies"/> is on. Times are seconds of play
+/// Classic only. Times are seconds of play
 /// (the clock standing still while a popup is up).
 ///
 /// The pirates fire first at 45 s, then every 24 to 34 s, sooner each wave. A shot aims at a cell

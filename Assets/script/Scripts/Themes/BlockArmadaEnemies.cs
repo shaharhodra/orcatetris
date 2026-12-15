@@ -3,7 +3,7 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
-// Block Armada's enemies in Classic (only with the enemies switch on): the pirates
+// Block Armada's enemies in Classic: the pirates
 // fire cannonballs and chains at the board, and the shark (with the timer on) bites
 // time off the clock. Built by BlockArmadaHud. See BlockArmadaEnemyRules.
 public class BlockArmadaEnemies : MonoBehaviour

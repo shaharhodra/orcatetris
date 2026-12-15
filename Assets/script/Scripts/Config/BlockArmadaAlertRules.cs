@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 
 /// <summary>
-/// Block Armada's alert banners, kept free of Unity so they can be tested. Used in Classic only,
-/// when <see cref="RemoteConfigKeys.BaAlerts"/> is on. As in the HTML game, each kind has its own
+/// Block Armada's alert banners, kept free of Unity so they can be tested. Used in Classic only.
+/// As in the HTML game, each kind has its own
 /// words, colours, icon and sound; one shows at a time for <see cref="Duration"/> seconds and the
 /// rest wait in line. The HTML game raises three of them: CLOSING IN! when the clock drops into
 /// its last quarter, CLOSE CALL! when lines clear with 6 seconds or less left, and ORCA IS HERE!
