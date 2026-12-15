@@ -71,6 +71,9 @@ public static class RemoteConfigKeys
     // ---- Classic difficulty and scoring ----------------------------------------------------
     public const string ClassicScoreForMaxDifficulty = "classic_score_for_max_difficulty";
     public const string ClassicRandomInitialShapes = "classic_random_initial_shapes";
+    // The plain Classic's scoring (Pirate mode scores with the ba_* rules instead).
+    public const string ScorePerPlacedCell = "score_per_placed_cell";
+    public const string ScorePerClearedCell = "score_per_cleared_cell";
 
     // ---- Revive and economy ------------------------------------------------------------------
     public const string ReviveMaxPerRun = "revive_max_per_run";
@@ -176,6 +179,8 @@ public static class RemoteConfigKeys
         { GiftAdventureCooldownRefills, (0, 100) },
         { ClassicScoreForMaxDifficulty, (1, 100000000) },
         { ClassicRandomInitialShapes, (0, 10) },
+        { ScorePerPlacedCell, (0, 10000) },
+        { ScorePerClearedCell, (0, 10000) },
         { ReviveMaxPerRun, (0, 20) },
         { ReviveCountdownSeconds, (1, 60) },
         { NoMovesReviveDelay, (0, 60) },
@@ -281,6 +286,8 @@ public static class RemoteConfigKeys
             // Classic difficulty.
             { ClassicScoreForMaxDifficulty, 500000d },
             { ClassicRandomInitialShapes, 2L },
+            { ScorePerPlacedCell, 10L },     // 1 and 2 in code, 10 and 100 in the scene: the scene wins
+            { ScorePerClearedCell, 100L },
 
             // Revive and economy. noMovesReviveDelay is 0.7 in code, 5 in the scene.
             { ReviveMaxPerRun, 3L },

@@ -8,7 +8,8 @@ Every value the game reads from Firebase Remote Config. Generated from
 - **Allowed** is the range the game accepts. A value outside it is ignored and the default kept.
 - In the console, add the key exactly as written, of type Number or Boolean (ad IDs are String), then **Publish**.
 - New values are fetched when the game starts and take effect from the next game, never in the middle of one.
-- Board size applies to Classic only. Layout and drag values apply to Classic and Adventure.
+- Board size applies to both Classic and Pirate mode (not Adventure). Layout and drag values apply to every mode.
+- `ba_*` keys are Pirate mode only; `score_per_*` keys are the plain Classic only.
 
 
 ## Ads
@@ -61,6 +62,8 @@ Every value the game reads from Firebase Remote Config. Generated from
 |---|---|---|---|
 | `classic_score_for_max_difficulty` | 500000 | 1 – 100000000 |  |
 | `classic_random_initial_shapes` | 2 | 0 – 10 |  |
+| `score_per_placed_cell` | 10 | 0 – 10000 |  |
+| `score_per_cleared_cell` | 100 | 0 – 10000 |  |
 
 ## Revive and economy
 

@@ -1,11 +1,13 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 // The Block Armada home screen on top of the menu scene: the beach and sea,
 // the animated water, our big ship and the pirate on the horizon, the
-// BLOCK ARMADA title and the ENDLESS / STORY MODE buttons. The existing
-// buttons keep their Button components and click handlers; only what they
-// look like changes. Turn useBlockArmada off to get the original menu back.
+// BLOCK ARMADA title and the PIRATE MODE / CLASSIC / STORY MODE buttons.
+// The existing Classic and Story buttons keep their Button components and click
+// handlers; only what they look like changes. PIRATE MODE is a new button that
+// starts Classic in Pirate mode (AppManager.LoadClassicGame(pirate: true)). Turn useBlockArmada off to get the original menu back.
 public class BlockArmadaMenu : MonoBehaviour
 {
     [SerializeField] private bool useBlockArmada = true;
@@ -26,12 +28,13 @@ public class BlockArmadaMenu : MonoBehaviour
     private static readonly Rect HeroRect = new Rect(-12f, 76f, 156f, 174f);
     private static readonly Rect BlockTitleRect = new Rect(34.5f, 22f, 126f, 34f);
     private static readonly Rect ArmadaTitleRect = new Rect(20.5f, 58f, 154f, 34f);
-    private static readonly Rect EndlessRect = new Rect(26f, 330f, 143f, 35f);
+    private static readonly Rect PirateModeRect = new Rect(26f, 296f, 143f, 35f);
+    private static readonly Rect ClassicRect = new Rect(26f, 336f, 143f, 29f);
     private static readonly Rect StoryRect = new Rect(26f, 370.5f, 143f, 29f);
 
     private BlockArmadaDecor decor;
     private Image sea, pirate, hero;
-    private RectTransform pirateClip, heroClip, titleBlock, titleArmada, endless, story;
+    private RectTransform pirateClip, heroClip, titleBlock, titleArmada, pirateMode, classic, story;
     private Vector2Int laidOutFor;
     private int framesSinceBuild;
 
@@ -57,10 +60,69 @@ public class BlockArmadaMenu : MonoBehaviour
         if (oldTitle != null)
             foreach (GameObject go in oldTitle) if (go != null) go.SetActive(false);
 
-        endless = SkinButton(classicButton, classicVisual, decor.buttonEndless, "BA_Endless");
+        TMP_FontAsset font = classicVisual != null && classicVisual.GetComponentInChildren<TextMeshProUGUI>(true) != null
+            ? classicVisual.GetComponentInChildren<TextMeshProUGUI>(true).font : null;
+        classic = SkinButton(classicButton, classicVisual, decor.buttonBlue, "BA_Classic");
+        Label(classic, "CLASSIC", font, decor.iconPlay);
+        pirateMode = MakePirateButton(classicButton != null ? classicButton.parent : null, font);
         story = SkinButton(adventureButton, adventureVisual, decor.buttonStory, "BA_Story");
 
         Layout(0f);
+    }
+
+    // PIRATE MODE: a new green button that starts Classic in Pirate mode.
+    private RectTransform MakePirateButton(Transform parent, TMP_FontAsset font)
+    {
+        if (parent == null || decor.buttonGreen == null) return null;
+        var go = new GameObject("BA_PirateMode", typeof(RectTransform), typeof(Image), typeof(Button));
+        go.transform.SetParent(parent, false);
+        var img = go.GetComponent<Image>();
+        img.sprite = decor.buttonGreen;
+        var button = go.GetComponent<Button>();
+        button.targetGraphic = img;
+        button.onClick.AddListener(() =>
+        {
+            if (SoundManager.instance != null) SoundManager.instance.PlayButtonClick();
+            if (AppManager.instance != null) AppManager.instance.LoadClassicGame(pirate: true);
+        });
+        var rt = (RectTransform)go.transform;
+        Label(rt, "PIRATE MODE", font, decor.iconPlay);
+        return rt;
+    }
+
+    // White outlined words on a blank button, with an optional icon on the left.
+    private static void Label(RectTransform button, string words, TMP_FontAsset font, Sprite icon)
+    {
+        if (button == null) return;
+        if (icon != null)
+        {
+            Image i = BlockArmadaLayout.MakeImage(button, "BA_Icon", icon);
+            i.preserveAspect = true;
+            var irt = i.rectTransform;
+            irt.anchorMin = new Vector2(0.06f, 0.22f);
+            irt.anchorMax = new Vector2(0.2f, 0.78f);
+            irt.offsetMin = irt.offsetMax = Vector2.zero;
+        }
+        var go = new GameObject("BA_Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+        go.transform.SetParent(button, false);
+        var t = go.GetComponent<TextMeshProUGUI>();
+        t.text = words;
+        t.raycastTarget = false;
+        BlockArmadaPopupSkin.Text(t, font, Color.white, 0.25f);
+        t.alignment = TextAlignmentOptions.Center;
+        t.enableAutoSizing = true;
+        t.fontSizeMin = 8f;
+        t.fontSizeMax = 200f;
+        var rt = t.rectTransform;
+        rt.anchorMin = new Vector2(icon != null ? 0.22f : 0.08f, 0.18f);
+        rt.anchorMax = new Vector2(0.94f, 0.82f);
+        rt.offsetMin = rt.offsetMax = Vector2.zero;
+    }
+
+    private static void Slice(RectTransform button)
+    {
+        var img = button.GetComponent<Image>();
+        if (img != null) BlockArmadaPopupSkin.Slice(img, 5f);
     }
 
     private static RectTransform MakeClip(Transform parent, string clipName)
@@ -95,7 +157,9 @@ public class BlockArmadaMenu : MonoBehaviour
         BlockArmadaLayout.Place(heroClip, HeroClip);
         BlockArmadaLayout.Place(titleBlock, BlockTitleRect);
         BlockArmadaLayout.Place(titleArmada, ArmadaTitleRect);
-        if (endless != null) BlockArmadaLayout.Place(endless, EndlessRect, fromBottom: true);
+        if (pirateMode != null) BlockArmadaLayout.Place(pirateMode, PirateModeRect, fromBottom: true);
+        if (classic != null) { BlockArmadaLayout.Place(classic, ClassicRect, fromBottom: true); Slice(classic); }
+        if (pirateMode != null) Slice(pirateMode);
         if (story != null) BlockArmadaLayout.Place(story, StoryRect, fromBottom: true);
         PlaceShips(t);
     }

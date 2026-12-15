@@ -59,6 +59,13 @@ public class AppManager : Singleton<AppManager>
         }
     }
 
+    // Classic comes in two kinds: the plain Classic, and Pirate mode (Classic with every Block Armada
+    // feature: clock, enemies, specials, orca...). Both are GameMode.Classic; this says which.
+    private const string PirateModeKey = "classic_pirate_mode";
+
+    /// <summary>True when the Classic game is Pirate mode rather than the plain Classic.</summary>
+    public bool PirateMode => PlayerPrefs.GetInt(PirateModeKey, 0) == 1;
+
     public int ClassicGameSceneBuildIndex => classicGameSceneBuildIndex;
    
 
@@ -175,8 +182,10 @@ public class AppManager : Singleton<AppManager>
         SceneManager.LoadScene(adventureLobbySceneBuildIndex);
     }
 
-    public void LoadClassicGame()
+    /// <summary>Starts Classic; <paramref name="pirate"/> picks Pirate mode instead of the plain Classic.</summary>
+    public void LoadClassicGame(bool pirate = false)
     {
+        PlayerPrefs.SetInt(PirateModeKey, pirate ? 1 : 0);
         Debug.Log($"[AppManager] LoadClassicGame called. useAddressables={useAddressablesForLevels}, classicJsonFile={(_classicLevelJsonFile != null ? _classicLevelJsonFile.name : "NULL")}, levelJson empty={string.IsNullOrEmpty(_levelJson)}, targetScene={classicGameSceneBuildIndex}");
         SetGameModeClassic();
 

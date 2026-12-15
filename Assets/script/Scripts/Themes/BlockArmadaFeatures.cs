@@ -2,20 +2,23 @@ using UnityEngine;
 
 // The one place gameplay code asks whether a Block Armada feature is on.
 //
-// Classic is Block Armada now: every feature is always on there. Adventure always gets false,
-// so it keeps playing exactly as before (it only got the new look).
+// Every feature is on in Pirate mode (Classic chosen with the PIRATE MODE button), and off in the
+// plain Classic and in Adventure, which play as they always did; they only have the new look.
 public static class BlockArmadaFeatures
 {
-    public static bool Scoring => InClassic;
-    public static bool SpecialTiles => InClassic;
-    public static bool Timer => InClassic;
-    public static bool Enemies => InClassic;
-    public static bool ChestHold => InClassic;
-    public static bool Orca => InClassic;
-    public static bool TutorialCards => InClassic;
-    public static bool PauseEndScreen => InClassic;
-    public static bool Alerts => InClassic;
+    public static bool Scoring => InPirate;
+    public static bool SpecialTiles => InPirate;
+    public static bool Timer => InPirate;
+    public static bool Enemies => InPirate;
+    public static bool ChestHold => InPirate;
+    public static bool Orca => InPirate;
+    public static bool TutorialCards => InPirate;
+    public static bool PauseEndScreen => InPirate;
+    public static bool Alerts => InPirate;
 
     public static bool InClassic =>
         AppManager.instance != null && AppManager.instance.CurrentGameMode == AppManager.GameMode.Classic;
+
+    /// <summary>Classic, in Pirate mode.</summary>
+    public static bool InPirate => InClassic && AppManager.instance.PirateMode;
 }
