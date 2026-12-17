@@ -40,6 +40,8 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     private bool isPlaced;
     private float startPointerX;
     private float startPointerY;
+    private float followGain = 1f;          // how far the piece moves per px of finger (drag_follow_gain)
+    private Vector2 gainAnchor;             // where the finger went down
     private bool pointerDown;
     private bool beganDrag;
 
@@ -82,6 +84,10 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         pressedScaleFactor = GameSettings.GetFloat(RemoteConfigKeys.DragHeldScale);
         pressScaleDuration = GameSettings.GetFloat(RemoteConfigKeys.DragPickUpSeconds);
         returnSeconds = GameSettings.GetFloat(RemoteConfigKeys.DragReturnSeconds);
+        followGain = GameSettings.GetFloat(RemoteConfigKeys.DragFollowGain);
+        // A drag starts after this many px (Unity's default of 10 feels like the piece sticks to the tray).
+        if (UnityEngine.EventSystems.EventSystem.current != null)
+            UnityEngine.EventSystems.EventSystem.current.pixelDragThreshold = Mathf.RoundToInt(GameSettings.GetFloat(RemoteConfigKeys.DragStartPixels));
     }
 
     public void Init(GridBoard newBoard, GridPlacer newBoardPlacer, Shape newShape)
@@ -143,6 +149,7 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
             return;
 
         float z = Mathf.Abs(transform.position.z - mainCam.transform.position.z);
+        gainAnchor = eventData.position;
         Vector3 worldPos = mainCam.ScreenToWorldPoint(new Vector3(eventData.position.x, eventData.position.y, z));
 
         dragOffset = transform.position - worldPos;
@@ -202,7 +209,8 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
 
         float z = Mathf.Abs(transform.position.z - mainCam.transform.position.z);
         // worldPos = מיקום מתחת לאצבע בעולם
-        Vector3 worldPos = mainCam.ScreenToWorldPoint(new Vector3(eventData.position.x, eventData.position.y, z));
+        Vector2 fingerPos = gainAnchor + (eventData.position - gainAnchor) * followGain;
+        Vector3 worldPos = mainCam.ScreenToWorldPoint(new Vector3(fingerPos.x, fingerPos.y, z));
         float deltaX = eventData.position.x - startPointerX;
         float tx = Mathf.Clamp01(Mathf.Abs(deltaX) / horizontalOffsetRangePixels);
         float dynamicOffsetX = Mathf.Lerp(0f, maxFingerOffsetX - minFingerOffsetX, tx) * Mathf.Sign(deltaX);

@@ -109,6 +109,8 @@ public static class RemoteConfigKeys
     public const string DragHeldScale = "drag_held_scale";               // piece size while held
     public const string DragPickUpSeconds = "drag_pick_up_seconds";      // grow / shrink time when picked up or let go
     public const string DragReturnSeconds = "drag_return_seconds";       // time to slide back to the tray after a bad drop (0 = jump back)
+    public const string DragFollowGain = "drag_follow_gain";             // piece travel per px of finger travel (1 = glued to the finger, 1.3 = a little ahead of it)
+    public const string DragStartPixels = "drag_start_pixels";           // finger travel before a drag starts (lower = the piece reacts sooner)
 
     // ---- Block Armada rules (Classic) ----------------------------------------------------------
     public const string BaClockSeconds = "ba_clock_seconds"; // the clock's full time, in seconds
@@ -200,6 +202,8 @@ public static class RemoteConfigKeys
         { DragHeldScale, (0.1, 2) },
         { DragPickUpSeconds, (0, 2) },
         { DragReturnSeconds, (0, 2) },
+        { DragFollowGain, (0.5, 3) },
+        { DragStartPixels, (0, 50) },
 
         { BaClockSeconds, (5, 600) },
         { BaWaveSeconds, (5, 600) },
@@ -316,6 +320,8 @@ public static class RemoteConfigKeys
             { DragHeldScale, 1d },
             { DragPickUpSeconds, 0.15d },
             { DragReturnSeconds, 0d },
+            { DragFollowGain, 1.3d },
+            { DragStartPixels, 3d },
 
             // Block Armada rules: as in the HTML game.
             { BaClockSeconds, 60d },

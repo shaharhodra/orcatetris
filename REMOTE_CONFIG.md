@@ -100,6 +100,8 @@ Every value the game reads from Firebase Remote Config. Generated from
 | `drag_held_scale` | 1 | 0.1 – 2 | piece size while held |
 | `drag_pick_up_seconds` | 0.15 | 0 – 2 | grow / shrink time when picked up or let go |
 | `drag_return_seconds` | 0 | 0 – 2 | time to slide back to the tray after a bad drop (0 = jump back) |
+| `drag_follow_gain` | 1.3 | 0.5 – 3 | piece travel per px of finger travel (1 = glued to the finger, 1.3 = a little ahead of it) |
+| `drag_start_pixels` | 3 | 0 – 50 | finger travel before a drag starts (lower = the piece reacts sooner) |
 
 ## Block Armada rules (Classic)
 
