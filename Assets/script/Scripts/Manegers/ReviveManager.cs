@@ -50,6 +50,11 @@ public class ReviveManager : MonoBehaviour
     private Tween countdownShakeTween;
     private int lastDisplayedSecond = -1;
 
+    /// <summary>The offer's popup, for the Block Armada skin.</summary>
+    public GameObject RevivePopup => revivePopup;
+    public Image CountdownCircle => countdownCircle;
+    public Text CountdownText => reviveCountdownText;
+
     public int RemainingRevives => Mathf.Max(0, maxRevives - usedRevives);
 
     // Revive is only allowed in Classic mode.

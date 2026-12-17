@@ -138,7 +138,10 @@ public class BlockArmadaHud : MonoBehaviour
 
         // The Adventure popups get Block Armada's look (graphics only).
         if (r.scoreText != null)
+        {
             BlockArmadaPopupSkin.SkinAll(r.scoreText.font);
+            BlockArmadaReviveSkin.Attach(FindFirstObjectByType<ReviveManager>(FindObjectsInactive.Include), r.scoreText.font);
+        }
 
         // The gear: Pirate mode gets the pause and end screens; every other mode the settings panel in the
         // same look (graphics only).
