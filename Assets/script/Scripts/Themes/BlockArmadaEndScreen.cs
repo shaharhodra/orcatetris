@@ -5,8 +5,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Block Armada's pause screen and end screen in Classic. The gear opens the pause screen: RESUME, RESTART, home, and the music and
-// vibration switches. When the run ends (after the revive offer, as before), the end screen
+// Block Armada's pause screen and end screen in Pirate mode. The gear opens the pause screen: RESUME, RESTART, home, and the music and
+// vibration switches. In the plain Classic and in Adventure only the gear panel is used (settingsOnly):
+// the same look, titled SETTINGS, with the music and vibration switches and RESUME; no end screen. When the run ends (after the revive offer, as before), the end screen
 // counts up the run: why it ended (BOARD FULL or OUT OF TIME), lines, best combo, powers used,
 // shots blocked, the score, the coins and the best. The clock and the pirates wait while either
 // is up. Built by BlockArmadaHud. See BlockArmadaEndRules.
@@ -33,6 +34,7 @@ public class BlockArmadaEndScreen : MonoBehaviour
     private int bestBefore, coinsBefore;
 
     private RectTransform screen;
+    private bool settingsOnly;      // the plain Classic and Adventure: just the settings panel
     private bool blockedInput;
     private float k;
 
@@ -48,16 +50,18 @@ public class BlockArmadaEndScreen : MonoBehaviour
     private int scoreTarget, coinsTarget;
     private bool newBest;
 
-    public void Init(RectTransform root, TMP_FontAsset font)
+    public void Init(RectTransform root, TMP_FontAsset font, bool settingsOnly = false)
     {
         this.root = root;
         this.font = font;
+        this.settingsOnly = settingsOnly;
     }
 
     private void Awake() => Current = this;
 
     private void Start()
     {
+        if (settingsOnly) return;
         placer = FindFirstObjectByType<GridPlacer>();
         if (placer != null)
         {
@@ -122,14 +126,18 @@ public class BlockArmadaEndScreen : MonoBehaviour
     public static bool OpenPause()
     {
         if (Current == null || Current.root == null) return false;
-        if (Current.screen == null) Current.BuildPause();
+        if (Current.screen == null)
+        {
+            if (Current.settingsOnly) Current.BuildSettings();
+            else Current.BuildPause();
+        }
         return true;
     }
 
     /// <summary>Shows the end screen; <paramref name="playAgain"/> runs on PLAY AGAIN. False when it is off.</summary>
     public static bool ShowEnd(Action playAgain)
     {
-        if (Current == null || Current.root == null) return false;
+        if (Current == null || Current.root == null || Current.settingsOnly) return false;
         Current.Close();
         Current.BuildEnd(playAgain);
         return true;
@@ -284,12 +292,42 @@ public class BlockArmadaEndScreen : MonoBehaviour
             on => SettingsManager.instance?.SetVibrationEnabled(on));
     }
 
-    private void Toggle(RectTransform panel, BlockArmadaDecor decor, float x, string label, Func<bool> get, Action<bool> set)
+    // ---- the settings panel (plain Classic and Adventure) ----
+
+    private void BuildSettings()
     {
-        Image img = Picture(panel, label, null, x, -50f, 56f, 17f);
+        BlockArmadaDecor decor = BlockArmadaDecor.Load();
+        RectTransform s = Open("BA_Settings");
+        BlockArmadaSound.Play("pause");
+
+        // A tap outside the panel closes it, like RESUME.
+        var outside = s.gameObject.AddComponent<Button>();
+        outside.transition = Selectable.Transition.None;
+        outside.onClick.AddListener(Close);
+
+        RectTransform panel = Place(s, "Panel", 0f, 0f, 143f, 146f);
+        var panelImg = panel.gameObject.AddComponent<Image>();
+        panelImg.sprite = decor != null ? decor.panelPause : null;
+        panelImg.raycastTarget = true;          // taps on the panel itself must not reach the veil behind it
+        panel.localScale = Vector3.one * 0.85f;
+        panel.DOScale(1f, 0.36f).SetEase(Ease.OutBack).SetUpdate(true).SetLink(panel.gameObject);
+
+        Text(panel, "Title", "SETTINGS", 0f, 76f, 120f, 24f, Gold, TextAlignmentOptions.Center, 0.3f);
+
+        Toggle(panel, decor, 0f, "MUSIC", () => SettingsManager.instance != null && SettingsManager.instance.MusicEnabled,
+            on => SettingsManager.instance?.SetMusicEnabled(on), 40f, 115f, 27f);
+        Toggle(panel, decor, 0f, "VIBRATION", () => SettingsManager.instance != null && SettingsManager.instance.VibrationEnabled,
+            on => SettingsManager.instance?.SetVibrationEnabled(on), 6f, 115f, 27f);
+        ButtonArt(panel, "Resume", decor != null ? decor.buttonResume : null, 0f, -34f, 115f, 31f, Close);
+    }
+
+    private void Toggle(RectTransform panel, BlockArmadaDecor decor, float x, string label, Func<bool> get, Action<bool> set,
+        float y = -50f, float w = 56f, float h = 17f)
+    {
+        Image img = Picture(panel, label, null, x, y, w, h);
         img.raycastTarget = true;
         img.enabled = true;
-        TextMeshProUGUI t = Text((RectTransform)img.transform, "Label", "", 0f, 0.5f, 46f, 9f, Color.white, TextAlignmentOptions.Center, 0.2f);
+        TextMeshProUGUI t = Text((RectTransform)img.transform, "Label", "", 0f, 0.5f, w - 10f, h * 0.53f, Color.white, TextAlignmentOptions.Center, 0.2f);
         void Show()
         {
             bool on = get();

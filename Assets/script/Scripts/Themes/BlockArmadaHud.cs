@@ -140,9 +140,16 @@ public class BlockArmadaHud : MonoBehaviour
         if (r.scoreText != null)
             BlockArmadaPopupSkin.SkinAll(r.scoreText.font);
 
-        // Pause and end screens (Classic, pause and end screen switch).
-        if (BlockArmadaFeatures.PauseEndScreen && r.scoreText != null)
-            gameObject.AddComponent<BlockArmadaEndScreen>().Init(CanvasRoot(r.scoreText.transform), r.scoreText.font);
+        // The gear: Pirate mode gets the pause and end screens; every other mode the settings panel in the
+        // same look (graphics only).
+        // (Adventure hides the score texts, so their canvas can't be found from them; the gear is always there.)
+        if (r.scoreText != null)
+        {
+            RectTransform gearRoot = CanvasRoot(r.scoreText.transform);
+            if (gearRoot == null && r.settingsButton != null) gearRoot = CanvasRoot(r.settingsButton);
+            gameObject.AddComponent<BlockArmadaEndScreen>().Init(gearRoot, r.scoreText.font,
+                settingsOnly: !BlockArmadaFeatures.PauseEndScreen);
+        }
 
         // Tutorial cards (Classic, tutorial cards switch): the first time each tile or enemy shows up.
         if (BlockArmadaFeatures.TutorialCards && r.scoreText != null)
