@@ -155,7 +155,7 @@ public static class RemoteConfigKeys
     public const string BaAlertSeconds = "ba_alert_seconds"; // how long an alert banner stays
     public const string BaCloseCallSeconds = "ba_close_call_seconds"; // clock seconds left that count as a close call
     public const string BaTutorialMinShow = "ba_tutorial_min_show"; // seconds after a tutorial card appears before a tap can close it
-    public const string BaStartGridMono = "ba_start_grid_mono"; // Pirate mode: the blocks already on the board at the start all use one colour
+    public const string BaStartGridMono = "ba_start_grid_mono"; // Classic and Pirate mode: the blocks already on the board at the start all use one colour
 
     /// <summary>
     /// The values a key may take. A fetched value outside its range is ignored (the default is

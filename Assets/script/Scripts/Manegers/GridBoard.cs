@@ -416,9 +416,9 @@ public class GridBoard : MonoBehaviour
             var themeBlock = blockObj.GetComponent<ThemeBlock>();
             if (themeBlock != null)
             {
-                // Pirate mode: the pre-filled start blocks share one colour, so the player
-                // doesn't read the random colours as a colour-matching goal.
-                if (BlockArmadaFeatures.InPirate && GameSettings.GetBool(RemoteConfigKeys.BaStartGridMono))
+                // Classic and Pirate mode (not Adventure): the pre-filled start blocks share one
+                // colour, so the player doesn't read the random colours as a colour-matching goal.
+                if (BlockArmadaFeatures.InClassic &&GameSettings.GetBool(RemoteConfigKeys.BaStartGridMono))
                     themeBlock.SetColorVariant(0);
                 themeBlock.MarkAsPlaced();
             }
