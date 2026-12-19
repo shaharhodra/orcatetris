@@ -18,7 +18,8 @@ public class BlockArmadaTutorial : MonoBehaviour
 
     public const string SeenPref = "ba_tut_seen";
     private const float TeachDelay = 0.7f;   // the tray settles before its card comes
-    private const float MinShow = 0.55f;     // a tap this soon after the card comes does not close it
+    // A tap this soon after the card comes does not close it (Remote Config: ba_tutorial_min_show).
+    private static float MinShow => GameSettings.GetFloat(RemoteConfigKeys.BaTutorialMinShow);
 
     private RectTransform root;
     private TMP_FontAsset font;

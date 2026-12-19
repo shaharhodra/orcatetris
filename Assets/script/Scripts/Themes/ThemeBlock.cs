@@ -61,6 +61,12 @@ public class ThemeBlock : MonoBehaviour
     // and kept after the block is moved onto the board.
     private int variantSeed = -1;
 
+    /// <summary>Forces this block's colour variant (call before MarkAsPlaced, which re-applies the theme).</summary>
+    public void SetColorVariant(int variant)
+    {
+        variantSeed = Mathf.Max(0, variant);
+    }
+
     private Sprite PickThemeSprite(ThemeData theme)
     {
         var variants = theme.blockSpriteVariants;
