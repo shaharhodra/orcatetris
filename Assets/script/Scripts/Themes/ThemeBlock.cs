@@ -16,6 +16,10 @@ public class ThemeBlock : MonoBehaviour
     public void MarkAsPlaced()
     {
         isPlacedOnGrid = true;
+        // Classic and Pirate mode: every block on the board is one colour, so the random
+        // colours aren't read as a colour-matching goal. The tray keeps its colours.
+        if (BlockArmadaFeatures.MonoBoard)
+            variantSeed = 0;
         // Re-apply current theme with placed color
         if (ThemeManager.instance != null && ThemeManager.instance.CurrentTheme != null)
             ApplyTheme(ThemeManager.instance.CurrentTheme, instant: true);
@@ -60,12 +64,6 @@ public class ThemeBlock : MonoBehaviour
     // One colour per piece: taken from the parent Shape while the block still sits in it,
     // and kept after the block is moved onto the board.
     private int variantSeed = -1;
-
-    /// <summary>Forces this block's colour variant (call before MarkAsPlaced, which re-applies the theme).</summary>
-    public void SetColorVariant(int variant)
-    {
-        variantSeed = Mathf.Max(0, variant);
-    }
 
     private Sprite PickThemeSprite(ThemeData theme)
     {

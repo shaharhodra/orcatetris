@@ -146,4 +146,4 @@ Every value the game reads from Firebase Remote Config. Generated from
 | `ba_alert_seconds` | 2.1 | 0.3 – 10 | how long an alert banner stays |
 | `ba_close_call_seconds` | 6 | 0 – 60 | clock seconds left that count as a close call |
 | `ba_tutorial_min_show` | 1.2 | 0 – 5 | seconds after a tutorial card appears before a tap can close it |
-| `ba_start_grid_mono` | true | true / false | Classic and Pirate mode: the blocks already on the board at the start all use one colour |
+| `ba_mono_board` | true | true / false | Classic and Pirate mode: every block on the board (start blocks, placed pieces, cannonballs) uses one colour; the tray keeps its colours |

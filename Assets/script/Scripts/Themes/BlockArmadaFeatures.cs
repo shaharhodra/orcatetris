@@ -19,6 +19,9 @@ public static class BlockArmadaFeatures
     public static bool InClassic =>
         AppManager.instance != null && AppManager.instance.CurrentGameMode == AppManager.GameMode.Classic;
 
+    /// <summary>Every block on the board uses one colour (Classic and Pirate, Remote Config ba_mono_board).</summary>
+    public static bool MonoBoard => InClassic && GameSettings.GetBool(RemoteConfigKeys.BaMonoBoard);
+
     /// <summary>Classic, in Pirate mode.</summary>
     public static bool InPirate => InClassic && AppManager.instance.PirateMode;
 }

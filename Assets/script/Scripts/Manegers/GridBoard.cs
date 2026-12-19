@@ -415,13 +415,7 @@ public class GridBoard : MonoBehaviour
             // Mark as placed so ThemeBlock uses squareColor
             var themeBlock = blockObj.GetComponent<ThemeBlock>();
             if (themeBlock != null)
-            {
-                // Classic and Pirate mode (not Adventure): the pre-filled start blocks share one
-                // colour, so the player doesn't read the random colours as a colour-matching goal.
-                if (BlockArmadaFeatures.InClassic &&GameSettings.GetBool(RemoteConfigKeys.BaStartGridMono))
-                    themeBlock.SetColorVariant(0);
                 themeBlock.MarkAsPlaced();
-            }
 
             // Apply symbol if defined
             if (blockData.Symbol >= 0)
