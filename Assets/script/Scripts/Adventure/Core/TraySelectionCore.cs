@@ -607,16 +607,37 @@ namespace OrcaTetris.Adventure
                     bool boardHasRoom = OccupiedFraction(chainGrid, width, height) < JackpotCapReliefFill;
                     int maxJackpotSlots = boardHasRoom ? jackpotCap : TraySlots;
 
-                    foreach (var entry in clearing)
-                    {
-                        bool jackpot = entry.fullClear || entry.clearedLines > 1;
-                        if (jackpot && jackpotsTaken >= maxJackpotSlots)
-                            continue;
+                    // Same rules as before, but instead of always taking the single top-ranked
+                    // shape (which made the same diagonal piece win every demanding slot), pick at
+                    // random among the shapes with the SAME line value and a similar temperament.
+                    var eligible = clearing
+                        .Where(e => !((e.fullClear || e.clearedLines > 1) && jackpotsTaken >= maxJackpotSlots))
+                        .ToList();
 
-                        chosenIndex = entry.index;
-                        chosenAnchor = entry.anchor;
-                        chosenIsJackpot = jackpot;
-                        break;
+                    if (eligible.Count > 0)
+                    {
+                        var top = eligible[0];
+                        float TempKey(int idx) => beDemanding
+                            ? BoundingBoxFillRatio(shapes[idx])
+                            : 1f - BoundingBoxFillRatio(shapes[idx]);
+                        float topKey = TempKey(top.index);
+
+                        var band = eligible
+                            .Where(e => e.fullClear == top.fullClear
+                                        && e.clearedLines == top.clearedLines
+                                        && TempKey(e.index) - topKey <= VarietyTolerance)
+                            .ToList();
+
+                        var safeBand = band.Where(e => IsSafeToOffer(chainGrid, width, height, shapes[e.index])).ToList();
+                        if (safeBand.Count > 0) band = safeBand;
+
+                        var freshBand = band.Where(e => !result.Contains(e.index)).ToList();
+                        if (freshBand.Count > 0) band = freshBand;
+
+                        var pick = band[rng.Next(band.Count)];
+                        chosenIndex = pick.index;
+                        chosenAnchor = pick.anchor;
+                        chosenIsJackpot = pick.fullClear || pick.clearedLines > 1;
                     }
 
                     if (chosenIndex < 0)
@@ -645,15 +666,14 @@ namespace OrcaTetris.Adventure
                                 : null;
 
                             ranked = safeDemanding != null && safeDemanding.Count > 0
-                                // Most irregular shape first, then whichever of those has the most
+                                // Irregular shapes first, then whichever of those has the most
                                 // room. Irregularity rather than size or scarcity: it is the only
                                 // one of the three that asks the player to think without also
                                 // spending the board's cell budget to do it — see
-                                // BoundingBoxFillRatio for the numbers behind that.
-                                ? safeDemanding
-                                    .OrderBy(t => BoundingBoxFillRatio(shapes[t.p.index]))
-                                    .ThenByDescending(t => t.robust)
-                                    .ToList()
+                                // BoundingBoxFillRatio for the numbers behind that. Shapes within
+                                // VarietyTolerance of the most irregular one are shuffled (and ones
+                                // already in this tray go last) so it isn't always the same piece.
+                                ? VarietyOrder(safeDemanding, t => BoundingBoxFillRatio(shapes[t.p.index]), t => result.Contains(t.p.index), rng)
                                 // Generous, and also the fallback when nothing clears the safety
                                 // floor: leave the board healthiest, roomiest and simplest first.
                                 : ranked
@@ -695,6 +715,38 @@ namespace OrcaTetris.Adventure
                 SimulatePlaceAndClear(chainGrid, width, height, chosenAnchor, shapes[chosenIndex]);
             }
 
+            return result;
+        }
+
+        /// <summary>
+        /// How close (in bounding-box fill ratio, 0-1) a shape must be to the top-ranked one to
+        /// count as an equal candidate. Wide enough that S/Z, W, T, U and diagonal pieces all
+        /// compete, so the tray stops always dealing the same diagonal.
+        /// </summary>
+        public static float VarietyTolerance = 0.25f;
+
+        /// <summary>
+        /// Sorts by <paramref name="key"/> ascending, then shuffles the head: every item within
+        /// <see cref="VarietyTolerance"/> of the best key goes first in random order, those
+        /// already used in this tray last among them. The rest keep their order.
+        /// </summary>
+        private static List<T> VarietyOrder<T>(List<T> items, System.Func<T, float> key, System.Func<T, bool> alreadyUsed, System.Random rng)
+        {
+            var sorted = items.OrderBy(key).ToList();
+            if (sorted.Count == 0)
+                return sorted;
+
+            float best = key(sorted[0]);
+            var head = sorted.Where(i => key(i) - best <= VarietyTolerance).ToList();
+            var tail = sorted.Where(i => key(i) - best > VarietyTolerance).ToList();
+
+            var fresh = head.Where(i => !alreadyUsed(i)).OrderBy(_ => rng.Next()).ToList();
+            var used = head.Where(alreadyUsed).OrderBy(_ => rng.Next()).ToList();
+
+            var result = new List<T>(sorted.Count);
+            result.AddRange(fresh);
+            result.AddRange(used);
+            result.AddRange(tail);
             return result;
         }
 

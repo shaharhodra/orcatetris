@@ -327,7 +327,8 @@ public class ShapeTrayManager : MonoBehaviour
         refillsSinceLastGift++;
         giftComboPrefabsThisRefill.Clear();
 
-        if (!enableGiftOpportunities || board == null)
+        // Adventure never hands out gift combos: they fought the level's own tray rules.
+        if (!enableGiftOpportunities || board == null || IsAdventureMode)
             return null;
 
         int cooldown = IsAdventureMode ? adventureGiftCooldownRefills : giftCooldownRefills;
