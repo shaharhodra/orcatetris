@@ -198,6 +198,7 @@ public class AdventureLevelStartPopup : MonoBehaviour
                 continue;
 
             var item = Instantiate(targetItemPrefab, targetsContainer);
+            BlockArmadaPixelFont.Dress(item);
             item.SetActive(true);
 
             var itemRt = item.GetComponent<RectTransform>();

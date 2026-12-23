@@ -11,7 +11,7 @@ public static class BlockArmadaPopupSkin
     private static readonly Color Ink = new Color32(6, 20, 42, 255);
     private static readonly Color Veil = new Color(0.01f, 0.07f, 0.15f);
 
-    /// <summary>Skins every Adventure popup in the scene, hidden ones too. Their own font stays (it fits their sizes).</summary>
+    /// <summary>Skins every Adventure popup in the scene, hidden ones too.</summary>
     public static void SkinAll(TMP_FontAsset font)
     {
         BlockArmadaDecor decor = BlockArmadaDecor.Load();

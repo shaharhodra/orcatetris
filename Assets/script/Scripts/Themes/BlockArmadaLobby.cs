@@ -440,7 +440,6 @@ public class BlockArmadaLobby : MonoBehaviour
         {
             if (styled.Add(number))
             {
-                number.fontStyle = FontStyles.Bold;
                 number.outlineWidth = 0.25f;
                 number.outlineColor = new Color32(6, 20, 42, 255);
             }
