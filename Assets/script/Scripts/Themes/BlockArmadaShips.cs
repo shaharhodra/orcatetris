@@ -252,7 +252,9 @@ public class BlockArmadaShips : MonoBehaviour
         {
             // Over the pirates' mast, but never up under the HUD.
             float pirateTop = pirateAt.yMax + pirateDy - pirateAt.height * shipScale;
-            float hud = (HudBottom / BgH + bgRaise) / (1f + bgRaise) * BgH;
+            Rect hudRow = BlockArmadaLayout.GameToScreen(new Rect(0f, 0f, BgW, HudBottom));
+            float hudFraction = 1f - hudRow.yMin / Mathf.Max(1, Screen.height);     // the HUD is larger on wide screens
+            float hud = (hudFraction + bgRaise) / (1f + bgRaise) * BgH;
             BlockArmadaPixelArt.WarningMark(front, Mathf.Round(pirateAt.x + 35f * shipScale), Mathf.Round(Mathf.Max(hud + 2f, pirateTop - 5f)));
         }
         front.End();
