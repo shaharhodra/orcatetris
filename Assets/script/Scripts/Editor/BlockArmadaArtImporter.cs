@@ -16,6 +16,7 @@ public class BlockArmadaArtImporter : AssetPostprocessor
 {
     private const string Root = "Assets/art/BlockArmada/";
     private const string SheetsRoot = Root + "sheets/";
+    private const string Smooth = Root + "png/splash/";        // the opening's logo and fin are drawn, not pixel art
 
     [Serializable] private class SheetFrame { public int x, y, w, h, ms; }
     [Serializable] private class SheetData { public string image; public SheetFrame[] frames; public int density = 2; public float[] pivot; }
@@ -35,7 +36,7 @@ public class BlockArmadaArtImporter : AssetPostprocessor
         importer.textureType = TextureImporterType.Sprite;
         importer.spriteImportMode = sheet != null ? SpriteImportMode.Multiple : SpriteImportMode.Single;
         importer.spritePixelsPerUnit = BoardPixelsPerUnit(path) ?? 100 * density;
-        importer.filterMode = FilterMode.Point;
+        importer.filterMode = path.StartsWith(Smooth, StringComparison.Ordinal) ? FilterMode.Bilinear : FilterMode.Point;
         importer.textureCompression = TextureImporterCompression.Uncompressed;
         importer.mipmapEnabled = false;
         importer.alphaIsTransparency = true;
