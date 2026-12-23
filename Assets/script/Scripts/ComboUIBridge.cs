@@ -194,8 +194,10 @@ public class ComboUIBridge : MonoBehaviour
         float strength = baseShakeStrength * GetShakeMultiplier(tier);
         float duration = baseShakeDuration * GetShakeDurationMultiplier(tier);
 
-        shakeTween?.Kill();
-        shakeTween = shakeTarget.DOShakePosition(duration, strength, 20, 90f, false, true);
+        // Sideways and up only: shaking the camera in depth can push the background past its far
+        // plane, and the sea blinks out. A shake cut short still ends where it began.
+        shakeTween?.Kill(true);
+        shakeTween = shakeTarget.DOShakePosition(duration, new Vector3(strength, strength, 0f), 20, 90f, false, true);
     }
 
     private void PlayComboSound(ComboTier tier)

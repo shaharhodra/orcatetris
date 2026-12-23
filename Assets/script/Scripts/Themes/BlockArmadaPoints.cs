@@ -4,6 +4,8 @@ using UnityEngine;
 // The points over the board in Pirate mode, as in the HTML game: a +1 on every gem just placed,
 // which then flies to the score, and what a clear earned, rising from the cleared lines, with the
 // seconds it gave back. Only the look: the score itself is already counted. Built by BlockArmadaHud.
+// Runs after BlockArmadaBigWords, so the points are drawn over the words' star.
+[DefaultExecutionOrder(10)]
 public class BlockArmadaPoints : MonoBehaviour
 {
     private struct Plus { public Vector2 at; public float start; }
