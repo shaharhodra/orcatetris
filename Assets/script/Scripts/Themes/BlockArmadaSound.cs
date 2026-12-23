@@ -10,6 +10,14 @@ public static class BlockArmadaSound
     private static readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
     private static readonly Dictionary<string, float> lastPlayed = new Dictionary<string, float>();
 
+    // Sounds that have a fuller, recorded-like version in Resources/PirateAudio. "cannon" is not here:
+    // SoundManager.PlayLineClear already fires the guns for the same clear.
+    private static readonly Dictionary<string, string> full = new Dictionary<string, string>
+    {
+        { "bomb", "cannon_3" }, { "orcaStrike", "broadside" }, { "shotFire", "cannon_far" }, { "shotLand", "cannon_1" },
+        { "tide", "splash" }, { "orcaDive", "splash" }, { "chest", "coins" }, { "wave", "bell" },
+    };
+
     /// <summary>Plays a sound by name. The same sound twice within <paramref name="minGap"/> seconds plays once.</summary>
     public static void Play(string name, float minGap = 0.03f)
     {
@@ -25,6 +33,11 @@ public static class BlockArmadaSound
     private static AudioClip Clip(string name)
     {
         if (clips.TryGetValue(name, out AudioClip clip) && clip != null) return clip;
+        if (full.TryGetValue(name, out string file))
+        {
+            clip = PirateAudio.Clip(file);
+            if (clip != null) return clips[name] = clip;
+        }
         if (!BlockArmadaSounds.All.TryGetValue(name, out BlockArmadaSounds.Tone[] tones)) return null;
         float[] data = BlockArmadaSounds.Render(tones, Rate);
         clip = AudioClip.Create("BA_" + name, data.Length, 1, Rate, false);

@@ -149,7 +149,7 @@ public class BlockArmadaClearFx : MonoBehaviour
         int line = 0;
         for (int y = 0; y < h; y++) if (planRows[y]) Fire(true, y, w, line++);
         for (int x = 0; x < w; x++) if (planColumns[x]) Fire(false, x, h, line++);
-        if (line > 0) BlockArmadaSound.Play("cannon");
+        if (line > 0 && PirateAudio.Clip("cannon_1") == null) BlockArmadaSound.Play("cannon");
     }
 
     private void Fire(bool row, int index, int cells, int line)

@@ -110,6 +110,7 @@ public class ComboUIBridge : MonoBehaviour
 
         ShowPopup(args);
         PlayComboSound(args.Tier);
+        SayWord(args);
         DoShake(args.Tier);
     }
 
@@ -203,6 +204,16 @@ public class ComboUIBridge : MonoBehaviour
         // plane, and the sea blinks out. A shake cut short still ends where it began.
         shakeTween?.Kill(true);
         shakeTween = shakeTarget.DOShakePosition(duration, new Vector3(strength, strength, 0f), 20, 90f, false, true);
+    }
+
+    // In Pirate mode BlockArmadaBigWords says each word as it appears.
+    private static void SayWord(ComboEventArgs args)
+    {
+        if (BlockArmadaBigWords.Current != null || SoundManager.instance == null)
+            return;
+
+        BlockArmadaWordRules.ForMove(args.LinesClearedThisStep, 1, out string word, out _);
+        SoundManager.instance.SayWord(word ?? "COMBO " + args.ComboCount);
     }
 
     private void PlayComboSound(ComboTier tier)

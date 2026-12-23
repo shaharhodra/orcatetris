@@ -253,10 +253,17 @@ public class GridPlacer : MonoBehaviour
             // other on every 2nd+ clear in a streak.
             if (SoundManager.instance != null)
             {
+                // Adventure has no combo; Classic says its words in ComboUIBridge and BlockArmadaBigWords.
+                if (!isClassicMode)
+                {
+                    BlockArmadaWordRules.ForMove(clearResult.LinesCleared, 1, out string word, out _);
+                    SoundManager.instance.SayWord(word);
+                }
+
                 if (boardCleared)
                     SoundManager.instance.PlayBoardCleared();
                 else
-                    SoundManager.instance.PlayLineClear();
+                    SoundManager.instance.PlayLineClear(clearResult.LinesCleared);
             }
 
             if (boardCleared && ThemeManager.instance != null)
