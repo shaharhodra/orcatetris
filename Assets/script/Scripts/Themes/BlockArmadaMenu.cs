@@ -225,7 +225,8 @@ public class BlockArmadaMenu : MonoBehaviour
     private void Update()
     {
         if (decor == null || sea == null) return;
-        if (BlockArmadaSplash.Showing) cameAt = Time.unscaledTime;
+        // The entrance waits for the opening screen, and for the first frames, which are slow.
+        if (BlockArmadaSplash.Showing || framesSinceBuild < 4) cameAt = Time.unscaledTime;
         float now = Time.unscaledTime * 1000f, age = Age;
         if (framesSinceBuild++ < 5 || laidOutFor.x != Screen.width || laidOutFor.y != Screen.height) Layout();
 

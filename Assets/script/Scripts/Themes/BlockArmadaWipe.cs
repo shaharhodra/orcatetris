@@ -10,12 +10,14 @@ using UnityEngine.UI;
 public class BlockArmadaWipe : MonoBehaviour
 {
     private const float OutMs = 300f, InMs = 380f, GiveUpAfter = 10f;
-    private const int SettlingFrames = 2;                  // the new screen is laid out in its first frames
+    // The new screen loads and is laid out in its first frames; the old one's blocks stay up until then.
+    private const int SettlingFrames = 3;
     private static readonly int[] blockSizes = { 1, 2, 3, 4, 6, 8, 12, 16, 24 };
 
     private static BlockArmadaWipe current;
 
-    private RenderTexture small;
+    private RenderTexture small;                           // the last picture in blocks, a pixel to a block
+    private Rect shown;
 
     /// <summary>Goes to a scene, after the pressed button has bounced. Without Block Armada's art it is loaded at once.</summary>
     public static void Load(int scene, float after = BlockArmadaPress.ActsAfter) => Go(() => SceneManager.LoadScene(scene), after);
@@ -73,13 +75,13 @@ public class BlockArmadaWipe : MonoBehaviour
         for (float until = Time.unscaledTime + GiveUpAfter; !there && Time.unscaledTime < until;)
         {
             yield return frameEnds;
-            if (!there) Paint(1f);
+            Show();
         }
         SceneManager.sceneLoaded -= Arrived;
         for (int i = 0; i < SettlingFrames; i++)
         {
             yield return frameEnds;
-            Paint(1f);
+            Show();
         }
 
         for (float at = Time.unscaledTime, k = 0f; k < 1f;)
@@ -124,9 +126,17 @@ public class BlockArmadaWipe : MonoBehaviour
         small.filterMode = FilterMode.Point;
 
         RenderTexture.active = onto;
+        shown = new Rect(0f, 0f, w * block * px, h * block * px);
+        Show();
+    }
+
+    // Puts the last picture in blocks over the frame.
+    private void Show()
+    {
+        if (small == null) return;
         GL.PushMatrix();
-        GL.LoadPixelMatrix(0f, sw, sh, 0f);
-        Graphics.DrawTexture(new Rect(0f, 0f, w * block * px, h * block * px), small);
+        GL.LoadPixelMatrix(0f, Screen.width, Screen.height, 0f);
+        Graphics.DrawTexture(shown, small);
         GL.PopMatrix();
     }
 }
