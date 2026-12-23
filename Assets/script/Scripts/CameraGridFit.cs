@@ -37,7 +37,27 @@ public class CameraGridFit : MonoBehaviour
     private void Awake()
     {
         cam = GetComponent<Camera>();
+        if (gridBoard == null)
+            gridBoard = FindFirstObjectByType<GridBoard>();
+        PlacePirateTray();
     }
+
+    // Pirate mode: the tray sits closer to the board, as in the HTML game, leaving room under it for
+    // the save box. Done before the first pieces are dealt.
+    private void PlacePirateTray()
+    {
+        if (!BlockArmadaFeatures.InPirate || gridBoard == null || anchorPoints == null)
+            return;
+
+        float px = gridBoard.cellSize / 22f;
+        float y = gridBoard.transform.position.y - (FrameHalf + BlockArmadaLayout.FrameToTray) * px;
+        foreach (var anchor in anchorPoints)
+            if (anchor != null)
+                anchor.position = new Vector3(anchor.position.x, y, anchor.position.z);
+    }
+
+    // Half the board's frame, in game px.
+    private const float FrameHalf = 92f;
 
     private void Start()
     {
@@ -150,15 +170,18 @@ public class CameraGridFit : MonoBehaviour
         float frameTop = origin.y + gridBoard.height * cell + (frameH - gridBoard.height * cell) * 0.5f;
         float boardCentreX = origin.x + gridBoard.width * cell * 0.5f;
 
+        // Pirate mode keeps the save box on screen too.
+        float trayBelow = BlockArmadaFeatures.InPirate ? (BlockArmadaLayout.TrayToBox + 11f) * cell / 22f : TrayBelowSlots;
+
         // Lowest point that must stay on screen: the tray pieces under their slots.
         float contentBottom = origin.y - (frameH - gridBoard.height * cell) * 0.5f;
         if (anchorPoints != null)
             foreach (var anchor in anchorPoints)
                 if (anchor != null)
-                    contentBottom = Mathf.Min(contentBottom, anchor.position.y - TrayBelowSlots);
+                    contentBottom = Mathf.Min(contentBottom, anchor.position.y - trayBelow);
 
         // Where the board's top edge goes, as a share of the screen height from the top.
-        Rect topRow = BlockArmadaLayout.GameToScreen(new Rect(0f, GameSettings.GetFloat(RemoteConfigKeys.LayoutBoardTop), 1f, 1f));
+        Rect topRow = BlockArmadaLayout.GameToScreen(new Rect(0f, BlockArmadaLayout.BoardTop, 1f, 1f));
         float topShare = Mathf.Clamp01((Screen.height - topRow.yMax) / Screen.height);
 
         float aspect = cam.aspect;

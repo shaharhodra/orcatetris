@@ -111,6 +111,19 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         scaleTween = transform.DOScale(originalScale * idleFactor, 0.2f).SetEase(Ease.OutQuad);
     }
 
+    /// <summary>Where the piece rests when it is not held.</summary>
+    public Vector3 Home => startPos;
+
+    /// <summary>At rest in its place: not held, not on its way back and not played.</summary>
+    public bool IsResting => !isPlaced && !pointerDown && !(returnTween != null && returnTween.IsActive()) &&
+                             !(scaleTween != null && scaleTween.IsActive());
+
+    /// <summary>Held over a place on the board where it fits.</summary>
+    public bool IsOverPlace => pointerDown && lastValidCell.HasValue;
+
+    /// <summary>Held by the finger.</summary>
+    public bool IsHeld => pointerDown;
+
     public void IBeginDragHandler_OnBeginDrag(PointerEventData eventData) {}
 
     public void OnPointerDown(PointerEventData eventData)

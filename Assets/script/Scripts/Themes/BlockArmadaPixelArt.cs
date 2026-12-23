@@ -75,6 +75,43 @@ public static class BlockArmadaPixelArt
         }
     }
 
+    /// <summary>A rounded rectangle, its corners stepped in half pixels.</summary>
+    public static void RoundRect(IBlockArmadaCanvas g, float x, float y, float w, float h, float r, Color32 color) =>
+        RoundRect(g, x, y, w, h, r, color, color, 0f);
+
+    /// <summary>The same with its first rows, down to split, in another colour.</summary>
+    public static void RoundRect(IBlockArmadaCanvas g, float x, float y, float w, float h, float r, Color32 top, Color32 rest, float split)
+    {
+        int X = Round(x * 2f), Y = Round(y * 2f), W = Round(w * 2f), H = Round(h * 2f), R = Round(r * 2f), cut = Round(split * 2f);
+        for (int i = 0; i < H; i++)
+        {
+            int d = i < R ? R - 1 - i : i >= H - R ? i - (H - R) : -1;
+            int inset = d < 0 ? 0 : R - Round(Mathf.Sqrt(Mathf.Max(0f, R * R - (d + .5f) * (d + .5f))));
+            g.Fill((X + inset) * .5f, (Y + i) * .5f, (W - 2 * inset) * .5f, .5f, i < cut ? top : rest);
+        }
+    }
+
+    /// <summary>A disc stepped in half pixels; only what is above bottom is painted.</summary>
+    public static void Disc(IBlockArmadaCanvas g, float cx, float cy, float r, Color32 color, float bottom = float.MaxValue)
+    {
+        float X = cx * 2f, Y = cy * 2f, R = r * 2f;
+        for (int j = Mathf.FloorToInt(Y - R); j < Y + R && j * .5f < bottom; j++)
+        {
+            float dy = j + .5f - Y, w = Mathf.Sqrt(Mathf.Max(0f, R * R - dy * dy));
+            int a = Round(X - w), b = Round(X + w);
+            if (b > a) g.Fill(a * .5f, j * .5f, (b - a) * .5f, .5f, color);
+        }
+    }
+
+    /// <summary>A small ring drawn with half pixel lines.</summary>
+    public static void HalfRing(IBlockArmadaCanvas g, float x, float y, float size, Color32 color)
+    {
+        g.Fill(x + .5f, y, size - .5f, .5f, color);
+        g.Fill(x + .5f, y + size, size - .5f, .5f, color);
+        g.Fill(x, y + .5f, .5f, size - .5f, color);
+        g.Fill(x + size, y + .5f, .5f, size - .5f, color);
+    }
+
     /// <summary>A small hollow bubble.</summary>
     public static void Ring(IBlockArmadaCanvas g, float x, float y, int size, Color32 color)
     {

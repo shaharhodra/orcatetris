@@ -19,6 +19,9 @@ public sealed class BlockArmadaClock
     public static float BoardClearSeconds => GameSettings.GetFloat(RemoteConfigKeys.BaBoardClearSeconds);
     public static float HourglassSeconds => GameSettings.GetFloat(RemoteConfigKeys.BaHourglassSeconds);
 
+    /// <summary>From this part of the time down, time is short.</summary>
+    public const float DangerFraction = 0.25f;
+
     public float Left { get; private set; } = Total;
     public float Played { get; private set; }
     /// <summary>0-based wave; shown to players as Wave + 1.</summary>

@@ -7,6 +7,41 @@ public static class BlockArmadaLayout
 {
     public const float W = 195f, H = 422f;
 
+    // ---- where the board goes ----
+    // Pirate mode has the HTML game's layout: the board's frame 162 px down, the time bar lying on
+    // its top edge and the ships above that, the tray under it and the save box at the bottom. On a
+    // screen too short for all of it the board moves up. The other modes keep Remote Config's top.
+
+    private const float PirateBoardTop = 162f, FrameHeight = 184f;
+    /// <summary>In Pirate mode: from the board's frame down to the middle of the tray, and on to the save box.</summary>
+    public const float FrameToTray = 26f, TrayToBox = 36f;
+    private const float BoxToBottom = 14f;
+
+    /// <summary>The top of the board's frame, in game px from the top of the screen.</summary>
+    public static float BoardTop
+    {
+        get
+        {
+            float top = GameSettings.GetFloat(RemoteConfigKeys.LayoutBoardTop);
+            if (!BlockArmadaFeatures.InPirate) return top;
+            float s = Mathf.Max(0.0001f, Mathf.Max(Screen.width / W, Screen.height / H));
+            float room = Screen.height / s - (FrameHeight + FrameToTray + TrayToBox + BoxToBottom);
+            return Mathf.Clamp(room, Mathf.Min(top, PirateBoardTop), PirateBoardTop);
+        }
+    }
+
+    /// <summary>How far above the board's frame the ships' waterline is, in game px: room for the time bar.</summary>
+    public static float WaterAboveBoard =>
+        BlockArmadaFeatures.InPirate ? Mathf.Lerp(26f, 45f, Mathf.InverseLerp(92f, PirateBoardTop, BoardTop)) : 0f;
+
+    /// <summary>A place in the world in game px from the board's top left cell corner, y down (a cell is 22).</summary>
+    public static Vector2 WorldToBoard(GridBoard board, Vector3 world)
+    {
+        Vector3 origin = board.GridToWorld(new Vector2Int(0, board.Rows - 1));
+        float px = 22f / Mathf.Max(0.0001f, board.cellSize);
+        return new Vector2((world.x - origin.x) * px + 11f, (origin.y - world.y) * px + 11f);
+    }
+
     // Game pixels -> screen pixels (origin bottom left), covering the screen.
     // On screens wider than 195:422 the grid is cropped at the bottom, so the
     // top stays clear for the title under the account badge; pieces placed

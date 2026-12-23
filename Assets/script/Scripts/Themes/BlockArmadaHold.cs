@@ -52,8 +52,15 @@ public class BlockArmadaHold : MonoBehaviour
         if (GameManager.instance != null) GameManager.instance.OnLevelRestartedEvent -= HandleRestart;
     }
 
-    private static Vector3 World(Vector2 view)
+    // In Pirate mode the box has its own place under the tray, wherever the camera puts the board.
+    private Vector3 World(Vector2 view)
     {
+        if (BlockArmadaFeatures.InPirate && board != null)
+        {
+            float px = board.cellSize / 22f;
+            float down = 92f + BlockArmadaLayout.FrameToTray + BlockArmadaLayout.TrayToBox;
+            return new Vector3(board.transform.position.x + (view.x - 0.5f) * 195f * px, board.transform.position.y - down * px, 0f);
+        }
         Camera cam = Camera.main;
         if (cam == null) return Vector3.zero;
         Vector3 p = cam.ViewportToWorldPoint(new Vector3(view.x, view.y, Mathf.Abs(cam.transform.position.z)));

@@ -58,7 +58,18 @@ public class ThemeBlock : MonoBehaviour
         if (!isPlacedOnGrid)
             return;
 
-        ApplyTheme(theme, instant);
+        // In Pirate mode the new sea reaches the blocks one diagonal after the other.
+        float wait = instant || ThemeManager.instance == null ? 0f : ThemeManager.instance.SweepDelayAt(transform.position);
+        if (wait <= 0f)
+        {
+            ApplyTheme(theme, instant);
+            return;
+        }
+        DOVirtual.DelayedCall(wait, () =>
+        {
+            if (this != null && isActiveAndEnabled && ThemeManager.instance != null && ThemeManager.instance.CurrentTheme == theme)
+                ApplyTheme(theme, instant: true);
+        }, ignoreTimeScale: false).SetLink(gameObject);
     }
 
     // One colour per piece: taken from the parent Shape while the block still sits in it,
