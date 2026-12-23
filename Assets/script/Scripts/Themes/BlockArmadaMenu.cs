@@ -301,9 +301,18 @@ public class BlockArmadaMenu : MonoBehaviour
         nearWater.End();
     }
 
+    // How far down the title goes on a phone with a notch, so that the account badge fits between them.
+    private static float TitleDrop()
+    {
+        Rect screen = BlockArmadaLayout.GameToScreen(FullRect);
+        float notch = (Mathf.Min(Screen.height, screen.yMax) - Screen.safeArea.yMax) / screen.height * BlockArmadaLayout.H;
+        return Mathf.Clamp(Mathf.Ceil(notch + BadgeRect.height + 3f - (BlockTitleY - 2f)), 0f, 24f);
+    }
+
     // Each letter drops in on its own, two sparks flying off as it lands; then the words roll like a wave.
     private void MoveTitle(float now, float age)
     {
+        float drop = TitleDrop();
         sparks.Begin();
         for (int i = 0; i < letters.Length; i++)
         {
@@ -312,10 +321,10 @@ public class BlockArmadaMenu : MonoBehaviour
             l.image.enabled = fallen > 0f;
             if (fallen <= 0f) continue;
             float wave = since > 420f ? Mathf.Round(Mathf.Sin(now / 420f - i * .6f) * 4f) * .5f : 0f;
-            float y = Half(l.at.y - 80f * (1f - BlockArmadaPixelArt.EaseBack(fallen))) + wave;
+            float rest = l.at.y + drop, y = Half(rest - 80f * (1f - BlockArmadaPixelArt.EaseBack(fallen))) + wave;
             Rect r = BlockArmadaLogo.Place(l.letter, LetterCell, l.at.x, y);
             BlockArmadaLayout.Place(l.image.rectTransform, r);
-            BlockArmadaHomeArt.LetterSparks(sparks, l.at.x - 4f, l.at.x + r.width - 2f, l.at.y + 32f, since - 300f, BlockArmadaLogo.Light(l.paint));
+            BlockArmadaHomeArt.LetterSparks(sparks, l.at.x - 4f, l.at.x + r.width - 2f, rest + 32f, since - 300f, BlockArmadaLogo.Light(l.paint));
         }
         sparks.End();
     }
