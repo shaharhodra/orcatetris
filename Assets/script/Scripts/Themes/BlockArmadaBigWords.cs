@@ -79,7 +79,7 @@ public class BlockArmadaBigWords : MonoBehaviour
         int streak = ScoreManager.instance != null ? ScoreManager.instance.BlockArmadaRules.Streak : 1;
         BlockArmadaWordRules.ForMove(result.LinesCleared, streak, out string text, out string sub);
         if (text == null) return;
-        float centre = BlockArmadaClearFx.Current != null ? BlockArmadaClearFx.Current.CentreY : 102f;
+        float centre = BlockArmadaClearFx.Current != null ? BlockArmadaClearFx.Current.Centre.y : 102f;
         var word = new Word { text = text, sub = sub, y = Mathf.Clamp(centre - 28f, 30f, 150f), at = now + first + WordDelay };
         if (streak >= 2)
         {

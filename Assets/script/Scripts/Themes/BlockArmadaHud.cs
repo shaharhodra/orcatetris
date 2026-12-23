@@ -65,11 +65,12 @@ public class BlockArmadaHud : MonoBehaviour
         // The shine that rolls over the gems on the board.
         gameObject.AddComponent<BlockArmadaGemShine>();
 
-        // Lines cleared by cannon shots, and the big words (Pirate mode).
+        // Lines cleared by cannon shots, the points over the board and the big words (Pirate mode).
         if (BlockArmadaFeatures.InPirate && r.scoreText != null)
         {
             RectTransform root = CanvasRoot(r.scoreText.transform);
             gameObject.AddComponent<BlockArmadaClearFx>().Init(root);
+            gameObject.AddComponent<BlockArmadaPoints>().Init(root, r.scoreText.rectTransform);
             gameObject.AddComponent<BlockArmadaBigWords>().Init(root);
         }
 

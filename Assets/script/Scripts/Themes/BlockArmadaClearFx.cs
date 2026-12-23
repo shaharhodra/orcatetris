@@ -79,8 +79,16 @@ public class BlockArmadaClearFx : MonoBehaviour
 
     // ---- taking over a clear from the board ----
 
-    /// <summary>How far down the board the last clear was, in game pixels.</summary>
-    public float CentreY { get; private set; } = 88f;
+    /// <summary>The middle of the last clear's lines, in game pixels from the board's top left.</summary>
+    public Vector2 Centre { get; private set; } = new Vector2(88f, 88f);
+
+    // The middle of the full lines in one direction; the board's own middle when there is none.
+    private static float Middle(bool[] full)
+    {
+        int count = 0, sum = 0;
+        for (int i = 0; i < full.Length; i++) if (full[i]) { count++; sum += i; }
+        return (count > 0 ? (float)sum / count + 0.5f : full.Length / 2f) * BlockArmadaPixelLayer.Cell;
+    }
 
     /// <summary>
     /// A clear is about to happen: cells to clear as [x, y] and the full rows and columns, all in
@@ -101,9 +109,7 @@ public class BlockArmadaClearFx : MonoBehaviour
         plan = BlockArmadaClearRules.PopTimes(planRows, planColumns, cleared);
         planStart = now;
 
-        int rows = 0, sum = 0;
-        for (int y = 0; y < h; y++) if (planRows[y]) { rows++; sum += y; }
-        CentreY = rows > 0 ? ((float)sum / rows + 0.5f) * BlockArmadaPixelLayer.Cell : h * BlockArmadaPixelLayer.Cell / 2f;
+        Centre = new Vector2(Middle(planColumns), Middle(planRows));
 
         int line = 0;
         for (int y = 0; y < h; y++) if (planRows[y]) Fire(true, y, w, line++);

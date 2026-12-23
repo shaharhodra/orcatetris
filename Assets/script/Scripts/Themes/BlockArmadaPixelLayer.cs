@@ -77,6 +77,15 @@ public class BlockArmadaPixelLayer : MaskableGraphic, IBlockArmadaCanvas
         }
     }
 
+    /// <summary>A place on the same canvas, in this layer's game pixels.</summary>
+    public Vector2 ToGame(Vector3 world)
+    {
+        Rect r = rectTransform.rect;
+        Vector3 p = rectTransform.InverseTransformPoint(world);
+        return r.width <= 0f || r.height <= 0f ? Vector2.zero
+            : new Vector2((p.x - r.xMin) / r.width * gameSize.x, (r.yMax - p.y) / r.height * gameSize.y);
+    }
+
     // ---- lying over the board ----
 
     /// <summary>Game pixels per board cell.</summary>

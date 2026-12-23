@@ -392,6 +392,15 @@ public static class BlockArmadaPixelArt
         BlockArmadaPixelFont.Draw(g, sub, sx, sy, 1, subColor);
     }
 
+    /// <summary>A short outlined text, centred on cx, its top at y.</summary>
+    public static void Text(IBlockArmadaCanvas g, string s, float cx, float y, int k, Color32 color, Color32 outline)
+    {
+        float x = Round(cx - BlockArmadaPixelFont.Width(s, k) / 2f);
+        y = Round(y);
+        foreach (Vector2Int d in ThinEdge) BlockArmadaPixelFont.Draw(g, s, x + d.x, y + d.y, k, outline);
+        BlockArmadaPixelFont.Draw(g, s, x, y, k, color);
+    }
+
     // ---- the painted wave line of the background, in half game pixels, column by column ----
 
     private static readonly int[] CrestTop =

@@ -6,6 +6,17 @@ namespace OrcaTetris.Adventure.Tests
     public class BlockArmadaScoreRulesTests
     {
         [Test]
+        public void TheClearsOwnPointsAreKeptForShowing()
+        {
+            var rules = new BlockArmadaScoreRules();
+            int total = rules.ScoreMove(4, 2, true);
+            Assert.AreEqual(4 * BlockArmadaScoreRules.PointsPerPlacedCell + rules.LastClearPoints + BlockArmadaScoreRules.BoardClearBonus, total);
+            Assert.Greater(rules.LastClearPoints, 0);
+            rules.ScoreMove(4, 0, false);
+            Assert.AreEqual(0, rules.LastClearPoints);
+        }
+
+        [Test]
         public void PlacingWithoutClearingScoresOnePerCell()
         {
             var rules = new BlockArmadaScoreRules();
