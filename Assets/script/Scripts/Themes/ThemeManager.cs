@@ -16,11 +16,27 @@ public class ThemeManager : MonoBehaviour
     [SerializeField] private ThemeData defaultTheme;
     [SerializeField] private ThemeData[] themes;
 
+    [Header("Block Armada Art")]
+    [Tooltip("On: the game uses the Block Armada themes below. Off: the original themes above, exactly as before.")]
+    [SerializeField] private bool useBlockArmadaThemes = false;
+    [SerializeField] private ThemeData blockArmadaDefaultTheme;
+    [Tooltip("The sea waves, in order. A full board clear moves to the next one, like the original themes.")]
+    [SerializeField] private ThemeData[] blockArmadaThemes;
+
+    private bool UsingBlockArmada => useBlockArmadaThemes && blockArmadaDefaultTheme != null;
+    private ThemeData ActiveDefault => UsingBlockArmada ? blockArmadaDefaultTheme : defaultTheme;
+    private ThemeData[] ActiveThemes => UsingBlockArmada ? blockArmadaThemes : themes;
+
     [Header("Scene References")]
     [SerializeField] private Camera mainCamera;
     [SerializeField] private SpriteRenderer backgroundRenderer;
     [SerializeField] private Image backgroundImage;
     [SerializeField] private GridBoard gridBoard;
+    [Tooltip("The frame drawn around the board. Themes with a board frame sprite replace it; others leave it exactly as it is.")]
+    [SerializeField] private SpriteRenderer boardFrameRenderer;
+
+    [Header("Block Armada HUD (used only with the Block Armada themes)")]
+    [SerializeField] private BlockArmadaHud.Refs blockArmadaHud;
 
     [Header("Optional Tintable Objects")]
     [SerializeField] private List<Image> uiImages = new List<Image>();
@@ -32,14 +48,29 @@ public class ThemeManager : MonoBehaviour
     private ParticleSystem[] gridGlowParticleSystems;
     private Tween gridGlowStopTween;
 
+    // The scene's own board frame, restored for themes without a frame sprite.
+    private Sprite originalFrameSprite;
+    private Color originalFrameColor;
+    private Vector3 originalFrameScale;
+    private int originalFrameOrder;
+
     private void Awake()
     {
+        DOTween.SetTweensCapacity(500, 312);      // a wave's sweep starts a sequence for every cell and block
         if (instance == null)
             instance = this;
         else
         {
             Destroy(gameObject);
             return;
+        }
+
+        if (boardFrameRenderer != null)
+        {
+            originalFrameSprite = boardFrameRenderer.sprite;
+            originalFrameColor = boardFrameRenderer.color;
+            originalFrameScale = boardFrameRenderer.transform.localScale;
+            originalFrameOrder = boardFrameRenderer.sortingOrder;
         }
     }
 
@@ -48,7 +79,16 @@ public class ThemeManager : MonoBehaviour
         if (mainCamera == null)
             mainCamera = Camera.main;
 
-        ApplyTheme(defaultTheme, instant: true);
+        ApplyTheme(ActiveDefault, instant: true);
+
+        if (UsingBlockArmada && ActiveDefault.backgroundSprite == null)
+            Debug.LogWarning("[Block Armada] Theme " + ActiveDefault.name + " has no background sprite; the old background stays.");
+
+        if (UsingBlockArmada && backgroundImage != null)
+            BlockArmadaShips.Attach(backgroundImage.rectTransform, gridBoard);
+
+        if (UsingBlockArmada)
+            BlockArmadaHud.Attach(blockArmadaHud);
 
         if (GameManager.instance != null)
             GameManager.instance.OnLevelRestartedEvent += HandleOnLevelRestartedEvent;
@@ -65,8 +105,9 @@ public class ThemeManager : MonoBehaviour
     // reached via full-clears during the previous run.
     private void HandleOnLevelRestartedEvent(LevelData levelData)
     {
+        boardClearedTween?.Kill();
         currentThemeIndex = -1;
-        ApplyTheme(defaultTheme, instant: true);
+        ApplyTheme(ActiveDefault, instant: true);
     }
 
     // ===== Public API =====
@@ -103,10 +144,24 @@ public class ThemeManager : MonoBehaviour
         AnalyticsManager.instance?.SendEvent(
             AnalyticsManager.AnalyticsEvent.BoardCleared.ToString());
 
-        if (themes == null || themes.Length == 0)
+        // In Pirate mode the last gems are still bursting: the new sea waits for them.
+        boardClearedTween?.Kill();
+        if (BlockArmadaClearFx.Current != null)
+            boardClearedTween = DOVirtual.DelayedCall(ClearSweepDelay, AdvanceTheme, ignoreTimeScale: false).SetLink(gameObject);
+        else
+            AdvanceTheme();
+    }
+
+    private const float ClearSweepDelay = 0.77f;
+    private Tween boardClearedTween;
+
+    /// <summary>Moves to the next theme in the list, wrapping around (a board clear, or a new Block Armada wave).</summary>
+    public void AdvanceTheme()
+    {
+        if (ActiveThemes == null || ActiveThemes.Length == 0)
             return;
 
-        int nextIndex = (currentThemeIndex + 1) % themes.Length;
+        int nextIndex = (currentThemeIndex + 1) % ActiveThemes.Length;
         SwitchToTheme(nextIndex);
     }
 
@@ -133,20 +188,21 @@ public class ThemeManager : MonoBehaviour
 
     public void SwitchToTheme(int index)
     {
-        if (themes == null || index < 0 || index >= themes.Length)
+        if (ActiveThemes == null || index < 0 || index >= ActiveThemes.Length)
             return;
 
         if (currentThemeIndex == index)
             return;
 
         currentThemeIndex = index;
-        ApplyTheme(themes[index], instant: false);
+        ApplyTheme(ActiveThemes[index], instant: false);
     }
 
     public void ResetToDefault()
     {
+        boardClearedTween?.Kill();
         currentThemeIndex = -1;
-        ApplyTheme(defaultTheme, instant: false);
+        ApplyTheme(ActiveDefault, instant: false);
     }
 
     // ===== Internal =====
@@ -155,6 +211,10 @@ public class ThemeManager : MonoBehaviour
     {
         if (theme == null)
             return;
+
+        // In Pirate mode the new sea runs across the board from its top left corner.
+        bool sweep = !instant && currentTheme != null && currentTheme != theme && BlockArmadaFeatures.InPirate && gridBoard != null;
+        sweepStart = sweep ? Time.time : float.NegativeInfinity;
 
         currentTheme = theme;
         float duration = instant ? 0f : theme.transitionDuration;
@@ -197,23 +257,24 @@ public class ThemeManager : MonoBehaviour
                 transitionSequence.Join(backgroundImage.DOColor(theme.backgroundTint, duration));
         }
 
+        if (sweep)
+            AfterSweep(SweepSeconds * 0.5f, theme, () => ApplyBoardFrame(theme));
+        else
+            ApplyBoardFrame(theme);
+
         // Grid cells — apply sprite and/or color
         if (gridBoard != null)
         {
             var gridCells = gridBoard.GetComponentsInChildren<GridCell>();
-            foreach (var cell in gridCells)
+            foreach (var gridCell in gridCells)
             {
-                // Check if cell is occupied
-                bool isOccupied = gridBoard.IsOccupied(cell.gridPos);
-                Color targetColor = isOccupied ? theme.gridCellOccupiedColor : theme.gridCellEmptyColor;
-                
-                if (theme.gridCellSprite != null)
-                    cell.ApplyTheme(theme.gridCellSprite, targetColor);
-                else
-                    cell.ApplyThemeColor(targetColor);
-
-                if (theme.previewClearParticlePrefab != null)
-                    cell.SetPreviewClearParticlePrefab(theme.previewClearParticlePrefab);
+                GridCell cell = gridCell;
+                if (sweep)
+                {
+                    AfterSweep(SweepDelay(cell.gridPos), theme, () => { if (cell != null) ApplyToCell(cell, theme); });
+                    continue;
+                }
+                ApplyToCell(cell, theme);
             }
         }
 
@@ -233,8 +294,86 @@ public class ThemeManager : MonoBehaviour
         ApplyGridGlowParticle(theme);
     }
 
+    private void ApplyToCell(GridCell cell, ThemeData theme)
+    {
+        // Check if cell is occupied
+        Color targetColor = gridBoard.IsOccupied(cell.gridPos) ? theme.gridCellOccupiedColor : theme.gridCellEmptyColor;
+
+        if (theme.gridCellSprite != null)
+            cell.ApplyTheme(theme.gridCellSprite, targetColor);
+        else
+            cell.ApplyThemeColor(targetColor);
+
+        if (theme.previewClearParticlePrefab != null)
+            cell.SetPreviewClearParticlePrefab(theme.previewClearParticlePrefab);
+    }
+
+    // ---- the sweep: a new theme crossing the board corner to corner (Pirate mode) ----
+
+    private const float SweepSeconds = 0.7f;
+    private float sweepStart = float.NegativeInfinity;
+
+    /// <summary>
+    /// How far the sweep has come, counted in diagonals from the top left cell (0) to the bottom
+    /// right one; negative when no sweep is running.
+    /// </summary>
+    public float SweepFront
+    {
+        get
+        {
+            float age = Time.time - sweepStart;
+            return gridBoard == null || age < 0f || age >= SweepSeconds ? -1f : Mathf.Max(0f, age / SweepSeconds * Diagonals - 0.5f);
+        }
+    }
+
+    private int Diagonals => gridBoard.Columns + gridBoard.Rows + 1;
+
+    // Seconds until the sweep reaches a cell.
+    private float SweepDelay(Vector2Int cell) =>
+        Mathf.Max(0f, (cell.x + gridBoard.Rows - 1 - cell.y + 0.5f) / Diagonals * SweepSeconds - (Time.time - sweepStart));
+
+    // Runs an action later, unless the theme has changed again by then.
+    private void AfterSweep(float seconds, ThemeData theme, System.Action action) =>
+        DOVirtual.DelayedCall(seconds, () => { if (currentTheme == theme) action(); }, ignoreTimeScale: false).SetLink(gameObject);
+
     // Swaps the grid-glow particle instance to match the active theme, ready to be
     // burst-played by PlayGridGlowBurst() — it no longer plays continuously.
+    // A theme with a board frame sprite draws a whole board behind the cells,
+    // sized so its 8x8 slots line up with the grid (the Block Armada boards
+    // are 184 game px for 176 px of cells: a 4 px frame on each side).
+    private const float BoardImageToCells = 184f / 176f;
+
+    private void ApplyBoardFrame(ThemeData theme)
+    {
+        if (boardFrameRenderer == null)
+            return;
+
+        if (theme.boardFrameSprite == null)
+        {
+            boardFrameRenderer.sprite = originalFrameSprite;
+            boardFrameRenderer.color = originalFrameColor;
+            boardFrameRenderer.transform.localScale = originalFrameScale;
+            boardFrameRenderer.sortingOrder = originalFrameOrder;
+            return;
+        }
+
+        boardFrameRenderer.sprite = theme.boardFrameSprite;
+        boardFrameRenderer.color = Color.white;
+        boardFrameRenderer.sortingOrder = 0;      // behind the cells (1) and blocks (2)
+
+        if (gridBoard != null)
+        {
+            Vector2 spriteSize = theme.boardFrameSprite.bounds.size;
+            float targetW = gridBoard.width * gridBoard.cellSize * BoardImageToCells;
+            float targetH = gridBoard.height * gridBoard.cellSize * BoardImageToCells;
+            Vector3 parentScale = boardFrameRenderer.transform.parent != null
+                ? boardFrameRenderer.transform.parent.lossyScale : Vector3.one;
+            boardFrameRenderer.transform.localScale = new Vector3(
+                targetW / spriteSize.x / parentScale.x,
+                targetH / spriteSize.y / parentScale.y, 1f);
+        }
+    }
+
     private void ApplyGridGlowParticle(ThemeData theme)
     {
         gridGlowStopTween?.Kill();

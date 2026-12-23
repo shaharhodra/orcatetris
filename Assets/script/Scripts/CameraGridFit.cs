@@ -37,7 +37,27 @@ public class CameraGridFit : MonoBehaviour
     private void Awake()
     {
         cam = GetComponent<Camera>();
+        if (gridBoard == null)
+            gridBoard = FindFirstObjectByType<GridBoard>();
+        PlacePirateTray();
     }
+
+    // Pirate mode: the tray sits closer to the board, as in the HTML game, leaving room under it for
+    // the save box. Done before the first pieces are dealt.
+    private void PlacePirateTray()
+    {
+        if (!BlockArmadaFeatures.InPirate || gridBoard == null || anchorPoints == null)
+            return;
+
+        float px = gridBoard.cellSize / 22f;
+        float y = gridBoard.transform.position.y - (FrameHalf + BlockArmadaLayout.FrameToTray) * px;
+        foreach (var anchor in anchorPoints)
+            if (anchor != null)
+                anchor.position = new Vector3(anchor.position.x, y, anchor.position.z);
+    }
+
+    // Half the board's frame, in game px.
+    private const float FrameHalf = 92f;
 
     private void Start()
     {
@@ -59,6 +79,9 @@ public class CameraGridFit : MonoBehaviour
     public void Fit()
     {
         if (cam == null)
+            return;
+
+        if (FitBoardToWidth())
             return;
 
         bool hasBounds = false;
@@ -117,5 +140,63 @@ public class CameraGridFit : MonoBehaviour
             lastGridColumns = gridBoard.Columns;
             lastGridRows = gridBoard.Rows;
         }
+    }
+
+    // The board frame reaches this far past the cells on each side (184 game px of board for 176 of cells).
+    private const float FrameToCells = 184f / 176f;
+    // World units kept below the tray slots for the tray pieces themselves.
+    private const float TrayBelowSlots = 0.8f;
+    private const float BottomPadding = 0.15f;
+
+    /// <summary>
+    /// The phone layout (Remote Config layout_board_width / layout_board_top): the board frame fills
+    /// that share of the screen's width, its top edge sits that many Block Armada game pixels down
+    /// from the top (below the HUD and the ships), and the tray falls below it. On a screen too short
+    /// for that, the camera zooms out just enough to keep the tray on screen. Returns false, leaving
+    /// the old fit, when layout_board_width is 0.
+    /// </summary>
+    private bool FitBoardToWidth()
+    {
+        float widthShare = GameSettings.GetFloat(RemoteConfigKeys.LayoutBoardWidth);
+        if (widthShare <= 0f || gridBoard == null || Screen.height <= 0)
+            return false;
+
+        float cell = gridBoard.cellSize;
+        // From the board's own position (as GridBoard.CenterOrigin does), so it is right even before the
+        // board has built itself.
+        Vector2 origin = (Vector2)gridBoard.transform.position - new Vector2(gridBoard.width, gridBoard.height) * cell * 0.5f;
+        float frameW = gridBoard.width * cell * FrameToCells;
+        float frameH = gridBoard.height * cell * FrameToCells;
+        float frameTop = origin.y + gridBoard.height * cell + (frameH - gridBoard.height * cell) * 0.5f;
+        float boardCentreX = origin.x + gridBoard.width * cell * 0.5f;
+
+        // Pirate mode keeps the save box on screen too.
+        float trayBelow = BlockArmadaFeatures.InPirate ? (BlockArmadaLayout.TrayToBox + 11f) * cell / 22f : TrayBelowSlots;
+
+        // Lowest point that must stay on screen: the tray pieces under their slots.
+        float contentBottom = origin.y - (frameH - gridBoard.height * cell) * 0.5f;
+        if (anchorPoints != null)
+            foreach (var anchor in anchorPoints)
+                if (anchor != null)
+                    contentBottom = Mathf.Min(contentBottom, anchor.position.y - trayBelow);
+
+        // Where the board's top edge goes, as a share of the screen height from the top.
+        Rect topRow = BlockArmadaLayout.GameToScreen(new Rect(0f, BlockArmadaLayout.BoardTop, 1f, 1f));
+        float topShare = Mathf.Clamp01((Screen.height - topRow.yMax) / Screen.height);
+
+        float aspect = cam.aspect;
+        float orthoForWidth = frameW / widthShare * 0.5f / aspect;
+        float orthoForHeight = (frameTop - contentBottom + BottomPadding) / (2f * Mathf.Max(0.2f, 1f - topShare));
+        float ortho = Mathf.Max(orthoForWidth, orthoForHeight);
+
+        cam.orthographicSize = ortho;
+        float camY = frameTop - ortho + topShare * 2f * ortho;
+        transform.position = new Vector3(boardCentreX, camY, transform.position.z);
+
+        lastScreenWidth = Screen.width;
+        lastScreenHeight = Screen.height;
+        lastGridColumns = gridBoard.Columns;
+        lastGridRows = gridBoard.Rows;
+        return true;
     }
 }

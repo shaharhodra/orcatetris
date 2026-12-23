@@ -175,7 +175,8 @@ public class GridPlacer : MonoBehaviour
                     // over the same transform at once.
                     float punchDelay = entryDelay + popDuration + blockIndex * impressiveBlockDelayPerBlock;
                     AnimateImpressiveBlock(block, punchDelay);
-                    AnimateImpressiveLike(block, punchDelay);
+                    if (!BlockArmadaFeatures.InPirate)      // no thumbs up in Block Armada
+                        AnimateImpressiveLike(block, punchDelay);
                 }
 
                 board.SetPlacedBlock(cell, block.gameObject);
@@ -215,7 +216,14 @@ public class GridPlacer : MonoBehaviour
         bool isClassicMode = AppManager.instance != null &&
                              AppManager.instance.CurrentGameMode == AppManager.GameMode.Classic;
 
-        if (scoreManager != null && isClassicMode)
+        if (scoreManager != null && isClassicMode && BlockArmadaFeatures.Scoring)
+        {
+            clearResult = board.ClearFullLinesDetailed();
+            bool cleared = clearResult.LinesCleared > 0 && board.IsBoardEmpty();
+            scoreManager.AddScore(scoreManager.BlockArmadaRules.ScoreMove(offsets.Length, clearResult.LinesCleared, cleared,
+                clearResult.ExtraCellsCleared, clearResult.StarsFired));
+        }
+        else if (scoreManager != null && isClassicMode)
         {
             scoreManager.AddScore(offsets.Length * scorePerPlacedCell);
             clearResult = board.ClearFullLinesDetailed();
@@ -300,7 +308,8 @@ public class GridPlacer : MonoBehaviour
         DOTween.Sequence()
             .AppendInterval(delay)
             .AppendCallback(() => block.localScale = originalScale * blockPopStartScale)
-            .Append(block.DOScale(originalScale, blockPopDuration).SetEase(blockPopEase));
+            .Append(block.DOScale(originalScale, blockPopDuration).SetEase(blockPopEase))
+            .SetLink(block.gameObject);
     }
 
     private void AnimateImpressiveLike(Transform block, float delay)

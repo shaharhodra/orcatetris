@@ -298,4 +298,8 @@ public class AdventureLevelStartPopup : MonoBehaviour
             isShowing = false;
         });
     }
+
+    /// <summary>Block Armada's look (graphics only), applied by BlockArmadaHud with the Block Armada themes.</summary>
+    public void ApplyBlockArmadaSkin(BlockArmadaDecor decor, TMP_FontAsset font) =>
+        BlockArmadaPopupSkin.Skin(decor, font, popupPanel, overlay, levelNumberText, null, startButton, false);
 }

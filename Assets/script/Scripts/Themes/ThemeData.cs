@@ -21,12 +21,20 @@ public class ThemeData : ScriptableObject
     public Sprite blockSprite;           // ספרייט לבלוקי הצורות
     public Color blockColor = Color.white;
 
+    [Header("Block Sprite Variants (optional)")]
+    [Tooltip("If not empty, each shape picks one of these at random and all its blocks use it (e.g. one gem colour per piece). Overrides blockSprite. Leave empty to use blockSprite for every block.")]
+    public Sprite[] blockSpriteVariants;
+
     [Header("Placed Square")]
     [Tooltip("צבע הקוביות שנשארות על הגריד אחרי הנחה. אם אלפא=0, ישתמש ב-blockColor")]
     public Color squareColor = Color.white;
 
     [Header("Grid Cell Sprite")]
     public Sprite gridCellSprite;        // ספרייט לתאי הגריד
+
+    [Header("Board Frame (optional)")]
+    [Tooltip("A whole board drawn behind the cells, its frame showing around them. Leave empty to keep the scene's own frame as it is.")]
+    public Sprite boardFrameSprite;
 
     [Header("Preview Clear Particles")]
     [Tooltip("Optional particle prefab to play on grid cells in preview-clear state. Leave empty to keep each cell's own assigned prefab.")]

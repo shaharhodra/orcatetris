@@ -16,6 +16,9 @@ public class SettingsMenuController : MonoBehaviour
     [SerializeField] private Toggle musicToggle;
     [SerializeField] private Toggle vibrationToggle;
 
+    /// <summary>Whether the settings panel is showing (Block Armada's clock stands still meanwhile).</summary>
+    public bool IsOpen => panelRoot != null && panelRoot.activeInHierarchy;
+
     private void Start()
     {
         SetupButton(settingsButton, Open);
@@ -30,6 +33,7 @@ public class SettingsMenuController : MonoBehaviour
 
     private void Open()
     {
+        if (BlockArmadaEndScreen.OpenPause()) return;   // Block Armada's pause screen (Classic)
         SoundManager.instance?.PlayButtonClick();
         if (panelRoot != null)
             panelRoot.SetActive(true);

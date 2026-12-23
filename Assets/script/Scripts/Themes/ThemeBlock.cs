@@ -16,6 +16,10 @@ public class ThemeBlock : MonoBehaviour
     public void MarkAsPlaced()
     {
         isPlacedOnGrid = true;
+        // Classic: every block on the board is one colour, so the random colours aren't read
+        // as a colour-matching goal. The tray keeps its colours.
+        if (BlockArmadaFeatures.MonoBoard)
+            variantSeed = 0;
         // Re-apply current theme with placed color
         if (ThemeManager.instance != null && ThemeManager.instance.CurrentTheme != null)
             ApplyTheme(ThemeManager.instance.CurrentTheme, instant: true);
@@ -51,10 +55,48 @@ public class ThemeBlock : MonoBehaviour
     // grid, so the swap still happens, just deferred until the block is placed.
     private void HandleThemeChanged(ThemeData theme, bool instant)
     {
-        if (!isPlacedOnGrid)
+        if (BlockArmadaFeatures.InPirate)
+        {
+            // A new sea leaves the pieces already here as they are; only a run starting over
+            // (an instant change) dresses them anew.
+            if (!instant) return;
+            keptSprite = null;
+        }
+        else if (!isPlacedOnGrid)
             return;
-
         ApplyTheme(theme, instant);
+    }
+
+    // Pirate mode: the picture this block first appeared with. It keeps it when it is placed and
+    // through every new sea. Serialized so that a copy (the drag ghost) has it too.
+    [SerializeField, HideInInspector] private Sprite keptSprite;
+
+    // One colour per piece: taken from the parent Shape while the block still sits in it,
+    // and kept after the block is moved onto the board.
+    private int variantSeed = -1;
+
+    private Sprite PickThemeSprite(ThemeData theme)
+    {
+        var variants = theme.blockSpriteVariants;
+        if (variants != null && variants.Length > 0)
+        {
+            if (variantSeed < 0)
+            {
+                // A copy of a themed block (e.g. the drag ghost) keeps the colour it was copied with.
+                int already = System.Array.IndexOf(variants, sr.sprite);
+                if (already >= 0)
+                    variantSeed = already;
+            }
+            if (variantSeed < 0)
+            {
+                var shape = GetComponentInParent<Shape>();
+                variantSeed = shape != null ? shape.ColorVariant : Random.Range(0, 1000);
+            }
+            var pick = variants[variantSeed % variants.Length];
+            if (pick != null)
+                return pick;
+        }
+        return theme.blockSprite;
     }
 
     private void ApplyTheme(ThemeData theme, bool instant)
@@ -69,9 +111,12 @@ public class ThemeBlock : MonoBehaviour
             originalScale  = transform.localScale;
         }
 
-        if (theme.blockSprite != null)
+        bool keeps = BlockArmadaFeatures.InPirate;
+        Sprite themeSprite = keeps && keptSprite != null ? keptSprite : PickThemeSprite(theme);
+        if (keeps) keptSprite = themeSprite;
+        if (themeSprite != null)
         {
-            sr.sprite = theme.blockSprite;
+            sr.sprite = themeSprite;
         }
         else
         {

@@ -71,6 +71,7 @@ public static class RemoteConfigKeys
     // ---- Classic difficulty and scoring ----------------------------------------------------
     public const string ClassicScoreForMaxDifficulty = "classic_score_for_max_difficulty";
     public const string ClassicRandomInitialShapes = "classic_random_initial_shapes";
+    // The plain Classic's scoring (Pirate mode scores with the ba_* rules instead).
     public const string ScorePerPlacedCell = "score_per_placed_cell";
     public const string ScorePerClearedCell = "score_per_cleared_cell";
 
@@ -91,6 +92,161 @@ public static class RemoteConfigKeys
     // class with its own debugLogs flag; conflating the two in the key name would have sent
     // whoever flipped it looking at the wrong logs.
     public const string DebugLogGridPlacer = "debug_log_grid_placer";
+
+    // ---- Board and drag ----------------------------------------------------------------------
+    // Board size applies to Classic only (Adventure levels are built for 8x8). It is read when the
+    // board is built, so a change shows from the next game. Drag values apply to every mode.
+    public const string ClassicBoardWidth = "classic_board_width"; // columns on the Classic board
+    public const string ClassicBoardHeight = "classic_board_height"; // rows on the Classic board
+    public const string LayoutBoardWidth = "layout_board_width";        // share of the screen width the board fills (0 = old fit)
+    public const string LayoutBoardTop = "layout_board_top";            // board top, in game px from the top of a 195x422 screen
+    public const string DragLiftMin = "drag_lift_min";                   // world units the piece sits above the finger at first
+    public const string DragLiftMax = "drag_lift_max";                   // ...and at most, after dragging up
+    public const string DragLiftRangePixels = "drag_lift_range_pixels";  // screen px of upward drag to reach the max lift
+    public const string DragSideMax = "drag_side_max";                   // extra sideways lead, in world units
+    public const string DragSideRangePixels = "drag_side_range_pixels";  // screen px of sideways drag to reach it
+    public const string DragTrayScale = "drag_tray_scale";               // piece size in the tray (1 = board size)
+    public const string DragHeldScale = "drag_held_scale";               // piece size while held
+    public const string DragPickUpSeconds = "drag_pick_up_seconds";      // grow / shrink time when picked up or let go
+    public const string DragReturnSeconds = "drag_return_seconds";       // time to slide back to the tray after a bad drop (0 = jump back)
+    public const string DragFollowGain = "drag_follow_gain";             // piece travel per px of finger travel (1 = glued to the finger, 1.3 = a little ahead of it)
+    public const string DragStartPixels = "drag_start_pixels";           // finger travel before a drag starts (lower = the piece reacts sooner)
+
+    // ---- Block Armada rules (Classic) ----------------------------------------------------------
+    public const string BaClockSeconds = "ba_clock_seconds"; // the clock's full time, in seconds
+    public const string BaWaveSeconds = "ba_wave_seconds"; // seconds of play per wave
+    public const string BaMaxWave = "ba_max_wave";                       // 0-based: 5 means waves 1 to 6
+    public const string BaDrainPerWave = "ba_drain_per_wave"; // each wave the clock runs this much faster (0.15 = 15%)
+    public const string BaSecondsPerLine = "ba_seconds_per_line"; // seconds added for each cleared line
+    public const string BaBoardClearSeconds = "ba_board_clear_seconds"; // seconds added for clearing the whole board
+    public const string BaHourglassSeconds = "ba_hourglass_seconds"; // seconds the hourglass adds
+
+    public const string BaPointsPerPlacedCell = "ba_points_per_placed_cell"; // points per block placed
+    public const string BaLineBase = "ba_line_base"; // points for a line (times lines squared: 2 lines at once = 4x)
+    public const string BaStreakStep = "ba_streak_step"; // streak multiplier gained per streak step
+    public const string BaMaxStreakSteps = "ba_max_streak_steps"; // most streak steps that count
+    public const string BaPointsPerExtraCell = "ba_points_per_extra_cell"; // points per block a special clears beyond the lines
+    public const string BaBoardClearBonus = "ba_board_clear_bonus"; // bonus for clearing the whole board
+
+    public const string BaFirstPirateAt = "ba_first_pirate_at"; // seconds of play before the first pirate shot
+    public const string BaPirateGapMin = "ba_pirate_gap_min"; // seconds between pirate shots: at least this...
+    public const string BaPirateGapRandom = "ba_pirate_gap_random"; // ...plus up to this much at random
+    public const string BaFirstSharkAt = "ba_first_shark_at"; // seconds of play before the first shark
+    public const string BaSharkGapMin = "ba_shark_gap_min"; // seconds between sharks: at least this...
+    public const string BaSharkGapRandom = "ba_shark_gap_random"; // ...plus up to this much at random
+    public const string BaSharkRetry = "ba_shark_retry"; // no room for a shark: seconds before it tries again
+    public const string BaWaveSpeedUp = "ba_wave_speed_up";              // each wave shortens enemy gaps by this fraction
+    public const string BaShotFiresAfter = "ba_shot_fires_after"; // seconds from the warning to the shot
+    public const string BaShotLandsAfter = "ba_shot_lands_after"; // seconds from the warning to the hit (more than fires-after)
+    public const string BaChainMinGems = "ba_chain_min_gems"; // blocks on the board needed for a chain shot
+    public const string BaChainChance = "ba_chain_chance"; // chance a shot is chains rather than a cannonball (0-1)
+    public const string BaSharkMinGems = "ba_shark_min_gems"; // blocks on the board needed for a shark
+    public const string BaBlockedPoints = "ba_blocked_points"; // points for each shot the player blocks
+    public const string BaBiteSeconds = "ba_bite_seconds"; // seconds a shark bite takes off the clock
+
+    public const string BaForceChestTray = "ba_force_chest_tray"; // trays without a chest before one is forced
+    public const string BaFirstSpecialTray = "ba_first_special_tray"; // first tray that can hold special tiles
+    public const string BaSpecialChance = "ba_special_chance"; // chance a tray gets a special tile (0-1)
+    public const string BaOrcaFirstLetterTray = "ba_orca_first_letter_tray"; // first tray that can hold an A letter
+    public const string BaOrcaForceLetterTray = "ba_orca_force_letter_tray"; // trays without a letter before one is forced
+    public const string BaOrcaLetterChance = "ba_orca_letter_chance"; // chance a tray gets an A letter (0-1)
+    public const string BaOrcaPointsPerBlock = "ba_orca_points_per_block"; // points per block the orca eats
+    public const string BaOrcaStrikeBonus = "ba_orca_strike_bonus"; // bonus for an orca strike
+    public const string BaAlertSeconds = "ba_alert_seconds"; // how long an alert banner stays
+    public const string BaCloseCallSeconds = "ba_close_call_seconds"; // clock seconds left that count as a close call
+    public const string BaTutorialMinShow = "ba_tutorial_min_show"; // seconds after a tutorial card appears before a tap can close it
+    public const string BaMonoBoard = "ba_mono_board"; // Plain Classic, not Pirate mode: every block on the board (start blocks, placed pieces, cannonballs) uses one colour; the tray keeps its colours
+
+    /// <summary>
+    /// The values a key may take. A fetched value outside its range is ignored (the default is
+    /// kept and a warning logged), so one typo in the console can't break the game for everyone.
+    /// </summary>
+    public static readonly Dictionary<string, (double min, double max)> Ranges = new Dictionary<string, (double min, double max)>
+    {
+        { AdsInterstitialCooldownSeconds, (0, 3600) },
+        { AdsInterstitialMinLevelEnds, (0, 100) },
+        { AdvDifficultyCeiling, (0, 100) },
+        { AdvDifficultySaturationLevel, (1, 1000) },
+        { AdvInLevelDifficultyPeak, (0, 100) },
+        { AdvSizeSaturationLevel, (1, 1000) },
+        { AdvTargetFloor, (1, 500) },
+        { AdvTargetCeiling, (1, 500) },
+        { AdvFillFloor, (0, 64) },
+        { AdvFillCeiling, (0, 64) },
+        { AdvMinPerType, (0, 50) },
+        { AdvFirstGeneratedLevel, (1, 1000) },
+        { TrayJackpotReliefFill, (0, 1) },
+        { TrayMinSafeAnchors, (0, 64) },
+        { TrayRobustAnchorCap, (0, 64) },
+        { GiftCooldownRefillsClassic, (0, 100) },
+        { GiftAdventureScale, (0, 1) },
+        { GiftAdventureCooldownRefills, (0, 100) },
+        { ClassicScoreForMaxDifficulty, (1, 100000000) },
+        { ClassicRandomInitialShapes, (0, 10) },
+        { ScorePerPlacedCell, (0, 10000) },
+        { ScorePerClearedCell, (0, 10000) },
+        { ReviveMaxPerRun, (0, 20) },
+        { ReviveCountdownSeconds, (1, 60) },
+        { NoMovesReviveDelay, (0, 60) },
+        { DailyBonusMinLevels, (0, 50) },
+        { DailyBonusMaxLevels, (0, 50) },
+
+        { ClassicBoardWidth, (5, 12) },
+        { ClassicBoardHeight, (5, 12) },
+        { LayoutBoardWidth, (0, 1) },
+        { LayoutBoardTop, (20, 300) },
+        { DragLiftMin, (0, 5) },
+        { DragLiftMax, (0, 8) },
+        { DragLiftRangePixels, (1, 5000) },
+        { DragSideMax, (0, 5) },
+        { DragSideRangePixels, (1, 5000) },
+        { DragTrayScale, (0.1, 2) },
+        { DragHeldScale, (0.1, 2) },
+        { DragPickUpSeconds, (0, 2) },
+        { DragReturnSeconds, (0, 2) },
+        { DragFollowGain, (0.5, 3) },
+        { DragStartPixels, (0, 50) },
+
+        { BaClockSeconds, (5, 600) },
+        { BaWaveSeconds, (5, 600) },
+        { BaMaxWave, (0, 20) },
+        { BaDrainPerWave, (0, 2) },
+        { BaSecondsPerLine, (0, 60) },
+        { BaBoardClearSeconds, (0, 120) },
+        { BaHourglassSeconds, (0, 120) },
+        { BaPointsPerPlacedCell, (0, 1000) },
+        { BaLineBase, (0, 10000) },
+        { BaStreakStep, (0, 10) },
+        { BaMaxStreakSteps, (0, 50) },
+        { BaPointsPerExtraCell, (0, 1000) },
+        { BaBoardClearBonus, (0, 100000) },
+        { BaFirstPirateAt, (0, 3600) },
+        { BaPirateGapMin, (1, 600) },
+        { BaPirateGapRandom, (0, 600) },
+        { BaFirstSharkAt, (0, 3600) },
+        { BaSharkGapMin, (1, 600) },
+        { BaSharkGapRandom, (0, 600) },
+        { BaSharkRetry, (0.5, 120) },
+        { BaWaveSpeedUp, (0, 0.12) },
+        { BaShotFiresAfter, (0.1, 10) },
+        { BaShotLandsAfter, (0.1, 10) },
+        { BaChainMinGems, (0, 64) },
+        { BaChainChance, (0, 1) },
+        { BaSharkMinGems, (0, 64) },
+        { BaBlockedPoints, (0, 10000) },
+        { BaBiteSeconds, (0, 120) },
+        { BaForceChestTray, (1, 100) },
+        { BaFirstSpecialTray, (0, 100) },
+        { BaSpecialChance, (0, 1) },
+        { BaOrcaFirstLetterTray, (0, 100) },
+        { BaOrcaForceLetterTray, (1, 100) },
+        { BaOrcaLetterChance, (0, 1) },
+        { BaOrcaPointsPerBlock, (0, 10000) },
+        { BaOrcaStrikeBonus, (0, 100000) },
+        { BaAlertSeconds, (0.3, 10) },
+        { BaCloseCallSeconds, (0, 60) },
+        { BaTutorialMinShow, (0, 5) },
+    };
 
     /// <summary>
     /// Registered with Firebase via <c>SetDefaultsAsync</c>. Also what every getter falls back to,
@@ -134,11 +290,10 @@ public static class RemoteConfigKeys
             { GiftAdventureScale, 0.35d },
             { GiftAdventureCooldownRefills, 6L },
 
-            // Classic difficulty and scoring. scorePerPlacedCell/scorePerClearedCell are 1 and 2
-            // in code but 10 and 100 in the scene — the scene wins.
+            // Classic difficulty.
             { ClassicScoreForMaxDifficulty, 500000d },
             { ClassicRandomInitialShapes, 2L },
-            { ScorePerPlacedCell, 10L },
+            { ScorePerPlacedCell, 10L },     // 1 and 2 in code, 10 and 100 in the scene: the scene wins
             { ScorePerClearedCell, 100L },
 
             // Revive and economy. noMovesReviveDelay is 0.7 in code, 5 in the scene.
@@ -152,6 +307,66 @@ public static class RemoteConfigKeys
             // Operations
             { DebugLogShapeSelection, false },
             { DebugLogGridPlacer, false },
+
+            // Board and drag. Drag moves the piece 1:1 with the finger, a steady lift above it
+            // (it used to add up to 1.5 sideways and 2 more up as the finger moved: too jumpy).
+            { ClassicBoardWidth, 8L },
+            { ClassicBoardHeight, 8L },
+            { LayoutBoardWidth, 0.94d },
+            { LayoutBoardTop, 92d },
+            { DragLiftMin, 1d },
+            { DragLiftMax, 1d },
+            { DragLiftRangePixels, 600d },
+            { DragSideMax, 0d },
+            { DragSideRangePixels, 600d },
+            { DragTrayScale, 0.65d },
+            { DragHeldScale, 1d },
+            { DragPickUpSeconds, 0.15d },
+            { DragReturnSeconds, 0d },
+            { DragFollowGain, 1.3d },
+            { DragStartPixels, 3d },
+
+            // Block Armada rules: as in the HTML game.
+            { BaClockSeconds, 60d },
+            { BaWaveSeconds, 30d },
+            { BaMaxWave, 5L },
+            { BaDrainPerWave, 0.15d },
+            { BaSecondsPerLine, 3d },
+            { BaBoardClearSeconds, 5d },
+            { BaHourglassSeconds, 10d },
+            { BaPointsPerPlacedCell, 1L },
+            { BaLineBase, 10L },
+            { BaStreakStep, 0.5d },
+            { BaMaxStreakSteps, 5L },
+            { BaPointsPerExtraCell, 3L },
+            { BaBoardClearBonus, 50L },
+            { BaFirstPirateAt, 45d },
+            { BaPirateGapMin, 24d },
+            { BaPirateGapRandom, 10d },
+            { BaFirstSharkAt, 80d },
+            { BaSharkGapMin, 45d },
+            { BaSharkGapRandom, 15d },
+            { BaSharkRetry, 5d },
+            { BaWaveSpeedUp, 0.08d },
+            { BaShotFiresAfter, 1.5d },
+            { BaShotLandsAfter, 2.15d },
+            { BaChainMinGems, 8L },
+            { BaChainChance, 0.4d },
+            { BaSharkMinGems, 4L },
+            { BaBlockedPoints, 20L },
+            { BaBiteSeconds, 10d },
+            { BaForceChestTray, 7L },
+            { BaFirstSpecialTray, 3L },
+            { BaSpecialChance, 0.25d },
+            { BaOrcaFirstLetterTray, 6L },
+            { BaOrcaForceLetterTray, 10L },
+            { BaOrcaLetterChance, 0.15d },
+            { BaOrcaPointsPerBlock, 20L },
+            { BaOrcaStrikeBonus, 100L },
+            { BaAlertSeconds, 2.1d },
+            { BaCloseCallSeconds, 6d },
+            { BaTutorialMinShow, 1.2d },
+            { BaMonoBoard, true },
         };
     }
 }

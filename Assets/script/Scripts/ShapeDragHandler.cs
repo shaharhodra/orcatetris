@@ -40,6 +40,8 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     private bool isPlaced;
     private float startPointerX;
     private float startPointerY;
+    private float followGain = 1f;          // how far the piece moves per px of finger (drag_follow_gain)
+    private Vector2 gainAnchor;             // where the finger went down
     private bool pointerDown;
     private bool beganDrag;
 
@@ -54,6 +56,7 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
 
     private void Awake()
     {
+        ApplyRemoteSettings();
         mainCam = Camera.main;
         startPos = transform.position;
         originalScale = transform.localScale;
@@ -65,6 +68,28 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         }
     }
 
+    // The drag feel comes from Remote Config (RemoteConfigKeys.Drag*), read when the piece is made.
+    private float returnSeconds;
+    private Tween returnTween;
+
+    private void ApplyRemoteSettings()
+    {
+        minFingerOffsetX = 0f;
+        maxFingerOffsetX = GameSettings.GetFloat(RemoteConfigKeys.DragSideMax);
+        horizontalOffsetRangePixels = GameSettings.GetFloat(RemoteConfigKeys.DragSideRangePixels);
+        minFingerOffsetY = GameSettings.GetFloat(RemoteConfigKeys.DragLiftMin);
+        maxFingerOffsetY = Mathf.Max(minFingerOffsetY, GameSettings.GetFloat(RemoteConfigKeys.DragLiftMax));
+        verticalOffsetRangePixels = GameSettings.GetFloat(RemoteConfigKeys.DragLiftRangePixels);
+        idleScaleFactor = GameSettings.GetFloat(RemoteConfigKeys.DragTrayScale);
+        pressedScaleFactor = GameSettings.GetFloat(RemoteConfigKeys.DragHeldScale);
+        pressScaleDuration = GameSettings.GetFloat(RemoteConfigKeys.DragPickUpSeconds);
+        returnSeconds = GameSettings.GetFloat(RemoteConfigKeys.DragReturnSeconds);
+        followGain = GameSettings.GetFloat(RemoteConfigKeys.DragFollowGain);
+        // A drag starts after this many px (Unity's default of 10 feels like the piece sticks to the tray).
+        if (UnityEngine.EventSystems.EventSystem.current != null)
+            UnityEngine.EventSystems.EventSystem.current.pixelDragThreshold = Mathf.RoundToInt(GameSettings.GetFloat(RemoteConfigKeys.DragStartPixels));
+    }
+
     public void Init(GridBoard newBoard, GridPlacer newBoardPlacer, Shape newShape)
     {
         board = newBoard;
@@ -74,6 +99,33 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         if (mainCam == null)
             mainCam = Camera.main;
     }
+
+    /// <summary>Moves the piece's resting place (the Block Armada save box), at this resting size.</summary>
+    public void SetHome(Vector3 position, float idleFactor)
+    {
+        startPos = position;
+        idleScaleFactor = idleFactor;
+        scaleTween?.Kill();
+        transform.DOKill();
+        transform.DOMove(position, 0.2f).SetEase(Ease.OutQuad);
+        scaleTween = transform.DOScale(originalScale * idleFactor, 0.2f).SetEase(Ease.OutQuad);
+    }
+
+    /// <summary>Shifts the piece's resting place sideways, in world units.</summary>
+    public void ShiftHome(float x) => startPos += new Vector3(x, 0f, 0f);
+
+    /// <summary>Where the piece rests when it is not held.</summary>
+    public Vector3 Home => startPos;
+
+    /// <summary>At rest in its place: not held, not on its way back and not played.</summary>
+    public bool IsResting => !isPlaced && !pointerDown && !(returnTween != null && returnTween.IsActive()) &&
+                             !(scaleTween != null && scaleTween.IsActive());
+
+    /// <summary>Held over a place on the board where it fits.</summary>
+    public bool IsOverPlace => pointerDown && lastValidCell.HasValue;
+
+    /// <summary>Held by the finger.</summary>
+    public bool IsHeld => pointerDown;
 
     public void IBeginDragHandler_OnBeginDrag(PointerEventData eventData) {}
 
@@ -113,6 +165,7 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
             return;
 
         float z = Mathf.Abs(transform.position.z - mainCam.transform.position.z);
+        gainAnchor = eventData.position;
         Vector3 worldPos = mainCam.ScreenToWorldPoint(new Vector3(eventData.position.x, eventData.position.y, z));
 
         dragOffset = transform.position - worldPos;
@@ -136,6 +189,7 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
             return;
 
         beganDrag = true;
+        returnTween?.Kill();
 
         if (mainCam == null)
             mainCam = Camera.main;
@@ -171,7 +225,8 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
 
         float z = Mathf.Abs(transform.position.z - mainCam.transform.position.z);
         // worldPos = מיקום מתחת לאצבע בעולם
-        Vector3 worldPos = mainCam.ScreenToWorldPoint(new Vector3(eventData.position.x, eventData.position.y, z));
+        Vector2 fingerPos = gainAnchor + (eventData.position - gainAnchor) * followGain;
+        Vector3 worldPos = mainCam.ScreenToWorldPoint(new Vector3(fingerPos.x, fingerPos.y, z));
         float deltaX = eventData.position.x - startPointerX;
         float tx = Mathf.Clamp01(Mathf.Abs(deltaX) / horizontalOffsetRangePixels);
         float dynamicOffsetX = Mathf.Lerp(0f, maxFingerOffsetX - minFingerOffsetX, tx) * Mathf.Sign(deltaX);
@@ -183,6 +238,10 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         // מיקום הצורה נקבע יחסית לאצבע, בתוספת אוף־סט התחלתי + אוף־סט דינמי בציר Y
         Vector3 targetPos = worldPos + dragOffset + Vector3.right * dynamicOffsetX + Vector3.up * dynamicOffsetY;
         transform.position = targetPos;
+
+        // Block Armada save box (Classic, chest and hold switch): grows under the finger.
+        if (BlockArmadaHold.Current != null)
+            BlockArmadaHold.Current.Hover(shape, worldPos);
 
         UpdatePlacementFeedback();
     }
@@ -227,6 +286,27 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
 
         pointerDown = false;
 
+        // Block Armada save box (Classic, chest and hold switch): a piece dropped on it is kept.
+        BlockArmadaHold hold = BlockArmadaHold.Current;
+        if (hold != null)
+        {
+            hold.EndHover();
+            if (mainCam != null)
+            {
+                float z = Mathf.Abs(transform.position.z - mainCam.transform.position.z);
+                Vector3 pointer = mainCam.ScreenToWorldPoint(new Vector3(eventData.position.x, eventData.position.y, z));
+                if (hold.TryStash(shape, pointer))
+                {
+                    SetAlpha(1f);
+                    RestoreSortingOrder();
+                    HideAndDestroyGhost();
+                    if (board != null)
+                        board.ClearPreviewClear();
+                    return;
+                }
+            }
+        }
+
         // נשתמש בתא החוקי האחרון שנמצא (עם הרדיוס), ואם אין – בתא מתחת לצורה
         Vector2Int cell = lastValidCell.HasValue
             ? lastValidCell.Value
@@ -235,6 +315,9 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         bool canPlace = boardPlacer.CanPlaceShape(shape, cell);
         if (canPlace)
         {
+            if (hold != null)
+                hold.Played(shape);
+
             bool linesCleared = boardPlacer.PlaceShape(shape, cell);
 
             // Skip the generic "place" sound when a line/board-clear sound is about to
@@ -266,7 +349,11 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         }
         else
         {
-            transform.position = startPos;
+            returnTween?.Kill();
+            if (returnSeconds > 0f)
+                returnTween = transform.DOMove(startPos, returnSeconds).SetEase(Ease.OutQuad);
+            else
+                transform.position = startPos;
             SetAlpha(1f);
             RestoreSortingOrder();
 
@@ -488,6 +575,10 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
             currentGhostColor = Color.white;
 
         currentGhostColor.a = Mathf.Clamp(ghostAlpha, 0.1f, 0.9f);
+
+        // In Pirate mode the place it will land shows the piece's own colours.
+        if (BlockArmadaFeatures.InPirate)
+            currentGhostColor = new Color(1f, 1f, 1f, 0.4f);
 
         var renderers = currentGhost.GetComponentsInChildren<SpriteRenderer>();
         foreach (var r in renderers)

@@ -50,6 +50,11 @@ public class ReviveManager : MonoBehaviour
     private Tween countdownShakeTween;
     private int lastDisplayedSecond = -1;
 
+    /// <summary>The offer's popup, for the Block Armada skin.</summary>
+    public GameObject RevivePopup => revivePopup;
+    public Image CountdownCircle => countdownCircle;
+    public Text CountdownText => reviveCountdownText;
+
     public int RemainingRevives => Mathf.Max(0, maxRevives - usedRevives);
 
     // Revive is only allowed in Classic mode.
@@ -162,6 +167,17 @@ public class ReviveManager : MonoBehaviour
             StopCoroutine(reviveCountdownCoroutine);
 
         reviveCountdownCoroutine = StartCoroutine(ReviveCountdownRoutine());
+    }
+
+    /// <summary>
+    /// Block Armada's clock ran out (Classic): the game ends at once,
+    /// with no revive, as in Block Armada.
+    /// </summary>
+    public void EndGameOutOfTime()
+    {
+        if (popupOpen)
+            return;
+        TriggerGameOver();
     }
 
     public void ConfirmRevive()
@@ -408,6 +424,10 @@ public class ReviveManager : MonoBehaviour
             OnGameOver?.Invoke();
             return;
         }
+
+        // Classic: its own end screen instead.
+        if (BlockArmadaEndScreen.ShowEnd(OnGameOverPopupDismissed))
+            return;
 
         // Classic mode — use existing PopUpService
         if (popUpService != null)

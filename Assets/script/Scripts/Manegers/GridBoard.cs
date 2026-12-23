@@ -71,6 +71,22 @@ public class GridBoard : MonoBehaviour
     public int Rows => height;
     public int Columns => width;
 
+    // Classic's board size comes from Remote Config (classic_board_width / _height). It is set here,
+    // before anything else in the scene reads the board, and stays fixed until the scene reloads.
+    // Adventure keeps the scene's 8x8: its levels are built for it.
+    private void Awake()
+    {
+        // A new game is starting, so this is a level boundary: take in a fetch that arrived since
+        // the last one now, or the board would only get its new size a game later.
+        GameSettings.ApplyPending();
+
+        if (AppManager.instance != null && AppManager.instance.CurrentGameMode == AppManager.GameMode.Classic)
+        {
+            width = GameSettings.GetInt(RemoteConfigKeys.ClassicBoardWidth);
+            height = GameSettings.GetInt(RemoteConfigKeys.ClassicBoardHeight);
+        }
+    }
+
     private void Start()
     {
         // Debug.Log($"[GridBoard] Start on {gameObject.name}, buildOnStart = {buildOnStart}, size = {width}x{height}");
@@ -609,6 +625,44 @@ public class GridBoard : MonoBehaviour
         }
     }
 
+    // ===== Block Armada enemies (Classic) =====
+
+    /// <summary>Raised when a chained gem's chain breaks instead of the gem clearing.</summary>
+    public event System.Action<Vector2Int> OnChainBroken;
+
+    public GameObject GetPlacedBlock(Vector2Int cell)
+    {
+        if (placedBlocks == null || !IsInside(cell)) return null;
+        return placedBlocks[cell.x, cell.y];
+    }
+
+    /// <summary>Puts a plain block on an empty cell (a cannonball that landed), like a pre-filled block.</summary>
+    public GameObject PlaceEnemyBlock(Vector2Int cell)
+    {
+        if (initialBlockPrefab == null || placedBlocks == null || !IsInside(cell) || IsOccupied(cell))
+            return null;
+        SetOccupied(cell, true);
+        var blockObj = Instantiate(initialBlockPrefab, GridToWorld(cell), Quaternion.identity, transform);
+        blockObj.name = $"BA_EnemyBlock_{cell.x}_{cell.y}";
+        var blockRenderer = blockObj.GetComponent<SpriteRenderer>();
+        if (blockRenderer != null)
+            blockRenderer.sortingOrder = 2;
+        placedBlocks[cell.x, cell.y] = blockObj;
+        var themeBlock = blockObj.GetComponent<ThemeBlock>();
+        if (themeBlock != null)
+            themeBlock.MarkAsPlaced();
+        return blockObj;
+    }
+
+    /// <summary>Takes one block off the board (a shark bite), with the usual clear animation.</summary>
+    public void RemoveBlock(Vector2Int cell)
+    {
+        if (cells == null || !IsInside(cell)) return;
+        if (cells[cell.x, cell.y] != null)
+            cells[cell.x, cell.y].SetOccupied(false);
+        DestroyCellContents(cell.x, cell.y);
+    }
+
     public void SetPlacedBlock(Vector2Int cell, GameObject block)
     {
         if (placedBlocks == null)
@@ -701,7 +755,8 @@ public class GridBoard : MonoBehaviour
                 Destroy(initialBlock.gameObject); // Destroy duplicate
         }
 
-        if (blockToAnimate != null)
+        bool taken = BlockArmadaClearFx.Current != null && BlockArmadaClearFx.Current.Take(blockToAnimate, new Vector2Int(x, y));
+        if (blockToAnimate != null && !taken)
             AnimateAndDestroyClearedBlock(blockToAnimate);
 
         // Destroy any orphaned blocks sitting at this cell position
@@ -859,21 +914,90 @@ public class GridBoard : MonoBehaviour
                 shouldClear[x, y] = true;
         }
 
-        int cleared = 0;
-        int rowsCleared = 0;
-        int colsCleared = 0;
-
+        int rowsFull = 0, colsFull = 0;
         for (int y = 0; y < height; y++)
+            if (fullRows[y]) rowsFull++;
+        for (int x = 0; x < width; x++)
+            if (fullCols[x]) colsFull++;
+
+        return ClearMarked(shouldClear, rowsFull, colsFull, chainsHold: true, fullRows, fullCols);
+    }
+
+    /// <summary>
+    /// Block Armada's orca strike (Classic, orca switch): clears every block in the given cells
+    /// [x, y], chains and all, and sets off the specials it hits.
+    /// </summary>
+    public LineClearResult Strike(bool[,] cells)
+    {
+        if (this.cells == null || cells == null)
+            return new LineClearResult(0, 0, 0);
+        ClearPreviewClear();
+        var shouldClear = (bool[,])cells.Clone();
+        return ClearMarked(shouldClear, 0, 0, chainsHold: false);
+    }
+
+    // Clears the marked cells: the full lines, or the orca's cross, plus what specials reach.
+    private LineClearResult ClearMarked(bool[,] shouldClear, int rowsCleared, int colsCleared, bool chainsHold,
+        bool[] fullRows = null, bool[] fullCols = null)
+    {
+        // Block Armada special tiles: anything they reach is cleared too. Only Classic deals
+        // specials, so in Adventure nothing here changes.
+        int lineCells = 0, starsFired = 0, hourglassesFired = 0, chestsFired = 0, lettersFired = 0, powersFired = 0;
+        bool anySpecial = false;
+        BlockArmadaSpecial[,] specials = null;
+        if (placedBlocks != null)
         {
-            if (fullRows[y])
-                rowsCleared++;
+            for (int x = 0; x < width && !anySpecial; x++)
+                for (int y = 0; y < height; y++)
+                    if (BlockArmadaSpecialBlock.Of(placedBlocks[x, y]) != BlockArmadaSpecial.None) { anySpecial = true; break; }
+        }
+        if (anySpecial)
+        {
+            for (int x = 0; x < width; x++)
+                for (int y = 0; y < height; y++)
+                    if (shouldClear[x, y] && cells[x, y] != null && cells[x, y].occupied) lineCells++;
+            specials = new BlockArmadaSpecial[width, height];
+            for (int x = 0; x < width; x++)
+                for (int y = 0; y < height; y++)
+                    specials[x, y] = BlockArmadaSpecialBlock.Of(placedBlocks[x, y]);
+            starsFired = BlockArmadaSpecialRules.Expand(specials, shouldClear, out hourglassesFired, out chestsFired, out lettersFired);
+            powersFired = BlockArmadaEndRules.CountPowers(specials, shouldClear);
         }
 
-        for (int x = 0; x < width; x++)
+        // Block Armada, Pirate mode: the cleared blocks burst one by one as a cannon ball passes
+        // (only the look: the cells are free at once). Planned here, before the specials go off,
+        // so their effects wait for their turn too.
+        BlockArmadaClearFx clearFx = BlockArmadaClearFx.Current;
+        if (clearFx != null) clearFx.Begin(shouldClear, fullRows, fullCols);
+
+        if (anySpecial)
         {
-            if (fullCols[x])
-                colsCleared++;
+            for (int x = 0; x < width; x++)
+                for (int y = 0; y < height; y++)
+                    if (shouldClear[x, y] && specials[x, y] != BlockArmadaSpecial.None)
+                        BlockArmadaSpecialBlock.RaiseFired(specials[x, y], new Vector2Int(x, y), GridToWorld(new Vector2Int(x, y)));
         }
+
+        // Block Armada chained gems (enemies switch): the chain takes the hit, the gem stays.
+        if (placedBlocks != null && chainsHold)
+        {
+            bool[,] chained = null;
+            for (int x = 0; x < width; x++)
+                for (int y = 0; y < height; y++)
+                    if (BlockArmadaChain.IsChained(placedBlocks[x, y]))
+                    {
+                        if (chained == null) chained = new bool[width, height];
+                        chained[x, y] = true;
+                    }
+            if (chained != null)
+                foreach (var (cx, cy) in BlockArmadaEnemyRules.ApplyChains(shouldClear, chained))
+                {
+                    BlockArmadaChain.Break(placedBlocks[cx, cy], clearFx != null ? clearFx.DelayFor(new Vector2Int(cx, cy)) : 0f);
+                    OnChainBroken?.Invoke(new Vector2Int(cx, cy));
+                }
+        }
+
+        int cleared = 0;
 
         Dictionary<ColectionTypes, int> clearedSymbols = null;
         List<ClearedSymbolVisual> clearedSymbolVisuals = null;
@@ -914,8 +1038,10 @@ public class GridBoard : MonoBehaviour
                 DestroyCellContents(x, y);
             }
         }
+        if (clearFx != null) clearFx.End();
 
-        return new LineClearResult(rowsCleared, colsCleared, cleared, clearedSymbols, clearedSymbolVisuals);
+        int extraCells = anySpecial ? Mathf.Max(0, cleared - lineCells) : 0;
+        return new LineClearResult(rowsCleared, colsCleared, cleared, clearedSymbols, clearedSymbolVisuals, extraCells, starsFired, hourglassesFired, chestsFired, lettersFired, powersFired);
     }
 
     /// <summary>

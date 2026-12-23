@@ -154,4 +154,8 @@ public class AdventureLevelFailPopup : MonoBehaviour
         else
             reloadLevel();
     }
+
+    /// <summary>Block Armada's look (graphics only), applied by BlockArmadaHud with the Block Armada themes.</summary>
+    public void ApplyBlockArmadaSkin(BlockArmadaDecor decor, TMP_FontAsset font) =>
+        BlockArmadaPopupSkin.Skin(decor, font, popupPanel, overlay, titleText, levelText, retryButton, true);
 }

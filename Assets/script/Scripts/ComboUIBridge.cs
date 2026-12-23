@@ -121,7 +121,8 @@ public class ComboUIBridge : MonoBehaviour
 
     private void ShowPopup(ComboEventArgs args)
     {
-        if (popupRoot == null)
+        // Pirate mode says it with Block Armada's own big words.
+        if (popupRoot == null || BlockArmadaBigWords.Current != null)
             return;
 
         comboNumberDisplay?.SetNumber(args.ComboCount);
@@ -185,6 +186,8 @@ public class ComboUIBridge : MonoBehaviour
         ThemeManager.instance?.StopGridGlowBurst();
     }
 
+    private const float PirateShake = 0.08f;
+
     private void DoShake(ComboTier tier)
     {
         if (shakeTarget == null)
@@ -192,9 +195,14 @@ public class ComboUIBridge : MonoBehaviour
 
         float strength = baseShakeStrength * GetShakeMultiplier(tier);
         float duration = baseShakeDuration * GetShakeDurationMultiplier(tier);
+        // Block Armada only trembles, about 3 of its pixels (a board cell is 22 of them, half a unit wide).
+        if (BlockArmadaFeatures.InPirate)
+            strength = Mathf.Min(strength, PirateShake);
 
-        shakeTween?.Kill();
-        shakeTween = shakeTarget.DOShakePosition(duration, strength, 20, 90f, false, true);
+        // Sideways and up only: shaking the camera in depth can push the background past its far
+        // plane, and the sea blinks out. A shake cut short still ends where it began.
+        shakeTween?.Kill(true);
+        shakeTween = shakeTarget.DOShakePosition(duration, new Vector3(strength, strength, 0f), 20, 90f, false, true);
     }
 
     private void PlayComboSound(ComboTier tier)

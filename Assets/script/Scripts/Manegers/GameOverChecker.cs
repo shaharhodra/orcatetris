@@ -128,6 +128,11 @@ public class GameOverChecker : MonoBehaviour
                 return true;
         }
 
+        // Block Armada save box (Classic, chest and hold switch): its piece, or room to keep one.
+        var hold = BlockArmadaHold.Current;
+        if (hold != null && hold.GivesMove(System.Linq.Enumerable.Count(availableShapes, s => s != null), CanPlaceShapeAnywhere))
+            return true;
+
         return false;
     }
 
