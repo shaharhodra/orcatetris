@@ -7,7 +7,7 @@ using UnityEngine.UI;
 // Block Armada's orca in Classic: clear the three A tiles to
 // spell ORCAAA and call her, once per game. Tap the ORCA! button, then pick a spot on the
 // board: she smashes two rows and two columns there. The clock stands still while you aim.
-// BlockArmadaHud places the plaque, the button and the hint; this fills them in.
+// BlockArmadaHud places the plaque and the button; this fills them in.
 // See BlockArmadaOrcaRules.
 public class BlockArmadaOrca : MonoBehaviour
 {
@@ -22,7 +22,7 @@ public class BlockArmadaOrca : MonoBehaviour
     /// <summary>The ORC plaque is up (letters found, orca not here yet).</summary>
     public bool PlaqueShowing => plaque != null && plaque.gameObject.activeSelf;
 
-    private RectTransform root, plaque, button, hint;
+    private RectTransform root, plaque, button;
     private TMP_FontAsset font;
     private Image buttonImage;
     private TextMeshProUGUI buttonLabel;
@@ -47,12 +47,11 @@ public class BlockArmadaOrca : MonoBehaviour
     private const float DiveMs = 200f, HoldMs = 200f, BackMs = 560f, ButtonAfterMs = 700f;
     private static readonly Color Gold = new Color(1f, 0.85f, 0.29f);
 
-    public void Init(RectTransform root, RectTransform plaque, RectTransform button, RectTransform hint, TMP_FontAsset font)
+    public void Init(RectTransform root, RectTransform plaque, RectTransform button, TMP_FontAsset font)
     {
         this.root = root;
         this.plaque = plaque;
         this.button = button;
-        this.hint = hint;
         this.font = font;
         BuildPlaque();
         BuildButton();
@@ -180,7 +179,6 @@ public class BlockArmadaOrca : MonoBehaviour
         button.gameObject.SetActive((Ready && buttonUp) || aiming);
         if (decor != null) buttonImage.sprite = aiming ? decor.buttonSlate : decor.buttonRed;
         buttonLabel.text = aiming ? "CANCEL" : "ORCA!";
-        hint.gameObject.SetActive(aiming);
     }
 
     // ---- the letters ----
