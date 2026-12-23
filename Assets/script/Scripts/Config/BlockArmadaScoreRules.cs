@@ -25,12 +25,20 @@ public sealed class BlockArmadaScoreRules
     /// <summary>Clearing moves in a row so far, this one included once scored.</summary>
     public int Streak { get; private set; }
 
-    public void Reset() => Streak = 0;
+    /// <summary>What the last move earned for its clear alone, without the placed cells or the empty-board bonus.</summary>
+    public int LastClearPoints { get; private set; }
+
+    public void Reset()
+    {
+        Streak = 0;
+        LastClearPoints = 0;
+    }
 
     /// <summary>Points for one move, and moves the streak along.</summary>
     public int ScoreMove(int placedCells, int linesCleared, bool boardCleared, int extraCells = 0, int stars = 0)
     {
         int points = Math.Max(0, placedCells) * PointsPerPlacedCell;
+        LastClearPoints = 0;
         if (linesCleared <= 0)
         {
             Streak = 0;
@@ -41,7 +49,8 @@ public sealed class BlockArmadaScoreRules
         double streakBonus = 1 + Math.Min(Streak - 1, MaxStreakSteps) * StreakStep;
         double clearing = LineBase * linesCleared * linesCleared * streakBonus + Math.Max(0, extraCells) * PointsPerExtraCell;
         clearing *= Math.Pow(2, Math.Max(0, stars));
-        points += (int)Math.Round(clearing, MidpointRounding.AwayFromZero);
+        LastClearPoints = (int)Math.Round(clearing, MidpointRounding.AwayFromZero);
+        points += LastClearPoints;
         if (boardCleared)
             points += BoardClearBonus;
         return points;

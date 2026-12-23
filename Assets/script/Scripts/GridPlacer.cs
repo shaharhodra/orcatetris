@@ -175,7 +175,8 @@ public class GridPlacer : MonoBehaviour
                     // over the same transform at once.
                     float punchDelay = entryDelay + popDuration + blockIndex * impressiveBlockDelayPerBlock;
                     AnimateImpressiveBlock(block, punchDelay);
-                    AnimateImpressiveLike(block, punchDelay);
+                    if (!BlockArmadaFeatures.InPirate)      // no thumbs up in Block Armada
+                        AnimateImpressiveLike(block, punchDelay);
                 }
 
                 board.SetPlacedBlock(cell, block.gameObject);

@@ -57,6 +57,23 @@ public class BlockArmadaHud : MonoBehaviour
 
     private void Build(Refs r, BlockArmadaDecor decor)
     {
+        // The pixel font first: everything built below takes its font from the score text.
+        BlockArmadaPixelFont.Use(r.scoreText);
+        BlockArmadaPixelFont.Use(r.bestText);
+        BlockArmadaPixelFont.Use(r.coinsText);
+
+        // The shine that rolls over the gems on the board.
+        gameObject.AddComponent<BlockArmadaGemShine>();
+
+        // Lines cleared by cannon shots, the points over the board and the big words (Pirate mode).
+        if (BlockArmadaFeatures.InPirate && r.scoreText != null)
+        {
+            RectTransform root = CanvasRoot(r.scoreText.transform);
+            gameObject.AddComponent<BlockArmadaClearFx>().Init(root);
+            gameObject.AddComponent<BlockArmadaPoints>().Init(root, r.scoreText.rectTransform);
+            gameObject.AddComponent<BlockArmadaBigWords>().Init(root);
+        }
+
         // Home: the back button wears the home square; its arrow is hidden.
         if (r.backButton != null && decor.homeButton != null)
         {
@@ -272,6 +289,7 @@ public class BlockArmadaHud : MonoBehaviour
                 RectTransform text = item.CountText.rectTransform;
                 text.SetParent(item.Root, false);
                 var tmp = item.CountText;
+                BlockArmadaPixelFont.Use(tmp);
                 tmp.enableAutoSizing = true;
                 tmp.fontSizeMin = 4f;
                 tmp.fontSizeMax = 200f;

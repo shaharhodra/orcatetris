@@ -152,7 +152,11 @@ public class BlockArmadaTimer : MonoBehaviour
         {
             if (ThemeManager.instance != null)
                 ThemeManager.instance.AdvanceTheme();   // a new wave, a new sea
-            Banner("WAVE " + (clock.Wave + 1), new Color(0.75f, 0.93f, 1f));
+            ThemeData sea = ThemeManager.instance != null ? ThemeManager.instance.CurrentTheme : null;
+            if (BlockArmadaBigWords.Current != null)
+                BlockArmadaBigWords.Current.Wave(clock.Wave + 1, sea != null ? sea.themeName : null);
+            else
+                Banner("WAVE " + (clock.Wave + 1), new Color(0.75f, 0.93f, 1f));
             BlockArmadaSound.Play("wave");
         }
 

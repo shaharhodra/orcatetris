@@ -37,6 +37,9 @@ public class BlockArmadaDecor : ScriptableObject
     public Sprite buttonEndless;   // ui/buttons/button_endless
     public Sprite buttonStory;     // ui/buttons/button_story_mode_locked
 
+    [Header("Gems (board/gems, 16 frames of 90 ms each: red, cyan, yellow, purple, green, then waves 2 to 6)")]
+    public Sprite[] gemShine;
+
     [Header("Special tiles (board/special, 16 frames each)")]
     public Sprite[] specialBomb;     // special_powder_keg
     public Sprite[] specialAnchor;   // special_anchor
