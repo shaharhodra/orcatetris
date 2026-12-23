@@ -755,7 +755,8 @@ public class GridBoard : MonoBehaviour
                 Destroy(initialBlock.gameObject); // Destroy duplicate
         }
 
-        if (blockToAnimate != null)
+        bool taken = BlockArmadaClearFx.Current != null && BlockArmadaClearFx.Current.Take(blockToAnimate, new Vector2Int(x, y));
+        if (blockToAnimate != null && !taken)
             AnimateAndDestroyClearedBlock(blockToAnimate);
 
         // Destroy any orphaned blocks sitting at this cell position
@@ -919,7 +920,7 @@ public class GridBoard : MonoBehaviour
         for (int x = 0; x < width; x++)
             if (fullCols[x]) colsFull++;
 
-        return ClearMarked(shouldClear, rowsFull, colsFull, chainsHold: true);
+        return ClearMarked(shouldClear, rowsFull, colsFull, chainsHold: true, fullRows, fullCols);
     }
 
     /// <summary>
@@ -936,7 +937,8 @@ public class GridBoard : MonoBehaviour
     }
 
     // Clears the marked cells: the full lines, or the orca's cross, plus what specials reach.
-    private LineClearResult ClearMarked(bool[,] shouldClear, int rowsCleared, int colsCleared, bool chainsHold)
+    private LineClearResult ClearMarked(bool[,] shouldClear, int rowsCleared, int colsCleared, bool chainsHold,
+        bool[] fullRows = null, bool[] fullCols = null)
     {
         // Block Armada special tiles: anything they reach is cleared too. Only Classic deals
         // specials, so in Adventure nothing here changes.
@@ -960,6 +962,16 @@ public class GridBoard : MonoBehaviour
                     specials[x, y] = BlockArmadaSpecialBlock.Of(placedBlocks[x, y]);
             starsFired = BlockArmadaSpecialRules.Expand(specials, shouldClear, out hourglassesFired, out chestsFired, out lettersFired);
             powersFired = BlockArmadaEndRules.CountPowers(specials, shouldClear);
+        }
+
+        // Block Armada, Pirate mode: the cleared blocks burst one by one as a cannon ball passes
+        // (only the look: the cells are free at once). Planned here, before the specials go off,
+        // so their effects wait for their turn too.
+        BlockArmadaClearFx clearFx = BlockArmadaClearFx.Current;
+        if (clearFx != null) clearFx.Begin(shouldClear, fullRows, fullCols);
+
+        if (anySpecial)
+        {
             for (int x = 0; x < width; x++)
                 for (int y = 0; y < height; y++)
                     if (shouldClear[x, y] && specials[x, y] != BlockArmadaSpecial.None)
@@ -1026,6 +1038,7 @@ public class GridBoard : MonoBehaviour
                 DestroyCellContents(x, y);
             }
         }
+        if (clearFx != null) clearFx.End();
 
         int extraCells = anySpecial ? Mathf.Max(0, cleared - lineCells) : 0;
         return new LineClearResult(rowsCleared, colsCleared, cleared, clearedSymbols, clearedSymbolVisuals, extraCells, starsFired, hourglassesFired, chestsFired, lettersFired, powersFired);

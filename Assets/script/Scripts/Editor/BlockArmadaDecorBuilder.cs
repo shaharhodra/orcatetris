@@ -17,6 +17,13 @@ public static class BlockArmadaDecorBuilder
     private const string Ui = Png + "ui/";
     private const string Boards = "Assets/art/BlockArmada/png/board/boards/";
 
+    // In the order BlockArmadaDecor.gemShine keeps them.
+    private static readonly string[] Gems =
+    {
+        "gem_red", "gem_cyan", "gem_yellow", "gem_purple", "gem_green",
+        "gem_wave_theme_1", "gem_wave_theme_2", "gem_wave_theme_3", "gem_wave_theme_4", "gem_wave_theme_5"
+    };
+
     static BlockArmadaDecorBuilder()
     {
         EditorApplication.delayCall += Build;
@@ -69,6 +76,14 @@ public static class BlockArmadaDecorBuilder
         decor.titleArmada = LoadSprite(Png + "title/title_armada.png");
         decor.buttonEndless = LoadSprite(Ui + "buttons/button_endless.png");
         decor.buttonStory = LoadSprite(Ui + "buttons/button_story_mode_locked.png");
+
+        var gems = new System.Collections.Generic.List<Sprite>();
+        foreach (string gem in Gems)
+        {
+            Sprite[] frames = LoadFrames(Png + "board/gems/", gem, 16);
+            if (frames != null) gems.AddRange(frames);
+        }
+        if (gems.Count == Gems.Length * 16) decor.gemShine = gems.ToArray();
 
         string specials = Png + "board/special/";
         decor.specialBomb = LoadFrames(specials, "special_powder_keg", 16);

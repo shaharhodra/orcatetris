@@ -104,6 +104,7 @@ public class ThemeManager : MonoBehaviour
     // reached via full-clears during the previous run.
     private void HandleOnLevelRestartedEvent(LevelData levelData)
     {
+        boardClearedTween?.Kill();
         currentThemeIndex = -1;
         ApplyTheme(ActiveDefault, instant: true);
     }
@@ -142,8 +143,16 @@ public class ThemeManager : MonoBehaviour
         AnalyticsManager.instance?.SendEvent(
             AnalyticsManager.AnalyticsEvent.BoardCleared.ToString());
 
-        AdvanceTheme();
+        // In Pirate mode the last gems are still bursting: the new sea waits for them.
+        boardClearedTween?.Kill();
+        if (BlockArmadaClearFx.Current != null)
+            boardClearedTween = DOVirtual.DelayedCall(ClearSweepDelay, AdvanceTheme, ignoreTimeScale: false).SetLink(gameObject);
+        else
+            AdvanceTheme();
     }
+
+    private const float ClearSweepDelay = 0.77f;
+    private Tween boardClearedTween;
 
     /// <summary>Moves to the next theme in the list, wrapping around (a board clear, or a new Block Armada wave).</summary>
     public void AdvanceTheme()
@@ -190,6 +199,7 @@ public class ThemeManager : MonoBehaviour
 
     public void ResetToDefault()
     {
+        boardClearedTween?.Kill();
         currentThemeIndex = -1;
         ApplyTheme(ActiveDefault, instant: false);
     }

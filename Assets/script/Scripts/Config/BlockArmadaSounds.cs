@@ -38,6 +38,9 @@ public static class BlockArmadaSounds
     /// <summary>Every sound, by name, as in the HTML game.</summary>
     public static readonly Dictionary<string, Tone[]> All = new Dictionary<string, Tone[]>
     {
+        // Our ship's guns, clearing a line.
+        { "cannon", new[] { T(110, 40, .28f, Saw, .07f), T(70, 30, .32f, Sq, .05f, .02f) } },
+
         // Special tiles going off.
         { "bomb", new[] { T(140, 34, .5f, Saw, .18f), T(70, 28, .6f, Sin, .34f), T(2400, 300, .15f, Sq, .03f) } },
         { "anchorDrop", new[] { T(900, 140, .25f, Tri, .09f) } },

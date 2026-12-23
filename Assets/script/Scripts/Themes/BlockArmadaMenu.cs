@@ -62,6 +62,7 @@ public class BlockArmadaMenu : MonoBehaviour
 
         TMP_FontAsset font = classicVisual != null && classicVisual.GetComponentInChildren<TextMeshProUGUI>(true) != null
             ? classicVisual.GetComponentInChildren<TextMeshProUGUI>(true).font : null;
+        font = BlockArmadaPixelFont.Asset(font);
         classic = SkinButton(classicButton, classicVisual, decor.buttonBlue, "BA_Classic");
         Label(classic, "CLASSIC", font, decor.iconPlay);
         pirateMode = MakePirateButton(classicButton != null ? classicButton.parent : null, font);

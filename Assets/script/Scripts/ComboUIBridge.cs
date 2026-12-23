@@ -121,7 +121,8 @@ public class ComboUIBridge : MonoBehaviour
 
     private void ShowPopup(ComboEventArgs args)
     {
-        if (popupRoot == null)
+        // Pirate mode says it with Block Armada's own big words.
+        if (popupRoot == null || BlockArmadaBigWords.Current != null)
             return;
 
         comboNumberDisplay?.SetNumber(args.ComboCount);

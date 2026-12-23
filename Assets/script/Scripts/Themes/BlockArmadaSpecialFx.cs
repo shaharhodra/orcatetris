@@ -55,7 +55,15 @@ public class BlockArmadaSpecialFx : MonoBehaviour
         BlockArmadaSpecialBlock.Fired -= HandleFired;
     }
 
+    // A special goes off when the cannon ball reaches it.
     private void HandleFired(BlockArmadaSpecial type, Vector2Int at, Vector3 world)
+    {
+        float wait = BlockArmadaClearFx.Current != null ? BlockArmadaClearFx.Current.DelayFor(at) : 0f;
+        if (wait <= 0f) Play(type, at, world);
+        else DOVirtual.DelayedCall(wait, () => { if (this != null) Play(type, at, world); }, ignoreTimeScale: false).SetLink(gameObject);
+    }
+
+    private void Play(BlockArmadaSpecial type, Vector2Int at, Vector3 world)
     {
         if (board == null) return;
         world.z = board.transform.position.z;
