@@ -374,8 +374,7 @@ public class BlockArmadaOrca : MonoBehaviour
             BlockArmadaFxArt.Cross(g, at.x, at.y, board.Columns, board.Rows,
                 (c, r) => board.IsOccupied(new Vector2Int(c, board.Rows - 1 - r)), Stage.Now - aimedAt, Stage.Now);
         }
-        Vector2 text = Stage.FromHud(hint);
-        BlockArmadaPixelArt.Text(g, aimCell.HasValue ? "RELEASE TO PUNCH!" : "PICK A SPOT!", text.x, Mathf.Round(text.y) - 4f + Mathf.FloorToInt(Stage.Now / 300f) % 2,
+        BlockArmadaPixelArt.Text(g, aimCell.HasValue ? "RELEASE TO PUNCH!" : "PICK A SPOT!", 88f, -14f + Mathf.FloorToInt(Stage.Now / 300f) % 2,
             1, BlockArmadaPixelArt.Hex(0xffe98f), BlockArmadaPixelArt.Hex(0x12060a));
     }
 

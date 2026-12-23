@@ -20,6 +20,7 @@ public class BlockArmadaOrcaScene : MonoBehaviour, IBlockArmadaCanvas
     private Image shadow, orca, flash;
     private Action done;
     private Canvas canvas;
+    private GraphicRaycaster catcher;                    // takes the touches meant for what is under it
     private float played, height, slide;                 // played in ms
     private BlockArmadaPixelLayer paintOn;
     private Vector2 kick;
@@ -33,7 +34,7 @@ public class BlockArmadaOrcaScene : MonoBehaviour, IBlockArmadaCanvas
     public static GameObject Play(RectTransform root, Sprite orcaFront, Action done)
     {
         Prepare();
-        var go = new GameObject("BA_OrcaScene", typeof(RectTransform), typeof(Canvas), typeof(RectMask2D));
+        var go = new GameObject("BA_OrcaScene", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster), typeof(RectMask2D));
         var rt = (RectTransform)go.transform;
         rt.SetParent(root, false);
         rt.anchorMin = Vector2.zero;
@@ -43,6 +44,7 @@ public class BlockArmadaOrcaScene : MonoBehaviour, IBlockArmadaCanvas
         scene.done = done;
         // Over everything, also what is on other canvases, such as the home button.
         scene.canvas = go.GetComponent<Canvas>();
+        scene.catcher = go.GetComponent<GraphicRaycaster>();
         scene.canvas.overrideSorting = true;
         scene.canvas.sortingOrder = SortingOrder;
         scene.Build(root, orcaFront);
@@ -68,6 +70,11 @@ public class BlockArmadaOrcaScene : MonoBehaviour, IBlockArmadaCanvas
         orca = NewOrca(sprite, false);
         flash = NewOrca(sprite, true);
         front = BlockArmadaPixelLayer.Create(transform, "Letters", new Vector2(W, height));
+
+        var shield = new GameObject("Shield", typeof(RectTransform)).AddComponent<Image>();
+        shield.rectTransform.SetParent(transform, false);
+        shield.color = Color.clear;
+        SetRect(shield.rectTransform, 0f, 0f, W, height);
     }
 
     private Image NewOrca(Sprite sprite, bool silhouette)
@@ -84,7 +91,7 @@ public class BlockArmadaOrcaScene : MonoBehaviour, IBlockArmadaCanvas
     {
         // It waits, out of sight, while the pause screen or a popup is up.
         bool covered = BlockArmadaFx.PopupShowing() || BlockArmadaEndScreen.Showing || BlockArmadaTutorial.Showing;
-        canvas.enabled = !covered;
+        canvas.enabled = catcher.enabled = !covered;
         if (covered) return;
         played += Mathf.Min(Time.unscaledDeltaTime, .05f) * 1000f;
         float age = played;
