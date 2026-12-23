@@ -37,6 +37,16 @@ public class BlockArmadaPixelLayer : MaskableGraphic, IBlockArmadaCanvas
         return layer;
     }
 
+    /// <summary>Redraws apart from the rest of its canvas, for a layer that changes all the time.</summary>
+    public BlockArmadaPixelLayer OnItsOwn()
+    {
+        gameObject.AddComponent<Canvas>();
+        return this;
+    }
+
+    /// <summary>How many game pixels the layer is across.</summary>
+    public Vector2 GameSize { get => gameSize; set => gameSize = value; }
+
     public void Begin() => blocks.Clear();
 
     public void Fill(float x, float y, float w, float h, Color32 color)
@@ -98,7 +108,7 @@ public class BlockArmadaPixelLayer : MaskableGraphic, IBlockArmadaCanvas
     public void LieOverBoard(GridBoard board)
     {
         var root = rectTransform.parent as RectTransform;
-        Canvas on = canvas;
+        Canvas on = canvas != null ? canvas.rootCanvas : null;
         Camera cam = Camera.main;
         if (board == null || root == null || on == null || cam == null) return;
         Camera uiCam = on.renderMode == RenderMode.ScreenSpaceOverlay ? null : on.worldCamera;

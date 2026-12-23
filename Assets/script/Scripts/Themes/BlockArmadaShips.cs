@@ -15,8 +15,8 @@ public class BlockArmadaShips : MonoBehaviour
 {
     private const float BgW = 195f, BgH = 422f;
     private const float WaterLine = 117f;          // the ships are clipped here, as in Block Armada
-    // Game px kept free at the top of the screen for the HUD; the timer adds a time bar row under it.
-    private static float HudBottom => BlockArmadaFeatures.Timer ? 60f : 38f;
+    // Game px kept free at the top of the screen for the HUD (Pirate mode has no coins row under it).
+    private static float HudBottom => BlockArmadaFeatures.Timer ? 30f : 38f;
     private const float BoardFrameWorld = 0.12f;   // the board frame reaches this far above the top cells
 
     private static readonly Rect HeroRect = new Rect(7f, 32f, 78f, 87f);
@@ -132,17 +132,22 @@ public class BlockArmadaShips : MonoBehaviour
         background.offsetMin = background.offsetMax = Vector2.zero;
 
         float bgScale = 1f + raise;                          // background height in screen heights
-        float roomForShip = (float.IsNaN(boardTop) ? w : boardTop) - HudBottom / BgH;
+        float roomForShip = (float.IsNaN(boardTop) ? w : boardTop) - HudFraction();
         shipScale = Mathf.Clamp(roomForShip / (HeroRect.height / BgH * bgScale), 0.55f, 1f);
     }
 
-    // The top edge of the board, as a fraction of the screen height measured
+    // The bottom of the HUD as a fraction of the screen's height from the top; it is larger on wide screens.
+    private static float HudFraction() =>
+        1f - BlockArmadaLayout.GameToScreen(new Rect(0f, 0f, BgW, HudBottom)).yMin / Mathf.Max(1, Screen.height);
+
+    // The waterline: the top edge of the board (Pirate mode: a little above it, over the time bar), as a fraction of the screen height measured
     // from the top; NaN if it cannot be found.
     private float BoardTopFromScreenTop()
     {
         Camera cam = Camera.main;
         if (board == null || cam == null) return float.NaN;
-        float topY = board.transform.position.y + board.height * board.cellSize * 0.5f + BoardFrameWorld;
+        float topY = board.transform.position.y + board.height * board.cellSize * 0.5f + BoardFrameWorld
+                     + BlockArmadaLayout.WaterAboveBoard * board.cellSize / 22f;
         Vector3 v = cam.WorldToViewportPoint(new Vector3(board.transform.position.x, topY, 0f));
         return 1f - v.y;
     }
@@ -252,9 +257,7 @@ public class BlockArmadaShips : MonoBehaviour
         {
             // Over the pirates' mast, but never up under the HUD.
             float pirateTop = pirateAt.yMax + pirateDy - pirateAt.height * shipScale;
-            Rect hudRow = BlockArmadaLayout.GameToScreen(new Rect(0f, 0f, BgW, HudBottom));
-            float hudFraction = 1f - hudRow.yMin / Mathf.Max(1, Screen.height);     // the HUD is larger on wide screens
-            float hud = (hudFraction + bgRaise) / (1f + bgRaise) * BgH;
+            float hud = (HudFraction() + bgRaise) / (1f + bgRaise) * BgH;
             BlockArmadaPixelArt.WarningMark(front, Mathf.Round(pirateAt.x + 35f * shipScale), Mathf.Round(Mathf.Max(hud + 2f, pirateTop - 5f)));
         }
         front.End();

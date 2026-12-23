@@ -56,6 +56,7 @@ public class ThemeManager : MonoBehaviour
 
     private void Awake()
     {
+        DOTween.SetTweensCapacity(500, 312);      // a wave's sweep starts a sequence for every cell and block
         if (instance == null)
             instance = this;
         else
@@ -211,6 +212,10 @@ public class ThemeManager : MonoBehaviour
         if (theme == null)
             return;
 
+        // In Pirate mode the new sea runs across the board from its top left corner.
+        bool sweep = !instant && currentTheme != null && currentTheme != theme && BlockArmadaFeatures.InPirate && gridBoard != null;
+        sweepStart = sweep ? Time.time : float.NegativeInfinity;
+
         currentTheme = theme;
         float duration = instant ? 0f : theme.transitionDuration;
 
@@ -252,25 +257,24 @@ public class ThemeManager : MonoBehaviour
                 transitionSequence.Join(backgroundImage.DOColor(theme.backgroundTint, duration));
         }
 
-        ApplyBoardFrame(theme);
+        if (sweep)
+            AfterSweep(SweepSeconds * 0.5f, theme, () => ApplyBoardFrame(theme));
+        else
+            ApplyBoardFrame(theme);
 
         // Grid cells — apply sprite and/or color
         if (gridBoard != null)
         {
             var gridCells = gridBoard.GetComponentsInChildren<GridCell>();
-            foreach (var cell in gridCells)
+            foreach (var gridCell in gridCells)
             {
-                // Check if cell is occupied
-                bool isOccupied = gridBoard.IsOccupied(cell.gridPos);
-                Color targetColor = isOccupied ? theme.gridCellOccupiedColor : theme.gridCellEmptyColor;
-                
-                if (theme.gridCellSprite != null)
-                    cell.ApplyTheme(theme.gridCellSprite, targetColor);
-                else
-                    cell.ApplyThemeColor(targetColor);
-
-                if (theme.previewClearParticlePrefab != null)
-                    cell.SetPreviewClearParticlePrefab(theme.previewClearParticlePrefab);
+                GridCell cell = gridCell;
+                if (sweep)
+                {
+                    AfterSweep(SweepDelay(cell.gridPos), theme, () => { if (cell != null) ApplyToCell(cell, theme); });
+                    continue;
+                }
+                ApplyToCell(cell, theme);
             }
         }
 
@@ -289,6 +293,51 @@ public class ThemeManager : MonoBehaviour
 
         ApplyGridGlowParticle(theme);
     }
+
+    private void ApplyToCell(GridCell cell, ThemeData theme)
+    {
+        // Check if cell is occupied
+        Color targetColor = gridBoard.IsOccupied(cell.gridPos) ? theme.gridCellOccupiedColor : theme.gridCellEmptyColor;
+
+        if (theme.gridCellSprite != null)
+            cell.ApplyTheme(theme.gridCellSprite, targetColor);
+        else
+            cell.ApplyThemeColor(targetColor);
+
+        if (theme.previewClearParticlePrefab != null)
+            cell.SetPreviewClearParticlePrefab(theme.previewClearParticlePrefab);
+    }
+
+    // ---- the sweep: a new theme crossing the board corner to corner (Pirate mode) ----
+
+    private const float SweepSeconds = 0.7f;
+    private float sweepStart = float.NegativeInfinity;
+
+    /// <summary>
+    /// How far the sweep has come, counted in diagonals from the top left cell (0) to the bottom
+    /// right one; negative when no sweep is running.
+    /// </summary>
+    public float SweepFront
+    {
+        get
+        {
+            float age = Time.time - sweepStart;
+            return gridBoard == null || age < 0f || age >= SweepSeconds ? -1f : Mathf.Max(0f, age / SweepSeconds * Diagonals - 0.5f);
+        }
+    }
+
+    private int Diagonals => gridBoard.Columns + gridBoard.Rows + 1;
+
+    // Seconds until the sweep reaches a cell.
+    private float SweepDelay(Vector2Int cell) =>
+        Mathf.Max(0f, (cell.x + gridBoard.Rows - 1 - cell.y + 0.5f) / Diagonals * SweepSeconds - (Time.time - sweepStart));
+
+    /// <summary>Seconds until the running sweep reaches this place on the board; 0 when none is running.</summary>
+    public float SweepDelayAt(Vector3 world) => SweepFront < 0f ? 0f : SweepDelay(gridBoard.WorldToGrid(world));
+
+    // Runs an action later, unless the theme has changed again by then.
+    private void AfterSweep(float seconds, ThemeData theme, System.Action action) =>
+        DOVirtual.DelayedCall(seconds, () => { if (currentTheme == theme) action(); }, ignoreTimeScale: false).SetLink(gameObject);
 
     // Swaps the grid-glow particle instance to match the active theme, ready to be
     // burst-played by PlayGridGlowBurst() — it no longer plays continuously.

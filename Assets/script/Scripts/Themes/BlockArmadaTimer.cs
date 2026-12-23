@@ -1,17 +1,15 @@
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 // Block Armada's clock in Classic: it runs down from 60 s,
 // faster every 30 s wave, clears give time back, and at 0 the game ends. Built by
-// BlockArmadaHud, which places the clock box and the time bar.
+// BlockArmadaHud, which places the clock box; BlockArmadaTimeBar draws the time bar.
 public class BlockArmadaTimer : MonoBehaviour
 {
     private readonly BlockArmadaClock clock = new BlockArmadaClock();
 
     private TextMeshProUGUI clockText;
-    private Image barFill;
     private RectTransform canvasRoot;
     private TMP_FontAsset font;
 
@@ -23,10 +21,7 @@ public class BlockArmadaTimer : MonoBehaviour
     private bool over;
     private int shownSeconds = -1;
 
-    // The bar's fill image is the full green bar; this is the part that is the track.
-    private const float BarImageWidth = 373f, TrackLeft = 6f, TrackRight = 320f;
-    private static readonly Color Green = Color.white;
-    private static readonly Color Warning = new Color(1f, 0.85f, 0.35f, 1f);
+    private static readonly Color32 Gold = new Color32(255, 233, 143, 255);
     private static readonly Color Danger = new Color(1f, 0.4f, 0.4f, 1f);
 
     /// <summary>The clock of the game being played, if the timer is on.</summary>
@@ -34,18 +29,17 @@ public class BlockArmadaTimer : MonoBehaviour
     public BlockArmadaClock Clock => clock;
     /// <summary>The clock is running: not out of time and no popup up.</summary>
     public bool Running => !over && !Paused();
+    /// <summary>The time ran out.</summary>
+    public bool Over => over;
 
-    /// <summary>Takes time off (a shark bite), shaking the bar red.</summary>
+    /// <summary>Takes time off (a shark bite), lighting the bar red.</summary>
     public void TakeTime(float seconds)
     {
         if (over) return;
         clock.Take(seconds);
         ShowClock();
-        if (barFill != null)
-        {
-            barFill.transform.DOKill(true);
-            barFill.transform.DOShakePosition(0.35f, 8f, 20);
-        }
+        if (BlockArmadaTimeBar.Current != null) BlockArmadaTimeBar.Current.Flash(new Color32(255, 90, 90, 255));
+        if (BlockArmadaScreenShow.Current != null) BlockArmadaScreenShow.Current.Flash(new Color32(255, 42, 58, 255), 0.35f, 260f);
         Banner("-" + (int)seconds + "s", new Color(1f, 0.42f, 0.42f));
     }
 
@@ -55,6 +49,11 @@ public class BlockArmadaTimer : MonoBehaviour
         if (over) return;
         clock.Add(BlockArmadaClock.Total);
         ShowClock();
+        if (BlockArmadaTimeBar.Current != null)
+        {
+            BlockArmadaTimeBar.Current.Flash(Gold);
+            BlockArmadaTimeBar.Current.KickHat();
+        }
         Banner("FULL TIME!", new Color(0.55f, 1f, 0.69f));
         BlockArmadaSound.Play("fullTime");
     }
@@ -64,10 +63,9 @@ public class BlockArmadaTimer : MonoBehaviour
 
     private void Awake() => Current = this;
 
-    public void Init(TextMeshProUGUI clockText, Image barFill, RectTransform canvasRoot, TMP_FontAsset font)
+    public void Init(TextMeshProUGUI clockText, RectTransform canvasRoot, TMP_FontAsset font)
     {
         this.clockText = clockText;
-        this.barFill = barFill;
         this.canvasRoot = canvasRoot;
         this.font = font;
         ShowClock();
@@ -98,11 +96,9 @@ public class BlockArmadaTimer : MonoBehaviour
         if (bonus <= 0f || over) return;
         clock.Add(bonus);
         ShowClock();
-        if (barFill != null)
-        {
-            barFill.transform.DOKill(true);
-            barFill.transform.DOPunchScale(new Vector3(0.04f, 0.2f, 0f), 0.25f, 6, 0.5f);
-        }
+        if (BlockArmadaTimeBar.Current != null)
+            BlockArmadaTimeBar.Current.Flash(boardCleared || result.HourglassesFired > 0 ? Gold : new Color32(255, 255, 255, 255),
+                BlockArmadaClearRules.FirstPopMs + 120f);
         if (result.HourglassesFired > 0) Banner("+" + (int)bonus + "s", new Color(1f, 0.91f, 0.56f));
     }
 
@@ -138,14 +134,6 @@ public class BlockArmadaTimer : MonoBehaviour
 
     private void Update()
     {
-        // The bar sits in the HUD row the popups use for their own numbers, so it steps aside for them.
-        if (barFill != null)
-        {
-            bool show = !PopupShowing();
-            GameObject bar = barFill.transform.parent.gameObject;
-            if (bar.activeSelf != show) bar.SetActive(show);
-        }
-
         if (over || Paused()) return;
 
         if (clock.Tick(Time.deltaTime))
@@ -157,6 +145,7 @@ public class BlockArmadaTimer : MonoBehaviour
                 BlockArmadaBigWords.Current.Wave(clock.Wave + 1, sea != null ? sea.themeName : null);
             else
                 Banner("WAVE " + (clock.Wave + 1), new Color(0.75f, 0.93f, 1f));
+            if (BlockArmadaScreenShow.Current != null) BlockArmadaScreenShow.Current.Flash(new Color32(255, 255, 255, 255), 0.3f, 220f);
             BlockArmadaSound.Play("wave");
         }
 
@@ -176,7 +165,7 @@ public class BlockArmadaTimer : MonoBehaviour
     private void ShowClock()
     {
         int s = Mathf.CeilToInt(clock.Left);
-        bool danger = clock.Fraction <= 0.25f;
+        bool danger = clock.Fraction <= BlockArmadaClock.DangerFraction;
         if (clockText != null && s != shownSeconds)
         {
             shownSeconds = s;
@@ -190,62 +179,6 @@ public class BlockArmadaTimer : MonoBehaviour
         }
         if (clockText != null)
             clockText.color = danger && Mathf.FloorToInt(Time.time * 4f) % 2 == 0 ? Danger : Color.white;
-
-        if (barFill != null)
-        {
-            float left = TrackRight - (TrackRight - TrackLeft) * Mathf.Clamp01(clock.Fraction);
-            barFill.fillAmount = 1f - left / BarImageWidth;
-            barFill.color = danger ? Danger : clock.Fraction <= 0.5f ? Warning : Green;
-        }
-    }
-
-    // ---- the pirate hat in the porthole ----
-    // When a quarter of the time is left, the porthole's glass turns red and the hat's eyes light
-    // up, blinking, while the hat shakes, as in Block Armada. Placed over the bar art: the porthole
-    // sits at (348, 23) of the 373 x 46 bar image, the hat (37 x 23) just above its centre.
-    private Image hatGlass, hatPlain, hatLit;
-
-    private void BuildHat()
-    {
-        if (barFill == null || hatGlass != null) return;
-        BlockArmadaDecor decor = BlockArmadaDecor.Load();
-        if (decor == null || decor.pirateHatDanger == null) return;
-        hatGlass = BarChild("BA_PortholeGlass", BlockArmadaSpecialFx.DiscSprite, 348f, 23f, 30f, 30f);
-        hatGlass.color = new Color(0.88f, 0.21f, 0.29f, 0.8f);
-        hatPlain = BarChild("BA_Hat", decor.pirateHat, 347.5f, 21.5f, 37f, 23f);
-        hatLit = BarChild("BA_HatDanger", decor.pirateHatDanger, 347.5f, 21.5f, 37f, 23f);
-    }
-
-    private Image BarChild(string name, Sprite sprite, float cx, float cy, float w, float h)
-    {
-        var go = new GameObject(name, typeof(RectTransform));
-        var rt = (RectTransform)go.transform;
-        rt.SetParent(barFill.transform, false);
-        rt.anchorMin = new Vector2((cx - w * 0.5f) / BarImageWidth, 1f - (cy + h * 0.5f) / 46f);
-        rt.anchorMax = new Vector2((cx + w * 0.5f) / BarImageWidth, 1f - (cy - h * 0.5f) / 46f);
-        rt.offsetMin = rt.offsetMax = Vector2.zero;
-        var img = go.AddComponent<Image>();
-        img.sprite = sprite;
-        img.raycastTarget = false;
-        img.enabled = false;
-        return img;
-    }
-
-    private void LateUpdate()
-    {
-        if (clock == null) return;
-        BuildHat();
-        if (hatLit == null) return;
-        bool danger = clock.Fraction <= 0.25f && !over;
-        bool blink = Mathf.FloorToInt(Time.unscaledTime * 4f) % 2 == 0;
-        hatGlass.enabled = danger;
-        hatLit.enabled = danger && blink;
-        if (hatPlain != null) hatPlain.enabled = danger && !blink;
-        // It shakes a pixel side to side (one bar-image pixel is half a game pixel).
-        float px = ((RectTransform)barFill.transform).rect.width / BarImageWidth;
-        Vector2 jiggle = new Vector2(danger && Mathf.FloorToInt(Time.unscaledTime * 12f) % 2 == 0 ? px : 0f, 0f);
-        hatLit.rectTransform.anchoredPosition = jiggle;
-        if (hatPlain != null) hatPlain.rectTransform.anchoredPosition = jiggle;
     }
 
     // A big word over the board that pops in and fades away.

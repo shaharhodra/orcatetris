@@ -79,6 +79,12 @@ public class BlockArmadaClearFx : MonoBehaviour
 
     // ---- taking over a clear from the board ----
 
+    public struct ClearedGem { public int column, row; public float popsIn; }
+
+    /// <summary>The gems of the last clear and when each pops, in ms from the clear; row 0 is the top.</summary>
+    public IReadOnlyList<ClearedGem> LastGems => lastGems;
+    private readonly List<ClearedGem> lastGems = new List<ClearedGem>();
+
     /// <summary>The middle of the last clear's lines, in game pixels from the board's top left.</summary>
     public Vector2 Centre { get; private set; } = new Vector2(88f, 88f);
 
@@ -108,6 +114,10 @@ public class BlockArmadaClearFx : MonoBehaviour
         for (int y = 0; y < h; y++) planRows[h - 1 - y] = fullRows != null && fullRows[y];
         plan = BlockArmadaClearRules.PopTimes(planRows, planColumns, cleared);
         planStart = now;
+        lastGems.Clear();
+        for (int x = 0; x < w; x++)
+            for (int y = 0; y < h; y++)
+                if (plan[x, y] >= 0f) lastGems.Add(new ClearedGem { column = x, row = y, popsIn = plan[x, y] });
 
         Centre = new Vector2(Middle(planColumns), Middle(planRows));
 

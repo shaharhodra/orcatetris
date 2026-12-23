@@ -91,7 +91,7 @@ public class BlockArmadaPoints : MonoBehaviour
         if (seconds > 0)
             popups.Add(new Popup
             {
-                text = "+" + seconds + "s", at = new Vector2(138f, -12f), rise = 5f, start = first + 120f, life = 900f, size = 1,
+                text = "+" + seconds + "s", at = new Vector2(138f, -33f), rise = 5f, start = first + 120f, life = 900f, size = 1,
                 color = BlockArmadaPixelArt.Hex(0x8dffb0), outline = BlockArmadaPixelArt.Hex(0x0b4a2c)
             });
     }

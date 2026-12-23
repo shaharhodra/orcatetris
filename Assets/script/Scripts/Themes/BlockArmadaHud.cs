@@ -65,13 +65,17 @@ public class BlockArmadaHud : MonoBehaviour
         // The shine that rolls over the gems on the board.
         gameObject.AddComponent<BlockArmadaGemShine>();
 
-        // Lines cleared by cannon shots, the points over the board and the big words (Pirate mode).
+        // Pirate mode's effects: cannon shots along the cleared lines, points, big words, and the
+        // lights on the screen, the board and the tray.
         if (BlockArmadaFeatures.InPirate && r.scoreText != null)
         {
             RectTransform root = CanvasRoot(r.scoreText.transform);
             gameObject.AddComponent<BlockArmadaClearFx>().Init(root);
             gameObject.AddComponent<BlockArmadaPoints>().Init(root, r.scoreText.rectTransform);
             gameObject.AddComponent<BlockArmadaBigWords>().Init(root);
+            gameObject.AddComponent<BlockArmadaScreenShow>().Init(root);
+            gameObject.AddComponent<BlockArmadaBoardShow>();
+            gameObject.AddComponent<BlockArmadaTrayShow>();
         }
 
         // Home: the back button wears the home square; its arrow is hidden.
@@ -94,12 +98,15 @@ public class BlockArmadaHud : MonoBehaviour
         {
             RectTransform box = MakeBox(CanvasRoot(r.scoreText.transform), "BA_ScoreBox", decor.hudBox, ScoreRect,
                                         r.scoreText.transform.parent);
-            MakeIcon(box, "Star", decor.starIcon, new Rect(4f, 6f, 13.5f, 12f), ScoreRect);
+            RectTransform star = MakeIcon(box, "Star", decor.starIcon, new Rect(4f, 6f, 13.5f, 12f), ScoreRect);
             FitText(r.scoreText, box, 19f, 4f, Color.white);
+            // Pirate mode: stars from the cleared gems fly there, and the number runs.
+            if (BlockArmadaFeatures.InPirate)
+                gameObject.AddComponent<BlockArmadaScoreStars>().Init(CanvasRoot(box), r.scoreText, star);
         }
 
         // Timer on (Classic): the clock takes the best box's place, as in Block Armada's top bar,
-        // and the time bar takes the coins row. The best score is still kept, just not shown.
+        // and the time bar goes on the board's top edge. The best score is still kept, just not shown.
         bool timed = BlockArmadaFeatures.Timer && r.bestText != null;
         if (timed)
         {
@@ -186,9 +193,9 @@ public class BlockArmadaHud : MonoBehaviour
         Layout();
     }
 
-    private static readonly Rect OrcaPlaqueRect = new Rect(64f, 64f, 67f, 18f);
-    private static readonly Rect OrcaButtonRect = new Rect(57.5f, 62f, 80f, 26f);
-    private static readonly Rect OrcaHintRect = new Rect(30f, 89f, 135f, 10f);
+    private static readonly Rect OrcaPlaqueRect = new Rect(80f, 30f, 67f, 18f);
+    private static readonly Rect OrcaButtonRect = new Rect(36f, 32f, 80f, 26f);     // beside the home button
+    private static readonly Rect OrcaHintRect = new Rect(30f, 60f, 135f, 10f);
 
     private void BuildOrca(Refs r, BlockArmadaDecor decor)
     {
@@ -201,8 +208,6 @@ public class BlockArmadaHud : MonoBehaviour
         Track(hintRt, OrcaHintRect);
         gameObject.AddComponent<BlockArmadaOrca>().Init(root, plaque, button, hintRt, r.scoreText.font);
     }
-
-    private static readonly Rect TimeBarRect = new Rect(5.5f, 35f, 184f, 23f);   // 368 x 46 png px
 
     private void BuildTimer(Refs r, BlockArmadaDecor decor)
     {
@@ -217,26 +222,10 @@ public class BlockArmadaHud : MonoBehaviour
         FitText(clockText, box, 17f, 5f, Color.white);
         r.bestText.gameObject.SetActive(false);
 
-        // The time bar: the empty bar, and the full bar over it, cut from the left as time runs out.
-        Image fill = null;
-        if (decor.timeBarEmpty != null && decor.timeBarFull != null)
-        {
-            RectTransform bar = MakeBox(root, "BA_TimeBar", decor.timeBarEmpty, TimeBarRect, null);
-            var go = new GameObject("Fill", typeof(RectTransform), typeof(Image));
-            var rt = (RectTransform)go.transform;
-            rt.SetParent(bar, false);
-            rt.anchorMin = Vector2.zero;
-            rt.anchorMax = new Vector2(373f / 368f, 1f);   // the full bar is 5 px wider than the empty one
-            rt.offsetMin = rt.offsetMax = Vector2.zero;
-            fill = go.GetComponent<Image>();
-            fill.sprite = decor.timeBarFull;
-            fill.raycastTarget = false;
-            fill.type = Image.Type.Filled;
-            fill.fillMethod = Image.FillMethod.Horizontal;
-            fill.fillOrigin = (int)Image.OriginHorizontal.Right;
-        }
+        // The time bar lies on the board's top edge.
+        gameObject.AddComponent<BlockArmadaTimeBar>().Init(root, decor.pirateHat, decor.pirateHatDanger);
 
-        gameObject.AddComponent<BlockArmadaTimer>().Init(clockText, fill, root, r.bestText.font);
+        gameObject.AddComponent<BlockArmadaTimer>().Init(clockText, root, r.bestText.font);
     }
 
     // Adventure's goal counters: each one in a box (icon left, count right).
@@ -380,9 +369,9 @@ public class BlockArmadaHud : MonoBehaviour
     }
 
     // An icon inside a box, its rect given in game px relative to the box.
-    private static void MakeIcon(RectTransform box, string iconName, Sprite sprite, Rect r, Rect boxRect)
+    private static RectTransform MakeIcon(RectTransform box, string iconName, Sprite sprite, Rect r, Rect boxRect)
     {
-        if (sprite == null) return;
+        if (sprite == null) return null;
         var go = new GameObject(iconName, typeof(RectTransform), typeof(Image));
         var rt = (RectTransform)go.transform;
         rt.SetParent(box, false);
@@ -393,6 +382,7 @@ public class BlockArmadaHud : MonoBehaviour
         img.sprite = sprite;
         img.raycastTarget = false;
         img.preserveAspect = true;
+        return rt;
     }
 
     // Moves a text into a box, filling it between the given left and right

@@ -9,6 +9,8 @@ public class ScoreManager : Singleton<ScoreManager>
     public LevelData CurentLevelData => AppManager.instance.CurrentLevelData;
 
     public int Score { get; private set; }
+    /// <summary>What the score will be once it has finished counting up.</summary>
+    public int FinalScore => Mathf.Max(targetScore, Score);
     public int MaxScore { get; private set; }
 
     public const string HIGH_SCORE = "high_score";

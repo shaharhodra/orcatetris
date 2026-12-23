@@ -1050,6 +1050,9 @@ public class ShapeTrayManager : MonoBehaviour
         return false;
     }
 
+    /// <summary>The piece has a place on the board.</summary>
+    public bool HasPlace(Shape shape) => board == null || placer == null || HasAnyMoveForShape(shape);
+
     public IEnumerable<Shape> GetAvailableShapes()
     {
         return activeShapes.Where(shape => shape != null);
