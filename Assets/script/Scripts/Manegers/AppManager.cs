@@ -203,7 +203,7 @@ public class AppManager : Singleton<AppManager>
     {
         SetGameModeAdventure();
        // Debug.Log($"AppManager -> StartAdventureGameFromLobby called. CurrentGameMode={CurrentGameMode}, loading scene buildIndex={classicGameSceneBuildIndex}");
-        SceneManager.LoadScene(classicGameSceneBuildIndex);
+        BlockArmadaWipe.Load(classicGameSceneBuildIndex);
     }
 
     public void ReloadCurrentScene()

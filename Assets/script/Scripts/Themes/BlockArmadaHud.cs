@@ -67,6 +67,7 @@ public class BlockArmadaHud : MonoBehaviour
 
         // Pirate mode's effects: cannon shots along the cleared lines, points, big words, and the
         // lights on the screen, the board and the tray.
+        if (BlockArmadaFeatures.InPirate) BlockArmadaLayout.ShowTrueColors(Camera.main);
         if (BlockArmadaFeatures.InPirate && r.scoreText != null)
         {
             RectTransform root = CanvasRoot(r.scoreText.transform);

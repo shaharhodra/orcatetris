@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 // Places UI in Block Armada's own pixel grid: the screen is 195x422 game
 // pixels. The grid is fitted to cover the real screen (cropping evenly where
@@ -94,6 +95,15 @@ public static class BlockArmadaLayout
         img.sprite = sprite;
         img.raycastTarget = raycast;
         return img;
+    }
+
+    /// <summary>
+    /// The art in its own colours: without the glow the camera adds, which makes the pixel art pale
+    /// and its dark outlines grey.
+    /// </summary>
+    public static void ShowTrueColors(Camera cam)
+    {
+        if (cam != null) cam.GetUniversalAdditionalCameraData().renderPostProcessing = false;
     }
 
     public static Sprite Frame(Sprite[] frames, float time, float frameTime, int offset = 0)

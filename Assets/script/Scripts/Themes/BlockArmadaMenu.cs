@@ -33,6 +33,7 @@ public class BlockArmadaMenu : MonoBehaviour
 
     private BlockArmadaDecor decor;
     private static readonly Rect FullRect = new Rect(0f, 0f, BlockArmadaLayout.W, BlockArmadaLayout.H);
+    private static readonly Rect BadgeRect = new Rect(4f, 4f, 70f, 13f);
     private const int LetterCell = 4;                        // half game px to a cell of a title letter
     private const float WaterEveryMs = 33f;
 
@@ -52,13 +53,48 @@ public class BlockArmadaMenu : MonoBehaviour
     private Vector2Int laidOutFor;
     private int framesSinceBuild;
 
+    private static BlockArmadaMenu current;
+
+    /// <summary>Puts the account badge in the corner over the title, below a phone's notch.</summary>
+    public static void PlaceBadge(RectTransform badge)
+    {
+        if (current == null || badge == null) return;
+        Rect at = BlockArmadaLayout.GameToScreen(BadgeRect);
+        at.y = Mathf.Min(at.y, Screen.safeArea.yMax - at.height);
+        at.x = Mathf.Max(at.x, 8f);
+        BlockArmadaLayout.PlaceOnScreen(badge, at);
+    }
+
+    private void OnDestroy()
+    {
+        if (current == this) current = null;
+    }
+
+    // The buttons were on a canvas over everything, also over the popups, and took their touches.
+    // On the camera's canvases they go under the popups.
+    private static void PutUnderPopups(RectTransform button, Canvas background)
+    {
+        Canvas canvas = button != null ? button.GetComponentInParent<Canvas>() : null;
+        Canvas on = canvas != null ? canvas.rootCanvas : null;
+        if (on == null || background == null || on.renderMode != RenderMode.ScreenSpaceOverlay) return;
+        on.renderMode = RenderMode.ScreenSpaceCamera;
+        on.worldCamera = background.worldCamera;
+        on.planeDistance = background.planeDistance;
+        on.sortingOrder = background.sortingOrder + 1;
+    }
+
     private void Start()
     {
         if (!useBlockArmada) return;
         decor = BlockArmadaDecor.Load();
         if (decor == null || backgroundImage == null) return;
 
+        current = this;
         Transform bgCanvas = backgroundImage.transform.parent;
+        Canvas behind = backgroundImage.canvas != null ? backgroundImage.canvas.rootCanvas : null;
+        BlockArmadaLayout.ShowTrueColors(behind != null ? behind.worldCamera : null);
+        PutUnderPopups(classicButton, behind);
+        PutUnderPopups(adventureButton, behind);
 
         backgroundImage.sprite = decor.homeBackground;
         backgroundImage.color = Color.white;

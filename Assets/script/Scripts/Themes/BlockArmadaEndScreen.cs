@@ -307,18 +307,18 @@ public class BlockArmadaEndScreen : MonoBehaviour
         BuildTitle(panel, "PAUSED", 83f);
 
         // The score so far.
-        Image card = Picture(panel, "ScoreCard", decor != null ? decor.cardScore : null, 0f, 50f, 111f, 22f);
+        Image card = Picture(panel, "ScoreCard", decor != null ? decor.cardScore : null, 0f, 42f, 111f, 22f);
         Picture((RectTransform)card.transform, "Star", decor != null ? decor.starIcon : null, -40f, 0f, 15f, 15f).preserveAspect = true;
         int score = ScoreManager.instance != null ? ScoreManager.instance.Score : 0;
         Text((RectTransform)card.transform, "Score", score.ToString("N0"), 8f, 0f, 80f, 15f, Color.white);
 
-        ButtonArt(panel, "Resume", decor != null ? decor.buttonResume : null, 0f, 17f, 115f, 31f, Close, 80f);
-        ButtonArt(panel, "Restart", decor != null ? decor.buttonRestart : null, -14f, -17f, 87f, 29f, () =>
+        ButtonArt(panel, "Resume", decor != null ? decor.buttonResume : null, 0f, 14f, 115f, 31f, Close, 80f);
+        ButtonArt(panel, "Restart", decor != null ? decor.buttonRestart : null, -14f, -18f, 87f, 29f, () =>
         {
             Close();
             GameManager.instance?.InvokeOnLevelRestartedEvent();
         }, 150f);
-        ButtonArt(panel, "Home", decor != null ? decor.homeButton : null, 44f, -17f, 26f, 29f, GoHome, 190f);
+        ButtonArt(panel, "Home", decor != null ? decor.homeButton : null, 44f, -18f, 26f, 29f, GoHome, 190f);
 
         // Music and vibration, which the old settings panel had.
         Toggle(panel, decor, -30f, "MUSIC", () => SettingsManager.instance != null && SettingsManager.instance.MusicEnabled,
