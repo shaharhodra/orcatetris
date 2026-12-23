@@ -61,6 +61,9 @@ public class BlockArmadaBigWords : MonoBehaviour
 
     // ---- what is said ----
 
+    /// <summary>The middle of a move's word, for a clear whose middle is this far down the board.</summary>
+    public static float WordY(float clearCentre) => Mathf.Clamp(clearCentre - 28f, 30f, 150f);
+
     private void HandleLinesCleared(LineClearResult result)
     {
         float first = BlockArmadaClearRules.FirstPopMs;
@@ -80,7 +83,7 @@ public class BlockArmadaBigWords : MonoBehaviour
         BlockArmadaWordRules.ForMove(result.LinesCleared, streak, out string text, out string sub);
         if (text == null) return;
         float centre = BlockArmadaClearFx.Current != null ? BlockArmadaClearFx.Current.Centre.y : 102f;
-        var word = new Word { text = text, sub = sub, y = Mathf.Clamp(centre - 28f, 30f, 150f), at = now + first + WordDelay };
+        var word = new Word { text = text, sub = sub, y = WordY(centre), at = now + first + WordDelay };
         if (streak >= 2)
         {
             word.duration = 1100f;

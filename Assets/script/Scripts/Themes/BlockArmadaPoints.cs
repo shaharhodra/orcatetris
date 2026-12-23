@@ -73,10 +73,16 @@ public class BlockArmadaPoints : MonoBehaviour
         float first = now + BlockArmadaClearRules.FirstPopMs;
         int points = ScoreManager.instance != null ? ScoreManager.instance.BlockArmadaRules.LastClearPoints : 0;
         Vector2 centre = BlockArmadaClearFx.Current != null ? BlockArmadaClearFx.Current.Centre : new Vector2(88f, 88f);
+        // The points rise from the lines; when a big word comes there, they go right under it instead.
+        int streak = ScoreManager.instance != null ? ScoreManager.instance.BlockArmadaRules.Streak : 1;
+        BlockArmadaWordRules.ForMove(result.LinesCleared, streak, out string word, out _);
+        bool underWord = word != null;
         if (points > 0)
             popups.Add(new Popup
             {
-                text = "+" + points, at = centre + new Vector2(0f, -7f), rise = 16f, start = first + 100f, life = 1000f, size = 2,
+                text = "+" + points, rise = underWord ? 4f : 16f,
+                at = underWord ? new Vector2(88f, BlockArmadaBigWords.WordY(centre.y) + 32f) : centre + new Vector2(0f, -7f),
+                start = first + 100f, life = 1000f, size = 2,
                 color = BlockArmadaPixelArt.Hex(0xffe98f), outline = BlockArmadaPixelArt.Hex(0x4a2a08)
             });
         int seconds = Mathf.RoundToInt(BlockArmadaClock.BonusFor(result.LinesCleared, false, 0));
