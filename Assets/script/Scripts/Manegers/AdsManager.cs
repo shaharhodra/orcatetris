@@ -92,6 +92,11 @@ public class AdsManager : Singleton<AdsManager>
 	public void Init()
 	{
 		Debug.Log("AdsManager Init");
+
+		// AdMob has no Web version. With nothing loaded, every Show call takes its "not ready" path.
+		if (Application.platform == RuntimePlatform.WebGLPlayer)
+			return;
+
 		MobileAds.Initialize((InitializationStatus initstatus) =>
 		  {
 			  if (initstatus == null)
