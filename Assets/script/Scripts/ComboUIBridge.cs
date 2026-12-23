@@ -196,6 +196,13 @@ public class ComboUIBridge : MonoBehaviour
             });
     }
 
+    /// <summary>Takes the words off the screen at once, for a popup that opens over the board.</summary>
+    public static void HideWords()
+    {
+        var bridge = FindFirstObjectByType<ComboUIBridge>();
+        if (bridge != null) bridge.HidePopupImmediate();
+    }
+
     private void HidePopupImmediate()
     {
         popupTween?.Kill();
