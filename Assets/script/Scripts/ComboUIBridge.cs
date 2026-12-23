@@ -212,8 +212,8 @@ public class ComboUIBridge : MonoBehaviour
         if (BlockArmadaBigWords.Current != null || SoundManager.instance == null)
             return;
 
-        BlockArmadaWordRules.ForMove(args.LinesClearedThisStep, 1, out string word, out _);
-        SoundManager.instance.SayWord(word ?? "COMBO " + args.ComboCount);
+        // The same words as on the screen: the AMAZING picture for two lines or more, else COMBO n.
+        SoundManager.instance.SayWord(args.LinesClearedThisStep > 1 ? "AMAZING!" : "COMBO " + args.ComboCount);
     }
 
     private void PlayComboSound(ComboTier tier)
