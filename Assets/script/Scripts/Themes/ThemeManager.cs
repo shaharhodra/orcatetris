@@ -332,9 +332,6 @@ public class ThemeManager : MonoBehaviour
     private float SweepDelay(Vector2Int cell) =>
         Mathf.Max(0f, (cell.x + gridBoard.Rows - 1 - cell.y + 0.5f) / Diagonals * SweepSeconds - (Time.time - sweepStart));
 
-    /// <summary>Seconds until the running sweep reaches this place on the board; 0 when none is running.</summary>
-    public float SweepDelayAt(Vector3 world) => SweepFront < 0f ? 0f : SweepDelay(gridBoard.WorldToGrid(world));
-
     // Runs an action later, unless the theme has changed again by then.
     private void AfterSweep(float seconds, ThemeData theme, System.Action action) =>
         DOVirtual.DelayedCall(seconds, () => { if (currentTheme == theme) action(); }, ignoreTimeScale: false).SetLink(gameObject);
