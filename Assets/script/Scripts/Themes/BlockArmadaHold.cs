@@ -30,6 +30,7 @@ public class BlockArmadaHold : MonoBehaviour
     private TextMeshPro label;
     private float boxSize = 1f;
     private bool hovered;
+    private bool shown;                         // the chest has flown to its place: the box can be used
 
     public void Init(TMP_FontAsset font) => this.font = font;
 
@@ -127,6 +128,17 @@ public class BlockArmadaHold : MonoBehaviour
         if (result.ChestsFired <= 0 || IsOpen || root == null) return;
         IsOpen = true;
         Held = null;
+        if (BlockArmadaStage.Current == null) Arrive();      // otherwise when the chest has flown there
+    }
+
+    /// <summary>Where the box sits.</summary>
+    public Vector3 BoxPlace => World(BoxView);
+
+    /// <summary>The treasure chest has landed: the box shows.</summary>
+    public void Arrive()
+    {
+        if (!IsOpen || shown || root == null) return;
+        shown = true;
         BlockArmadaDecor decor = BlockArmadaDecor.Load();
         if (decor != null) chest.sprite = decor.dockChestOpen;
         root.gameObject.SetActive(true);
@@ -148,7 +160,7 @@ public class BlockArmadaHold : MonoBehaviour
 
     public void EndHover() => hovered = false;
 
-    private bool CanTake(Shape shape) => IsOpen && Held == null && shape != null;
+    private bool CanTake(Shape shape) => IsOpen && shown && Held == null && shape != null;
 
     private bool IsOver(Vector3 pointerWorld)
     {
@@ -196,6 +208,7 @@ public class BlockArmadaHold : MonoBehaviour
     private void Close(bool poof)
     {
         IsOpen = false;
+        shown = false;
         hovered = false;
         if (root == null) return;
         root.DOKill();

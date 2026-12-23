@@ -40,7 +40,6 @@ public class BlockArmadaTimer : MonoBehaviour
         ShowClock();
         if (BlockArmadaTimeBar.Current != null) BlockArmadaTimeBar.Current.Flash(new Color32(255, 90, 90, 255));
         if (BlockArmadaScreenShow.Current != null) BlockArmadaScreenShow.Current.Flash(new Color32(255, 42, 58, 255), 0.35f, 260f);
-        Banner("-" + (int)seconds + "s", new Color(1f, 0.42f, 0.42f));
     }
 
     /// <summary>The orca fills the clock.</summary>
@@ -54,12 +53,8 @@ public class BlockArmadaTimer : MonoBehaviour
             BlockArmadaTimeBar.Current.Flash(Gold);
             BlockArmadaTimeBar.Current.KickHat();
         }
-        Banner("FULL TIME!", new Color(0.55f, 1f, 0.69f));
         BlockArmadaSound.Play("fullTime");
     }
-
-    /// <summary>Where the clock is on screen (the hourglass flies there).</summary>
-    public RectTransform ClockTarget => clockText != null ? clockText.rectTransform : null;
 
     private void Awake() => Current = this;
 
@@ -97,9 +92,8 @@ public class BlockArmadaTimer : MonoBehaviour
         clock.Add(bonus);
         ShowClock();
         if (BlockArmadaTimeBar.Current != null)
-            BlockArmadaTimeBar.Current.Flash(boardCleared || result.HourglassesFired > 0 ? Gold : new Color32(255, 255, 255, 255),
+            BlockArmadaTimeBar.Current.Flash(boardCleared ? Gold : new Color32(255, 255, 255, 255),
                 BlockArmadaClearRules.FirstPopMs + 120f);
-        if (result.HourglassesFired > 0) Banner("+" + (int)bonus + "s", new Color(1f, 0.91f, 0.56f));
     }
 
     private void HandleRestart(LevelData _)

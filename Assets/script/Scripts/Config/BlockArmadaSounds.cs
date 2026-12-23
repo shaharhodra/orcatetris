@@ -64,8 +64,19 @@ public static class BlockArmadaSounds
         { "orcaAim", new[] { T(660, 990, .1f, Tri, .07f), T(990, 1320, .12f, Tri, .06f, .08f) } },
         { "orcaCancel", new[] { T(600, 400, .08f, Tri, .05f) } },
         { "orcaStrike", new[] { T(140, 34, .5f, Saw, .18f), T(70, 28, .6f, Sin, .34f), T(200, 900, .45f, Sin, .1f, .05f) } },
+        { "orcaDive", new[] { T(1400, 200, .2f, Saw, .07f) } },
+        // The cut, her rise, the seven letters landing, the shout, and off she goes.
+        { "orcaCall", new[] { T(120, 60, .3f, Saw, .16f), T(900, 200, .16f, Sq, .05f), T(180, 420, .3f, Tri, .1f, .12f),
+            T(110, 50, .09f, Sq, .09f, .43f), T(392, 392, .1f, Tri, .08f, .43f), T(110, 50, .09f, Sq, .09f, .508f), T(440, 440, .1f, Tri, .08f, .508f),
+            T(110, 50, .09f, Sq, .09f, .586f), T(494, 494, .1f, Tri, .08f, .586f), T(110, 50, .09f, Sq, .09f, .664f), T(587, 587, .1f, Tri, .08f, .664f),
+            T(110, 50, .09f, Sq, .09f, .742f), T(659, 659, .1f, Tri, .08f, .742f), T(110, 50, .09f, Sq, .09f, .82f), T(784, 784, .1f, Tri, .08f, .82f),
+            T(110, 50, .09f, Sq, .09f, .898f), T(1047, 1047, .3f, Tri, .08f, .898f),
+            T(260, 620, .22f, Saw, .08f, 1f), T(620, 440, .3f, Saw, .07f, 1.2f), T(200, 1400, .2f, Tri, .08f, 1.3f) } },
 
         // The pirates and the shark.
+        { "shotFire", new[] { T(220, 50, .25f, Saw, .14f), T(90, 40, .3f, Sin, .2f) } },
+        { "jaws", new[] { T(90, 300, .16f, Saw, .06f) } },
+        { "sharkHere", new[] { T(140, 70, .3f, Saw, .1f) } },
         { "pirates", new[] { T(196, 196, .12f, Sq, .05f), T(233, 233, .12f, Sq, .05f, .14f), T(294, 294, .2f, Sq, .05f, .28f) } },
         { "aim", new[] { T(330, 330, .08f, Sq, .05f), T(330, 330, .08f, Sq, .05f, .14f), T(262, 262, .16f, Sq, .05f, .28f) } },
         { "shotLand", new[] { T(150, 40, .35f, Sin, .34f), T(500, 150, .1f, Sq, .05f) } },

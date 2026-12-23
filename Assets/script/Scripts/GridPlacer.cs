@@ -308,7 +308,8 @@ public class GridPlacer : MonoBehaviour
         DOTween.Sequence()
             .AppendInterval(delay)
             .AppendCallback(() => block.localScale = originalScale * blockPopStartScale)
-            .Append(block.DOScale(originalScale, blockPopDuration).SetEase(blockPopEase));
+            .Append(block.DOScale(originalScale, blockPopDuration).SetEase(blockPopEase))
+            .SetLink(block.gameObject);
     }
 
     private void AnimateImpressiveLike(Transform block, float delay)
