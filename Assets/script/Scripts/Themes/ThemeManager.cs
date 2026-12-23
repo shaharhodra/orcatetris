@@ -56,7 +56,7 @@ public class ThemeManager : MonoBehaviour
 
     private void Awake()
     {
-        DOTween.SetTweensCapacity(500, 125);      // a wave's sweep starts a tween for every cell and block
+        DOTween.SetTweensCapacity(500, 312);      // a wave's sweep starts a sequence for every cell and block
         if (instance == null)
             instance = this;
         else
