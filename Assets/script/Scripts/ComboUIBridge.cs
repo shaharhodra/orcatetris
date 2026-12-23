@@ -30,6 +30,7 @@ public class ComboUIBridge : MonoBehaviour
     private Tween amazingTween;
     private Tween shakeTween;
     private bool subscribed;
+    private BlockArmadaWordPicture comboWord, amazingWord;      // the popups' words, in the pixel font
 
     private void Awake()
     {
@@ -126,7 +127,12 @@ public class ComboUIBridge : MonoBehaviour
         if (popupRoot == null || BlockArmadaBigWords.Current != null)
             return;
 
-        comboNumberDisplay?.SetNumber(args.ComboCount);
+        if (comboWord == null)
+        {
+            if (comboNumberDisplay != null) comboNumberDisplay.gameObject.SetActive(false);
+            comboWord = BlockArmadaWordPicture.Replace(popupRoot, BlockArmadaPixelArt.Gold, BlockArmadaPixelArt.Hex(0x4a1596));
+        }
+        comboWord.Say("COMBO " + args.ComboCount);
 
         popupTween?.Kill();
         popupRoot.gameObject.SetActive(true);
@@ -150,6 +156,9 @@ public class ComboUIBridge : MonoBehaviour
         {
             amazingTween?.Kill();
 
+            if (amazingWord == null)
+                amazingWord = BlockArmadaWordPicture.Replace(amazingImage.rectTransform, BlockArmadaPixelArt.Green, BlockArmadaPixelArt.Hex(0x062a18));
+            amazingWord.Say("AMAZING!");
             amazingImage.gameObject.SetActive(true);
             amazingImage.rectTransform.localScale = Vector3.zero;
 

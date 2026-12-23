@@ -87,7 +87,7 @@ public class AccountBadge : MonoBehaviour
         lrt.anchorMin = Vector2.zero; lrt.anchorMax = Vector2.one; lrt.sizeDelta = Vector2.zero;
         label = labelGo.AddComponent<TextMeshProUGUI>();
         label.alignment = TextAlignmentOptions.Center;
-        label.fontStyle = FontStyles.Bold;
+        BlockArmadaPixelFont.Use(label);
         label.color = Color.white;
         label.enableAutoSizing = true;
         label.fontSizeMin = 20;
