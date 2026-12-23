@@ -194,7 +194,7 @@ public class BlockArmadaHud : MonoBehaviour
     }
 
     private static readonly Rect OrcaPlaqueRect = new Rect(80f, 30f, 67f, 18f);
-    private static readonly Rect OrcaButtonRect = new Rect(8f, 32f, 80f, 26f);
+    private static readonly Rect OrcaButtonRect = new Rect(36f, 32f, 80f, 26f);     // beside the home button
     private static readonly Rect OrcaHintRect = new Rect(30f, 60f, 135f, 10f);
 
     private void BuildOrca(Refs r, BlockArmadaDecor decor)

@@ -206,6 +206,8 @@ public class BlockArmadaAlerts : MonoBehaviour
 
     // ---- the motion, as in the HTML game (age in ms; below 0 hides the glow) ----
 
+    private const float BannerNeeds = 96f;                 // its lowest place, 66, and its height
+
     private void Animate(float age)
     {
         if (banner == null || root == null) return;
@@ -214,6 +216,8 @@ public class BlockArmadaAlerts : MonoBehaviour
         // Where it rests: lower when the orca's plaque or her button is showing.
         BlockArmadaOrca orca = BlockArmadaOrca.Current;
         float rest = orca != null && orca.Ready && !BlockArmadaOrca.Busy ? 66f : orca != null && orca.PlaqueShowing ? 52f : 30f;
+        // On a short screen there is no room for it over the ships: it comes over the board's top rows instead.
+        if (BlockArmadaLayout.BarTop < BannerNeeds) rest = BlockArmadaLayout.BoardTop + 8f;
         float y = age < 320f ? -34f + (rest + 34f) * BackOut(age / 320f)
             : age > 1900f ? rest - 70f * Mathf.Pow((age - 1900f) / 200f, 2f)
             : rest + Mathf.FloorToInt(age / 420f) % 2;

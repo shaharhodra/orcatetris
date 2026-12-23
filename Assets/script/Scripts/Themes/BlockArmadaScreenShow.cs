@@ -84,6 +84,8 @@ public class BlockArmadaScreenShow : MonoBehaviour
         layer.Fill(Width - thick, thick, thick, height - 2f * thick, red);
     }
 
+    private const float CountTop = 50f, CountHeight = 24f;
+
     private void CountDown(int seconds)
     {
         if (seconds != second)
@@ -95,6 +97,8 @@ public class BlockArmadaScreenShow : MonoBehaviour
         float age = now - secondAt;
         if (age >= 800f && Mathf.FloorToInt(age / 60f) % 2 == 0) return;
         int k = age < 90f ? 4 : 3;
-        BlockArmadaPixelArt.Text(layer, seconds.ToString(), 166f, 50f - (k - 3) * 3f, k, BlockArmadaPixelArt.White, BlockArmadaPixelArt.Hex(0xc41c34));
+        // Between the HUD and the time bar, higher up where the screen is short.
+        float y = Mathf.Min(CountTop, BlockArmadaLayout.BarTop - CountHeight);
+        BlockArmadaPixelArt.Text(layer, seconds.ToString(), 166f, y - (k - 3) * 3f, k, BlockArmadaPixelArt.White, BlockArmadaPixelArt.Hex(0xc41c34));
     }
 }
