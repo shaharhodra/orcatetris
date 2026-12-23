@@ -151,33 +151,49 @@ public class ComboUIBridge : MonoBehaviour
             });
 
         // אם נמחקו יותר משורה אחת בצעד הזה, נציג אנימציה נפרדת של תמונת "מדהים"
-        bool showAmazing = args.LinesClearedThisStep > 1 && amazingImage != null;
-        if (showAmazing)
+        if (args.LinesClearedThisStep > 1 && amazingImage != null)
         {
-            amazingTween?.Kill();
-
-            if (amazingWord == null)
-                amazingWord = BlockArmadaWordPicture.Replace(amazingImage.rectTransform, BlockArmadaPixelArt.Green, BlockArmadaPixelArt.Hex(0x062a18));
-            amazingWord.Say("AMAZING!");
-            amazingImage.gameObject.SetActive(true);
-            amazingImage.rectTransform.localScale = Vector3.zero;
+            ShowWord("AMAZING!", amazingDuration);
 
             // Grid glow particle runs for exactly as long as this popup stays on screen
             // (scale-in + hold + scale-out), so it's tied to the "Amazing" moment only.
             ThemeManager.instance?.PlayGridGlowBurst(amazingTweenDuration * 2f + amazingDuration);
-
-            amazingTween = amazingImage.rectTransform
-                .DOScale(1f, amazingTweenDuration)
-                .SetEase(Ease.OutBack)
-                .OnComplete(() =>
-                {
-                    amazingTween = amazingImage.rectTransform
-                        .DOScale(0f, amazingTweenDuration)
-                        .SetDelay(amazingDuration)
-                        .SetEase(Ease.InBack)
-                        .OnComplete(() => amazingImage.gameObject.SetActive(false));
-                });
         }
+    }
+
+    private const float AdventureWordSeconds = 0.9f;
+
+    /// <summary>Adventure has no combo: a move that clears two lines or more gets GREAT! or AMAZING!, shown and said.</summary>
+    public void PraiseMove(int lines)
+    {
+        BlockArmadaWordRules.ForMove(lines, 1, out string word, out _);
+        if (word == null) return;
+        if (amazingImage != null) ShowWord(word, AdventureWordSeconds);
+        SoundManager.instance?.SayWord(word);
+    }
+
+    // The word in the AMAZING picture's place: it pops in, stays a while and shrinks away.
+    private void ShowWord(string word, float seconds)
+    {
+        amazingTween?.Kill();
+
+        if (amazingWord == null)
+            amazingWord = BlockArmadaWordPicture.Replace(amazingImage.rectTransform, BlockArmadaPixelArt.Green, BlockArmadaPixelArt.Hex(0x062a18));
+        amazingWord.Say(word);
+        amazingImage.gameObject.SetActive(true);
+        amazingImage.rectTransform.localScale = Vector3.zero;
+
+        amazingTween = amazingImage.rectTransform
+            .DOScale(1f, amazingTweenDuration)
+            .SetEase(Ease.OutBack)
+            .OnComplete(() =>
+            {
+                amazingTween = amazingImage.rectTransform
+                    .DOScale(0f, amazingTweenDuration)
+                    .SetDelay(seconds)
+                    .SetEase(Ease.InBack)
+                    .OnComplete(() => amazingImage.gameObject.SetActive(false));
+            });
     }
 
     private void HidePopupImmediate()

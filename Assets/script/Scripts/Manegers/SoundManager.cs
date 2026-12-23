@@ -148,7 +148,8 @@ public class SoundManager : MonoBehaviour
     public void PlayImpressivePlacement()
     {
         VibrationManager.instance?.Vibrate();
-        PlayClip(impressivePlacementClip);
+        // The old cheer is a voice too, and would talk over the pirate.
+        if (PirateAudio.Clip("voice_combo") == null) PlayClip(impressivePlacementClip);
     }
 
     public void PlayCombo(int clearedLines)

@@ -6,6 +6,7 @@ using DG.Tweening;
 public class GridPlacer : MonoBehaviour
 {
     [SerializeField] private GridBoard board;
+    private ComboUIBridge words;
     // No need to serialize ScoreManager; use the singleton instance instead.
 
     [Header("Debug")]
@@ -251,15 +252,15 @@ public class GridPlacer : MonoBehaviour
             // below, with its own streak-based tier count. Calling PlayCombo() here
             // too meant two combo clips (often different tiers) played on top of each
             // other on every 2nd+ clear in a streak.
+            // Adventure has no combo; Classic's words come with it (ComboUIBridge, BlockArmadaBigWords).
+            if (!isClassicMode)
+            {
+                if (words == null) words = FindFirstObjectByType<ComboUIBridge>();
+                if (words != null) words.PraiseMove(clearResult.LinesCleared);
+            }
+
             if (SoundManager.instance != null)
             {
-                // Adventure has no combo; Classic says its words in ComboUIBridge and BlockArmadaBigWords.
-                if (!isClassicMode)
-                {
-                    BlockArmadaWordRules.ForMove(clearResult.LinesCleared, 1, out string word, out _);
-                    SoundManager.instance.SayWord(word);
-                }
-
                 if (boardCleared)
                     SoundManager.instance.PlayBoardCleared();
                 else
