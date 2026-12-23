@@ -134,6 +134,10 @@ public static class BlockArmadaDecorBuilder
         decor.lobbyGemCurrent = LoadSprite(Png + "board/gems/gem_cyan/gem_cyan_00.png");
         decor.iconLock = LoadSprite(Png + "ui/icons/icon_lock.png");
         decor.iconPlay = LoadSprite(Png + "ui/icons/icon_play.png");
+        decor.gemStone = LoadSprite(Png + "board/gems/gem_stone.png");
+        decor.splashBackground = LoadSprite(Png + "splash/splash_background.png");
+        decor.splashLogo = LoadSprite(Png + "splash/splash_logo.png");
+        decor.splashFin = LoadSprite(Png + "splash/splash_fin.png");
 
         if (EditorJsonUtility.ToJson(decor) == before) return;
         EditorUtility.SetDirty(decor);

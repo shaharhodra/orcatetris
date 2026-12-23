@@ -100,7 +100,9 @@ public class AccountBadge : MonoBehaviour
     {
         bool inMenu = SceneManager.GetActiveScene().name == MenuSceneName;
         if (canvas.enabled != inMenu) canvas.enabled = inMenu;
-        if (inMenu) UpdateView();
+        if (!inMenu) return;
+        BlockArmadaMenu.PlaceBadge((RectTransform)background.transform);
+        UpdateView();
     }
 
     void UpdateView()

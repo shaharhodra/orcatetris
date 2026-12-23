@@ -35,7 +35,7 @@ public class BackButton : MonoBehaviour
         else
         {
             // חזרה ללובי הקלאסי (menu)
-            SceneManager.LoadScene("menu");                // או BuildIndex של menu
+            BlockArmadaWipe.Load("menu");                // או BuildIndex של menu
         }
     }
 }

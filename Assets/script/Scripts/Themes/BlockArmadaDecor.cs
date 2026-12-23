@@ -85,6 +85,12 @@ public class BlockArmadaDecor : ScriptableObject
     public Sprite lobbyGemDone;      // board/gems/gem_yellow_00: a finished level
     public Sprite lobbyGemCurrent;   // board/gems/gem_cyan_00: the level to play
     public Sprite iconLock, iconPlay;// ui/icons
+    public Sprite gemStone;          // board/gems/gem_stone: a gem turned to stone at the end of a run
+
+    [Header("Opening screen (png/splash)")]
+    public Sprite splashBackground;
+    public Sprite splashLogo;        // ORCAAA!
+    public Sprite splashFin;
 
     public Sprite[] SpecialFrames(BlockArmadaSpecial type)
     {
