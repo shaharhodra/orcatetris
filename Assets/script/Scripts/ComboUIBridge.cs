@@ -186,7 +186,7 @@ public class ComboUIBridge : MonoBehaviour
         ThemeManager.instance?.StopGridGlowBurst();
     }
 
-    private const float PirateShake = 0.2f;
+    private const float PirateShake = 0.08f;
 
     private void DoShake(ComboTier tier)
     {
@@ -195,7 +195,7 @@ public class ComboUIBridge : MonoBehaviour
 
         float strength = baseShakeStrength * GetShakeMultiplier(tier);
         float duration = baseShakeDuration * GetShakeDurationMultiplier(tier);
-        // Block Armada only trembles, a few of its pixels (a board cell is 22 of them).
+        // Block Armada only trembles, about 3 of its pixels (a board cell is 22 of them, half a unit wide).
         if (BlockArmadaFeatures.InPirate)
             strength = Mathf.Min(strength, PirateShake);
 
