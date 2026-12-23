@@ -992,7 +992,7 @@ public class GridBoard : MonoBehaviour
             if (chained != null)
                 foreach (var (cx, cy) in BlockArmadaEnemyRules.ApplyChains(shouldClear, chained))
                 {
-                    BlockArmadaChain.Break(placedBlocks[cx, cy]);
+                    BlockArmadaChain.Break(placedBlocks[cx, cy], clearFx != null ? clearFx.DelayFor(new Vector2Int(cx, cy)) : 0f);
                     OnChainBroken?.Invoke(new Vector2Int(cx, cy));
                 }
         }

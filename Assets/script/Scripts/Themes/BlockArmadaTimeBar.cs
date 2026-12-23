@@ -12,6 +12,9 @@ public class BlockArmadaTimeBar : MonoBehaviour
     private const float X = -2f, Y = -24f;
     private const float TickMs = 90f;
 
+    /// <summary>The middle of the porthole, in game px from the board's top left cell corner.</summary>
+    public static Vector2 PortholeOnBoard => new Vector2(X, Y) + BlockArmadaBarArt.Porthole;
+
     private RectTransform root;
     private GridBoard board;
     private BlockArmadaPixelLayer layer;

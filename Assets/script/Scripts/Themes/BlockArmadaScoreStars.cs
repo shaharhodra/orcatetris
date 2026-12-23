@@ -59,6 +59,15 @@ public class BlockArmadaScoreStars : MonoBehaviour
         shown = -1f;
     }
 
+    /// <summary>The star beside the score, where the stars fly to.</summary>
+    public RectTransform Star => star;
+
+    /// <summary>The orca's blow: its points fly from what she struck.</summary>
+    public void Strike(int points, int cells)
+    {
+        if (BlockArmadaClearFx.Current != null) Fly(points, Mathf.Min(16, 4 + cells));
+    }
+
     private void HandleLinesCleared(LineClearResult result)
     {
         if (result.LinesCleared <= 0 || ScoreManager.instance == null || BlockArmadaClearFx.Current == null) return;

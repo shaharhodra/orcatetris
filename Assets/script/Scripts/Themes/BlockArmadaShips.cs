@@ -48,6 +48,105 @@ public class BlockArmadaShips : MonoBehaviour
     private float outFor;                          // seconds since the time ran out
     private float seaDrawnAt = -1f;
 
+    // ---- the orca in the sea by our ship (Pirate mode) ----
+
+    private const float OrcaX = 4f, OrcaW = 38f, OrcaH = 41f, WinkMs = 1150f, LeapMs = 700f;
+    private Image orca, winking;
+    private RectTransform orcaRt, winkingRt;
+    private bool orcaHere;
+    private float orcaCameAt, winkAt = float.NegativeInfinity;      // unscaled seconds
+    private Vector2 gun = new Vector2(171f, 91f);
+
+    /// <summary>The pirates' gun on the screen, in its pixels.</summary>
+    public Vector2 PirateGun => OnScreen(gun);
+    /// <summary>Where the orca leaps out of the sea and dives back in, on the screen, in its pixels.</summary>
+    public Vector2 OrcaPlace => OnScreen(new Vector2(OrcaX + OrcaW * .5f * shipScale, WaterLine - 17f * shipScale));
+
+    /// <summary>She leaps out of the water and stays by our ship.</summary>
+    public void OrcaComes()
+    {
+        orcaHere = true;
+        orcaCameAt = Time.unscaledTime;
+    }
+
+    public void OrcaGoes() => orcaHere = false;
+
+    /// <summary>She is back in the sea: she surfaces, winks, and is gone.</summary>
+    public void OrcaWinks() => winkAt = Time.unscaledTime;
+
+    /// <summary>A new run: no orca.</summary>
+    public void OrcaReset()
+    {
+        orcaHere = false;
+        winkAt = float.NegativeInfinity;
+    }
+
+    // A place on the background, in its pixels, as a place on the screen.
+    private Vector2 OnScreen(Vector2 at)
+    {
+        Rect r = background.rect;
+        Vector3 world = background.TransformPoint(new Vector3(r.xMin + at.x / BgW * r.width, r.yMax - at.y / BgH * r.height, 0f));
+        Canvas canvas = background.GetComponentInParent<Canvas>();
+        Canvas on = canvas != null ? canvas.rootCanvas : null;
+        return RectTransformUtility.WorldToScreenPoint(on == null || on.renderMode == RenderMode.ScreenSpaceOverlay ? null : on.worldCamera, world);
+    }
+
+    private void MoveOrca(float swell)
+    {
+        float t = Time.unscaledTime * 1000f, here = t - orcaCameAt * 1000f, wink = t - winkAt * 1000f;
+        orca.enabled = orcaHere && orca.sprite != null;
+        winking.enabled = !orcaHere && wink < WinkMs && winking.sprite != null;
+        if (orca.enabled)
+        {
+            // Out of the water in one great leap, then small ones while she waits to be called.
+            float y = 74f + swell + Mathf.Round(Mathf.Sin(t / 420f) * 1.5f);
+            if (here < LeapMs)
+            {
+                float k = here / LeapMs;
+                y = 104f - Mathf.Round(70f * Mathf.Sin(k * Mathf.PI)) + Mathf.Round(30f * k);
+            }
+            else if (!BlockArmadaOrca.Busy)
+            {
+                float k = (here - LeapMs) % 1700f / 520f;
+                if (k < 1f) y -= Mathf.Round(16f * Mathf.Sin(k * Mathf.PI));
+            }
+            Place(orcaRt, new Rect(OrcaX, WaterLine - (WaterLine - y - OrcaH) * shipScale - OrcaH, OrcaW, OrcaH), 0f);
+        }
+        if (winking.enabled) Place(winkingRt, new Rect(OrcaX, WaterLine - (WaterLine - WinkY(wink) - OrcaH) * shipScale - OrcaH, 39f, OrcaH), 0f);
+    }
+
+    private static float WinkY(float age)
+    {
+        float up = age < 220f ? BlockArmadaPixelArt.EaseBack(age / 220f) : age > WinkMs - 220f ? 1f - Mathf.Pow((age - (WinkMs - 220f)) / 220f, 2f) : 1f;
+        return Mathf.Round(WaterLine - 36f * up + (up >= 1f ? Mathf.Sin(Time.unscaledTime * 5f) * 1.5f : 0f));
+    }
+
+    // Her golden glow, behind the ships.
+    private void DrawOrcaGlow(float ms)
+    {
+        if (!orcaHere || orca == null || !orca.enabled) return;
+        float middle = (1f - (orcaRt.anchorMin.y + orcaRt.anchorMax.y) * .5f) * WaterLine;
+        BlockArmadaFxArt.Disc(sea, OrcaX + 19f * shipScale, middle - 2f * shipScale, 24f * shipScale,
+            BlockArmadaPixelArt.Fade(BlockArmadaPixelArt.Hex(0xffe98f), .25f + .15f * Mathf.Sin(ms / 160f)));
+    }
+
+    // The glint of her wink and the foam round her.
+    private void DrawWink(float ms)
+    {
+        float age = ms - winkAt * 1000f;
+        if (orcaHere || age < 0f || age >= WinkMs) return;
+        float glint = age - 380f;
+        if (glint >= 0f && glint < 300f)
+        {
+            float l = Mathf.Round(1f + 5f * (1f - Mathf.Abs(glint / 300f * 2f - 1f)));
+            float x = Mathf.Round(OrcaX + 10f * shipScale), y = Mathf.Round(WaterLine - (WaterLine - WinkY(age) - 17f) * shipScale);
+            front.Fill(x - l, y, 2f * l + 1f, 1f, BlockArmadaPixelArt.White);
+            front.Fill(x, y - l, 1f, 2f * l + 1f, BlockArmadaPixelArt.White);
+        }
+        for (int i = 0; i < 6; i++)
+            front.Fill(OrcaX + 2f + i * 6f * shipScale + (Mathf.FloorToInt(ms / 120f) + i) % 3, WaterLine - 1f + i % 2, 3f, 1f, BlockArmadaPixelArt.White);
+    }
+
     public static BlockArmadaShips Attach(RectTransform background, GridBoard board)
     {
         BlockArmadaDecor decor = BlockArmadaDecor.Load();
@@ -67,8 +166,12 @@ public class BlockArmadaShips : MonoBehaviour
         ships.decor = decor;
         ships.background = background;
         ships.board = board;
+        ships.orca = ships.MakeShip("Orca", new[] { decor.orcaSwim }, out ships.orcaRt);
         ships.hero = ships.MakeShip("HeroShip", decor.heroShip, out ships.heroRt);
         ships.pirate = ships.MakeShip("PirateShip", decor.pirateShip, out ships.pirateRt);
+
+        ships.winking = ships.MakeShip("OrcaWink", new[] { decor.orcaFrontSmall }, out ships.winkingRt);
+        ships.orca.enabled = ships.winking.enabled = false;
 
         // The sea goes behind the ships and the foam at their hulls in front, both over the whole
         // background, since the waves reach below the line the ships are cut at.
@@ -191,6 +294,8 @@ public class BlockArmadaShips : MonoBehaviour
 
         Place(heroRt, heroAt, heroDy);
         Place(pirateRt, pirateAt, pirateDy);
+        gun = new Vector2(pirateAt.x + 4f * shipScale, pirateAt.yMax + pirateDy - (pirateAt.height - 49f) * shipScale);
+        MoveOrca(heroDy);
 
         MoveBubbles();
         if (t - seaDrawnAt >= SeaRedrawTime)
@@ -241,6 +346,7 @@ public class BlockArmadaShips : MonoBehaviour
             float sway = Mathf.Sin((ms / 90f + b.y) / 6f) * 1.5f;
             BlockArmadaPixelArt.Ring(sea, BlockArmadaPixelArt.Round(b.x + sway), BlockArmadaPixelArt.Round(b.y), b.size, BlockArmadaPixelArt.Bubble);
         }
+        DrawOrcaGlow(ms);
         sea.End();
 
         front.Begin();
@@ -260,6 +366,7 @@ public class BlockArmadaShips : MonoBehaviour
             float hud = (HudFraction() + bgRaise) / (1f + bgRaise) * BgH;
             BlockArmadaPixelArt.WarningMark(front, Mathf.Round(pirateAt.x + 35f * shipScale), Mathf.Round(Mathf.Max(hud + 2f, pirateTop - 5f)));
         }
+        DrawWink(ms);
         front.End();
     }
 

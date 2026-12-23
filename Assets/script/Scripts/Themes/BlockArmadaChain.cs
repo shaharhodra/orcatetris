@@ -28,23 +28,13 @@ public class BlockArmadaChain : MonoBehaviour
         }
     }
 
-    public static void Break(GameObject blockObject)
+    /// <summary>The gem is free at once; the chain is seen to snap after a delay in seconds, when the shot gets there.</summary>
+    public static void Break(GameObject blockObject, float delay = 0f)
     {
         if (blockObject == null) return;
         var chain = blockObject.GetComponent<BlockArmadaChain>();
         if (chain == null) return;
-        if (chain.overlay != null)
-        {
-            GameObject o = chain.overlay.gameObject;
-            o.transform.SetParent(null, true);
-            var seq = DOTween.Sequence();
-            seq.Append(o.transform.DOMoveY(o.transform.position.y + 0.6f, 0.35f).SetEase(Ease.OutQuad));
-            seq.Join(chain.overlay.DOFade(0f, 0.35f));
-            seq.OnComplete(() => Destroy(o));
-            seq.SetLink(o);
-        }
-        blockObject.transform.DOKill(true);
-        blockObject.transform.DOPunchScale(Vector3.one * 0.2f, 0.25f, 6, 0.5f);
+        if (chain.overlay != null) Destroy(chain.overlay.gameObject, delay);
         Destroy(chain);
     }
 

@@ -448,6 +448,9 @@ MonoBehaviour:
   orcaBig: {fileID: 21300000, guid: fe871e11e7e915d48bef294c3d729804, type: 3}
   orcaFront: {fileID: 21300000, guid: 299d84d01f7c4274890ffba465e6b397, type: 3}
   orcaButtonIcon: {fileID: 21300000, guid: 0123b1cbce1713e49b19cabfca3df7f9, type: 3}
+  orcaSwim: {fileID: 21300000, guid: f4b18940dac3bea4ebd50f422445f106, type: 3}
+  orcaFin: {fileID: 21300000, guid: d12b5ee36ffb6ff46813d9eda841d101, type: 3}
+  orcaFrontSmall: {fileID: 21300000, guid: 2d5e228bfc0b944468597de59112e07e, type: 3}
   buttonRed: {fileID: 21300000, guid: 9ed0fa301f9866a44a3438c05ab5ec53, type: 3}
   buttonSlate: {fileID: 21300000, guid: a17787b008039e9449570094d5b92224, type: 3}
   panelCard: {fileID: 21300000, guid: 1a0678f0de63bf74a90419a786914576, type: 3}

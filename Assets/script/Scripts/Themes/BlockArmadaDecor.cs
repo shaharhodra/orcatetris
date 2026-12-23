@@ -58,6 +58,9 @@ public class BlockArmadaDecor : ScriptableObject
     public Sprite orcaBig;           // orca/orca_big: the strike
     public Sprite orcaFront;         // orca/orca_front: the call
     public Sprite orcaButtonIcon;    // orca/orca_button_icon
+    public Sprite orcaSwim;          // orca/orca_swim: waiting in the sea
+    public Sprite orcaFin;           // orca/orca_fin: the shark's fin round a gem
+    public Sprite orcaFrontSmall;    // orca/orca_front_small: her wink goodbye
     public Sprite buttonRed;         // ui/buttons/blank/button_blank_red_h26 (9-slice)
     public Sprite buttonSlate;       // ui/buttons/blank/button_blank_slate_h26 (9-slice)
     public Sprite panelCard;         // ui/panels/panel_pause: the tutorial card

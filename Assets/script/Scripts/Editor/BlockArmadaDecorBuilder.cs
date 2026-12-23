@@ -103,6 +103,9 @@ public static class BlockArmadaDecorBuilder
         decor.orcaBig = LoadSprite(Png + "orca/orca_big.png");
         decor.orcaFront = LoadSprite(Png + "orca/orca_front.png");
         decor.orcaButtonIcon = LoadSprite(Png + "orca/orca_button_icon.png");
+        decor.orcaSwim = LoadSprite(Png + "orca/orca_swim.png");
+        decor.orcaFin = LoadSprite(Png + "orca/orca_fin.png");
+        decor.orcaFrontSmall = LoadSprite(Png + "orca/orca_front_small.png");
         decor.buttonRed = LoadSprite(Png + "ui/buttons/blank/button_blank_red_h26.png");
         decor.buttonSlate = LoadSprite(Png + "ui/buttons/blank/button_blank_slate_h26.png");
         decor.panelCard = LoadSprite(Png + "ui/panels/panel_pause.png");

@@ -31,6 +31,13 @@ public static class BlockArmadaPixelArt
 
     public static float EaseOut(float t) => 1f - Mathf.Pow(1f - Mathf.Clamp01(t), 3f);
 
+    /// <summary>Overshoots a little before it settles.</summary>
+    public static float EaseBack(float t)
+    {
+        t = Mathf.Clamp01(t) - 1f;
+        return 1f + 2.7f * t * t * t + 1.7f * t * t;
+    }
+
     // JavaScript's rounding: halves go up. Mathf.Round sends them to the even number.
     public static int Round(float v) => Mathf.FloorToInt(v + 0.5f);
 

@@ -173,6 +173,26 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
     private TMPro.TextMeshPro countText;
     private SpriteRenderer countBadge, countRim;
 
+    // A white disc, 1 world unit across.
+    private static Sprite disc;
+    private static Sprite Disc
+    {
+        get
+        {
+            if (disc != null) return disc;
+            const int size = 64;
+            const float c = (size - 1) * 0.5f, r = size * 0.5f;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+            var px = new Color32[size * size];
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                    px[y * size + x] = new Color(1f, 1f, 1f, Mathf.Clamp01(r - Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c))));
+            tex.SetPixels32(px);
+            tex.Apply();
+            return disc = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
+        }
+    }
+
     /// <summary>Pieces left before a shark bites.</summary>
     public int Count { get; private set; }
 
@@ -192,13 +212,13 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
             badgeGo.transform.localPosition = corner;
             badgeGo.transform.localScale = Vector3.one * size.x * 0.6f;
             countBadge = badgeGo.AddComponent<SpriteRenderer>();
-            countBadge.sprite = BlockArmadaSpecialFx.DiscSprite;
+            countBadge.sprite = Disc;
             var rimGo = new GameObject("BA_CountRim");
             rimGo.transform.SetParent(transform, false);
             rimGo.transform.localPosition = corner;
             rimGo.transform.localScale = Vector3.one * size.x * 0.7f;
             countRim = rimGo.AddComponent<SpriteRenderer>();
-            countRim.sprite = BlockArmadaSpecialFx.DiscSprite;
+            countRim.sprite = Disc;
             countRim.color = new Color32(74, 10, 22, 255);
             countText.rectTransform.sizeDelta = size * 0.46f;
             go.transform.localPosition = corner;

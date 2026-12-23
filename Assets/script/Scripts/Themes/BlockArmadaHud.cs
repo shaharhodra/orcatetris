@@ -71,6 +71,7 @@ public class BlockArmadaHud : MonoBehaviour
         {
             RectTransform root = CanvasRoot(r.scoreText.transform);
             gameObject.AddComponent<BlockArmadaClearFx>().Init(root);
+            gameObject.AddComponent<BlockArmadaStage>().Init(root);
             gameObject.AddComponent<BlockArmadaPoints>().Init(root, r.scoreText.rectTransform);
             gameObject.AddComponent<BlockArmadaBigWords>().Init(root);
             gameObject.AddComponent<BlockArmadaScreenShow>().Init(root);
@@ -150,7 +151,7 @@ public class BlockArmadaHud : MonoBehaviour
 
         // Enemies (Classic): the pirates and the shark.
         if (BlockArmadaFeatures.Enemies && r.scoreText != null)
-            gameObject.AddComponent<BlockArmadaEnemies>().Init(CanvasRoot(r.scoreText.transform), r.scoreText.font);
+            gameObject.AddComponent<BlockArmadaEnemies>();
 
         // The orca (Classic, orca switch): the ORC plaque and her button between the ships.
         if (BlockArmadaFeatures.Orca && r.scoreText != null)
@@ -158,7 +159,7 @@ public class BlockArmadaHud : MonoBehaviour
 
         // Special tile effects and sounds (Classic, with special tiles, chest or orca on).
         if ((BlockArmadaFeatures.SpecialTiles || BlockArmadaFeatures.ChestHold || BlockArmadaFeatures.Orca) && r.scoreText != null)
-            gameObject.AddComponent<BlockArmadaSpecialFx>().Init(CanvasRoot(r.scoreText.transform), r.scoreText.font, r.scoreText.rectTransform);
+            gameObject.AddComponent<BlockArmadaSpecialFx>();
 
         // The Adventure popups get Block Armada's look (graphics only).
         if (r.scoreText != null)

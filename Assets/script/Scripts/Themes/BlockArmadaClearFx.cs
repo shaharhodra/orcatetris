@@ -13,8 +13,9 @@ public class BlockArmadaClearFx : MonoBehaviour
     private class Pop
     {
         public GameObject block;
-        public Vector3 scale;
-        public float at;
+        public Vector3 scale, place;
+        public float at, charge;
+        public BlockArmadaSpecial special;
         public int col, row;
         public bool alongRow, alongColumn, burst;
         public Color32[] ramp;
@@ -39,6 +40,8 @@ public class BlockArmadaClearFx : MonoBehaviour
     private float[,] plan;
     private bool[] planRows, planColumns;
     private float planStart;
+    private BlockArmadaSpecial[,] planSpecials;
+    private Vector2Int? strike;                           // the orca's blow about to come: its first column and row from the top
 
     public void Init(RectTransform canvasRoot) => root = canvasRoot;
 
@@ -74,6 +77,7 @@ public class BlockArmadaClearFx : MonoBehaviour
         risers.Clear();
         sparks.Clear();
         plan = null;
+        strike = null;
         if (layer != null) layer.Wipe();
     }
 
@@ -96,6 +100,9 @@ public class BlockArmadaClearFx : MonoBehaviour
         return (count > 0 ? (float)sum / count + 0.5f : full.Length / 2f) * BlockArmadaPixelLayer.Cell;
     }
 
+    /// <summary>The next clear is the orca's blow, on two columns and two rows (from the top) starting here.</summary>
+    public void StrikeNext(int column, int row) => strike = new Vector2Int(column, row);
+
     /// <summary>
     /// A clear is about to happen: cells to clear as [x, y] and the full rows and columns, all in
     /// the board's terms (y up). Fires the ship's guns and sends the balls.
@@ -104,15 +111,32 @@ public class BlockArmadaClearFx : MonoBehaviour
     {
         int w = cells.GetLength(0), h = cells.GetLength(1);
         var cleared = new bool[w, h];
+        planSpecials = new BlockArmadaSpecial[w, h];
         planRows = new bool[h];
         planColumns = new bool[w];
         for (int x = 0; x < w; x++)
         {
             planColumns[x] = fullColumns != null && fullColumns[x];
-            for (int y = 0; y < h; y++) cleared[x, h - 1 - y] = cells[x, y];
+            for (int y = 0; y < h; y++)
+            {
+                cleared[x, h - 1 - y] = cells[x, y];
+                if (board != null) planSpecials[x, h - 1 - y] = BlockArmadaSpecialBlock.Of(board.GetPlacedBlock(new Vector2Int(x, y)));
+            }
         }
         for (int y = 0; y < h; y++) planRows[h - 1 - y] = fullRows != null && fullRows[y];
-        plan = BlockArmadaClearRules.PopTimes(planRows, planColumns, cleared);
+        bool struck = strike.HasValue;
+        if (struck)
+        {
+            Vector2Int at = strike.Value;
+            strike = null;
+            for (int i = 0; i < 2; i++)
+            {
+                if (at.y + i < h) planRows[at.y + i] = true;
+                if (at.x + i < w) planColumns[at.x + i] = true;
+            }
+            plan = BlockArmadaClearRules.StrikeTimes(at.x, at.y, cleared, planSpecials);
+        }
+        else plan = BlockArmadaClearRules.PopTimes(planRows, planColumns, cleared, planSpecials);
         planStart = now;
         lastGems.Clear();
         for (int x = 0; x < w; x++)
@@ -121,6 +145,7 @@ public class BlockArmadaClearFx : MonoBehaviour
 
         Centre = new Vector2(Middle(planColumns), Middle(planRows));
 
+        if (struck) return;                               // no guns: it is her doing
         int line = 0;
         for (int y = 0; y < h; y++) if (planRows[y]) Fire(true, y, w, line++);
         for (int x = 0; x < w; x++) if (planColumns[x]) Fire(false, x, h, line++);
@@ -163,7 +188,8 @@ public class BlockArmadaClearFx : MonoBehaviour
         var sr = block.GetComponent<SpriteRenderer>();
         pops.Add(new Pop
         {
-            block = block, scale = block.transform.localScale, at = planStart + at, col = cell.x, row = row,
+            block = block, scale = block.transform.localScale, place = block.transform.position,
+            special = planSpecials[cell.x, row], charge = BlockArmadaClearRules.ChargeMs(planSpecials[cell.x, row]), at = planStart + at, col = cell.x, row = row,
             alongRow = planRows[row], alongColumn = planColumns[cell.x],
             ramp = BlockArmadaGemShine.RampOf(sr != null ? sr.sprite : null)
         });
@@ -196,8 +222,12 @@ public class BlockArmadaClearFx : MonoBehaviour
             float size = BlockArmadaPixelArt.GemSize(age);
             if (p.block != null)
             {
-                if (age < 0f) { }                          // waiting its turn, free to finish landing
-                else if (size > 0f) p.block.transform.localScale = p.scale * (size / 19f);
+                if (age < 0f) { if (age >= -p.charge) ChargeUp(p, 1f + age / p.charge); }   // before that it waits its turn, free to finish landing
+                else if (size > 0f)
+                {
+                    if (p.charge > 0f) p.block.transform.position = p.place;
+                    p.block.transform.localScale = p.scale * (size / 19f);
+                }
                 else Destroy(p.block);
             }
             if (age >= 70f && !p.burst)
@@ -251,6 +281,16 @@ public class BlockArmadaClearFx : MonoBehaviour
         }
 
         layer.End();
+    }
+
+    // A special charges up in its own way before it goes off.
+    private void ChargeUp(Pop p, float t)
+    {
+        float scale = BlockArmadaFxArt.WindUpPose(p.special, p.col, p.row, t, now, out Vector2 offset);
+        float px = board != null ? board.cellSize / BlockArmadaPixelLayer.Cell : 0f;
+        p.block.transform.localScale = p.scale * scale;
+        p.block.transform.position = p.place + new Vector3(offset.x, -offset.y, 0f) * px;
+        BlockArmadaFxArt.WindUp(layer, p.special, p.col, p.row, t, now);
     }
 
     // Shards of the gem's own colours, sometimes a bubble and a twinkle.
