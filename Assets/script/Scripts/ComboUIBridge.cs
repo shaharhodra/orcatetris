@@ -186,6 +186,8 @@ public class ComboUIBridge : MonoBehaviour
         ThemeManager.instance?.StopGridGlowBurst();
     }
 
+    private const float PirateShake = 0.2f;
+
     private void DoShake(ComboTier tier)
     {
         if (shakeTarget == null)
@@ -193,6 +195,9 @@ public class ComboUIBridge : MonoBehaviour
 
         float strength = baseShakeStrength * GetShakeMultiplier(tier);
         float duration = baseShakeDuration * GetShakeDurationMultiplier(tier);
+        // Block Armada only trembles, a few of its pixels (a board cell is 22 of them).
+        if (BlockArmadaFeatures.InPirate)
+            strength = Mathf.Min(strength, PirateShake);
 
         // Sideways and up only: shaking the camera in depth can push the background past its far
         // plane, and the sea blinks out. A shake cut short still ends where it began.
