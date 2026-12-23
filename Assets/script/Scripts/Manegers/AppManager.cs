@@ -179,7 +179,7 @@ public class AppManager : Singleton<AppManager>
     {
         SetGameModeAdventure();
 
-        SceneManager.LoadScene(adventureLobbySceneBuildIndex);
+        BlockArmadaWipe.Load(adventureLobbySceneBuildIndex);
     }
 
     /// <summary>Starts Classic; <paramref name="pirate"/> picks Pirate mode instead of the plain Classic.</summary>
@@ -196,7 +196,7 @@ public class AppManager : Singleton<AppManager>
         }
 
         Debug.Log($"[AppManager] LoadClassicGame -> loading scene {classicGameSceneBuildIndex}");
-        SceneManager.LoadScene(classicGameSceneBuildIndex);
+        BlockArmadaWipe.Load(classicGameSceneBuildIndex);
     }
 
     public void StartAdventureGameFromLobby()

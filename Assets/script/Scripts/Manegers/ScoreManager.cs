@@ -22,6 +22,9 @@ public class ScoreManager : Singleton<ScoreManager>
     /// <summary>The Block Armada scoring rule and its streak (Classic only).</summary>
     public BlockArmadaScoreRules BlockArmadaRules { get; } = new BlockArmadaScoreRules();
 
+    /// <summary>The best score of Pirate mode, also on screens without a ScoreManager.</summary>
+    public static int PirateBest => PlayerPrefs.GetInt(HIGH_SCORE_BLOCK_ARMADA, 0);
+
     private static string HighScoreKey => BlockArmadaFeatures.Scoring ? HIGH_SCORE_BLOCK_ARMADA : HIGH_SCORE;
 
     [Header("Animated Score")]
