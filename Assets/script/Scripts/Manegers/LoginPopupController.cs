@@ -51,6 +51,7 @@ public class LoginPopupController : MonoBehaviour
             var go = Instantiate(prefab);
             go.name = "LoginPopup";
             DontDestroyOnLoad(go);
+            BlockArmadaPixelFont.Dress(go);
             instance = go.GetComponent<LoginPopupController>();
         }
         instance.Open();

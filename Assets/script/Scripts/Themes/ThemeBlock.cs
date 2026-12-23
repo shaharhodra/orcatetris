@@ -16,10 +16,6 @@ public class ThemeBlock : MonoBehaviour
     public void MarkAsPlaced()
     {
         isPlacedOnGrid = true;
-        // Classic: every block on the board is one colour, so the random colours aren't read
-        // as a colour-matching goal. The tray keeps its colours.
-        if (BlockArmadaFeatures.MonoBoard)
-            variantSeed = 0;
         // Re-apply current theme with placed color
         if (ThemeManager.instance != null && ThemeManager.instance.CurrentTheme != null)
             ApplyTheme(ThemeManager.instance.CurrentTheme, instant: true);
@@ -48,7 +44,10 @@ public class ThemeBlock : MonoBehaviour
         ThemeManager.OnThemeChanged -= HandleThemeChanged;
     }
 
-    // While still sitting in the shape tray (not yet placed), a block keeps
+    // Classic: a piece never changes colour by being placed. A run starts in mixed colours, and
+    // clearing the whole board brings a new sea with one colour of its own: the pieces waiting in
+    // the tray take it at once, together with the board.
+    // Adventure: while still sitting in the shape tray (not yet placed), a block keeps
     // whatever theme it spawned with — a full-board-clear theme switch shouldn't
     // visibly change a shape the player is currently looking at/deciding whether
     // to place. MarkAsPlaced() re-applies the current theme once it lands on the
@@ -62,7 +61,7 @@ public class ThemeBlock : MonoBehaviour
             if (!instant) return;
             keptSprite = null;
         }
-        else if (!isPlacedOnGrid)
+        else if (!isPlacedOnGrid && !BlockArmadaFeatures.InClassic)
             return;
         ApplyTheme(theme, instant);
     }

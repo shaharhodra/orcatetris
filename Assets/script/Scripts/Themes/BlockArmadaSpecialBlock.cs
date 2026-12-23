@@ -204,6 +204,7 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
             var go = new GameObject("BA_Count", typeof(RectTransform));
             go.transform.SetParent(transform, false);
             countText = go.AddComponent<TMPro.TextMeshPro>();
+            BlockArmadaPixelFont.Use(countText);
             Vector2 size = block.sprite.bounds.size;
             // A round red badge in the corner, with the count big on it, so it reads at a glance.
             Vector3 corner = (Vector3)(Vector2)block.sprite.bounds.center + new Vector3(size.x * 0.25f, -size.y * 0.25f, 0f);

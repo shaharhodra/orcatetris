@@ -425,15 +425,21 @@ public static class BlockArmadaPixelArt
             Star(g, cx, cy, r, r * .55f, 14, turn, star, 7);
             Star(g, cx, cy, r * .7f, r * .4f, 14, -turn, White, 9);
         }
+        Letters(g, word, cx, cy, k, letters, shadow);
+
+        if (string.IsNullOrEmpty(sub) || age <= 140f) return;
+        float sx = Round(cx - BlockArmadaPixelFont.Width(sub, 1) / 2f), sy = Round(cy - 3.5f * k) + 7 * k + 7;
+        foreach (Vector2Int d in ThinEdge) BlockArmadaPixelFont.Draw(g, sub, sx + d.x, sy + d.y, 1, Outline);
+        BlockArmadaPixelFont.Draw(g, sub, sx, sy, 1, subColor);
+    }
+
+    /// <summary>The letters of a big word at size k, with their thick outline and shadow, centred on (cx, cy).</summary>
+    public static void Letters(IBlockArmadaCanvas g, string word, float cx, float cy, int k, Color32[] letters, Color32 shadow)
+    {
         float x = Round(cx - BlockArmadaPixelFont.Width(word, k) / 2f), y = Round(cy - 3.5f * k);
         BlockArmadaPixelFont.Draw(g, word, x + k, y + k + 1, k, shadow);
         foreach (Vector2Int d in ThickEdge) BlockArmadaPixelFont.Draw(g, word, x + d.x, y + d.y, k, Outline);
         BlockArmadaPixelFont.Draw(g, word, x, y, k, letters);
-
-        if (string.IsNullOrEmpty(sub) || age <= 140f) return;
-        float sx = Round(cx - BlockArmadaPixelFont.Width(sub, 1) / 2f), sy = y + 7 * k + 7;
-        foreach (Vector2Int d in ThinEdge) BlockArmadaPixelFont.Draw(g, sub, sx + d.x, sy + d.y, 1, Outline);
-        BlockArmadaPixelFont.Draw(g, sub, sx, sy, 1, subColor);
     }
 
     /// <summary>A short outlined text, centred on cx, its top at y.</summary>

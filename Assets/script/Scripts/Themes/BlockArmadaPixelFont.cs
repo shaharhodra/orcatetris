@@ -1,12 +1,15 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.TextCore.LowLevel;
+using UnityEngine.UI;
 
 // Block Armada's pixel lettering. The HTML game uses PP NeueBit Bold, which needs its own licence;
 // until there is one, this is Jersey 15 (SIL Open Font License, see BA_PixelFont_License.txt),
 // which is close to it in weight and height. To change it, replace Resources/BA_PixelFont.ttf
-// and the letters below.
+// and the letters below. The whole game is written in it: every scene is dressed when it loads,
+// and whatever is made later from a prefab is dressed where it is made.
 //   Asset - the font for ordinary texts (TextMeshPro), made from the ttf the first time it is asked for.
 //   Draw  - the same letters painted pixel by pixel, for the big words.
 public static class BlockArmadaPixelFont
@@ -43,6 +46,51 @@ public static class BlockArmadaPixelFont
         if (text == null) return;
         TMP_FontAsset pixel = Asset(text.font);
         if (pixel != null) text.font = pixel;
+    }
+
+    // ---- the whole game ----
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void DressEveryScene()
+    {
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+        SceneManager.sceneLoaded += HandleSceneLoaded;
+    }
+
+    private static void HandleSceneLoaded(Scene scene, LoadSceneMode _)
+    {
+        foreach (GameObject root in scene.GetRootGameObjects()) Dress(root);
+    }
+
+    /// <summary>
+    /// Puts every text under an object in the pixel font, hidden ones too. The sizes were chosen for
+    /// other fonts, so each is changed to keep the letters as tall as they were.
+    /// </summary>
+    public static void Dress(GameObject root)
+    {
+        if (root == null) return;
+        foreach (TMP_Text text in root.GetComponentsInChildren<TMP_Text>(true))
+        {
+            TMP_FontAsset old = text.font;
+            TMP_FontAsset pixel = Asset(old);
+            if (pixel == null || old == pixel) continue;
+            float same = old != null ? CapitalHeight(old) / CapitalHeight(pixel) : 1f;
+            text.font = pixel;
+            text.fontStyle &= ~FontStyles.Bold;            // the letters are heavy enough
+            text.fontSize *= same;
+            text.fontSizeMax *= same;
+        }
+        // The few texts that are not TextMeshPro take the ttf itself.
+        var ttf = Resources.Load<Font>(ResourcePath);
+        if (ttf == null) return;
+        foreach (Text text in root.GetComponentsInChildren<Text>(true)) text.font = ttf;
+    }
+
+    // How tall a capital is at font size 1.
+    private static float CapitalHeight(TMP_FontAsset font)
+    {
+        var face = font.faceInfo;
+        return face.capLine > 0f && face.pointSize > 0f ? face.capLine * face.scale / face.pointSize : CapHeight / 27f;
     }
 
     // ---- letters as pixels ----

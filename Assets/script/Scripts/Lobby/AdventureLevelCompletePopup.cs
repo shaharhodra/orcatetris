@@ -95,6 +95,8 @@ public class AdventureLevelCompletePopup : MonoBehaviour
         
         ShapeDragHandler.InputBlocked = true;
 
+		ComboUIBridge.HideWords();
+
 		// Update texts
 		int nextLevel = 1;
         if (PlayerManeger.instance?.PlayerProgress != null)
