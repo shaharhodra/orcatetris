@@ -111,6 +111,9 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         scaleTween = transform.DOScale(originalScale * idleFactor, 0.2f).SetEase(Ease.OutQuad);
     }
 
+    /// <summary>Shifts the piece's resting place sideways, in world units.</summary>
+    public void ShiftHome(float x) => startPos += new Vector3(x, 0f, 0f);
+
     /// <summary>Where the piece rests when it is not held.</summary>
     public Vector3 Home => startPos;
 
@@ -572,6 +575,10 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
             currentGhostColor = Color.white;
 
         currentGhostColor.a = Mathf.Clamp(ghostAlpha, 0.1f, 0.9f);
+
+        // In Pirate mode the place it will land shows the piece's own colours.
+        if (BlockArmadaFeatures.InPirate)
+            currentGhostColor = new Color(1f, 1f, 1f, 0.4f);
 
         var renderers = currentGhost.GetComponentsInChildren<SpriteRenderer>();
         foreach (var r in renderers)

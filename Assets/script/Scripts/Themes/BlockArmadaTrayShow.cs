@@ -77,12 +77,34 @@ public class BlockArmadaTrayShow : MonoBehaviour
         {
             slot++;
             if (pieces.Exists(p => p.shape == shape) || !shape.TryGetComponent(out ShapeDragHandler handler)) continue;
-            pieces.Add(new Piece
+            var piece = new Piece
             {
                 shape = shape, handler = handler, slot = slot, born = now, scale = shape.transform.localScale,
                 tiles = shape.GetComponentsInChildren<ThemeBlock>()
-            });
+            };
+            pieces.Add(piece);
+            if (handler.IsResting) KeepOnScreen(piece);
         }
+    }
+
+    // A long piece in an outer slot moves in, so that none of it hangs off the screen.
+    private void KeepOnScreen(Piece p)
+    {
+        Camera cam = Camera.main;
+        float size = Tiles(p);
+        if (cam == null || corners.Count == 0) return;
+        const float margin = 3f;
+        float depth = Mathf.Abs(cam.transform.position.z - board.transform.position.z);
+        float min = BlockArmadaLayout.WorldToBoard(board, cam.ViewportToWorldPoint(new Vector3(0f, .5f, depth))).x + margin;
+        float max = BlockArmadaLayout.WorldToBoard(board, cam.ViewportToWorldPoint(new Vector3(1f, .5f, depth))).x - margin;
+        float left = float.MaxValue, right = float.MinValue;
+        foreach (Vector2 c in corners)
+        {
+            left = Mathf.Min(left, c.x);
+            right = Mathf.Max(right, c.x + size);
+        }
+        float shift = left < min ? min - left : right > max ? max - right : 0f;
+        if (shift != 0f) p.handler.ShiftHome(shift * board.cellSize / BlockArmadaPixelLayer.Cell);
     }
 
     // In its slot, and nothing else is moving it (a piece in the save box is left alone).

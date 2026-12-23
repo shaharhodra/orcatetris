@@ -53,7 +53,6 @@ public class BlockArmadaTimer : MonoBehaviour
             BlockArmadaTimeBar.Current.Flash(Gold);
             BlockArmadaTimeBar.Current.KickHat();
         }
-        Banner("FULL TIME!", new Color(0.55f, 1f, 0.69f));
         BlockArmadaSound.Play("fullTime");
     }
 

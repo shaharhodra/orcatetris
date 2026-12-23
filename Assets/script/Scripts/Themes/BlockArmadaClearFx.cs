@@ -17,7 +17,7 @@ public class BlockArmadaClearFx : MonoBehaviour
         public float at, charge;
         public BlockArmadaSpecial special;
         public int col, row;
-        public bool alongRow, alongColumn, burst;
+        public bool alongRow, alongColumn, burst, charging;
         public Color32[] ramp;
     }
     private struct Shot { public bool row; public int index, cells; public float at; }
@@ -228,7 +228,11 @@ public class BlockArmadaClearFx : MonoBehaviour
                     if (p.charge > 0f) p.block.transform.position = p.place;
                     p.block.transform.localScale = p.scale * (size / 19f);
                 }
-                else Destroy(p.block);
+                else
+                {
+                    p.block.transform.DOKill();
+                    Destroy(p.block);
+                }
             }
             if (age >= 70f && !p.burst)
             {
@@ -286,6 +290,12 @@ public class BlockArmadaClearFx : MonoBehaviour
     // A special charges up in its own way before it goes off.
     private void ChargeUp(Pop p, float t)
     {
+        if (!p.charging)
+        {
+            p.charging = true;
+            p.block.transform.DOKill(true);                // it has landed
+            p.block.transform.localScale = p.scale;
+        }
         float scale = BlockArmadaFxArt.WindUpPose(p.special, p.col, p.row, t, now, out Vector2 offset);
         float px = board != null ? board.cellSize / BlockArmadaPixelLayer.Cell : 0f;
         p.block.transform.localScale = p.scale * scale;

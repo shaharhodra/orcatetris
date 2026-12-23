@@ -215,7 +215,7 @@ public class BlockArmadaAlerts : MonoBehaviour
 
         // Where it rests: lower when the orca's plaque or her button is showing.
         BlockArmadaOrca orca = BlockArmadaOrca.Current;
-        float rest = orca != null && orca.Ready && !BlockArmadaOrca.Busy ? 66f : orca != null && orca.PlaqueShowing ? 52f : 30f;
+        float rest = orca != null && orca.Ready ? 66f : orca != null && orca.PlaqueShowing ? 52f : 30f;
         // On a short screen there is no room for it over the ships: it comes over the board's top rows instead.
         if (BlockArmadaLayout.BarTop < BannerNeeds) rest = BlockArmadaLayout.BoardTop + 8f;
         float y = age < 320f ? -34f + (rest + 34f) * BackOut(age / 320f)

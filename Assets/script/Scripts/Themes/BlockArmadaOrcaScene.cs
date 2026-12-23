@@ -10,6 +10,7 @@ public class BlockArmadaOrcaScene : MonoBehaviour, IBlockArmadaCanvas
     private const float W = 195f, DesignH = 422f, Stripe = 16f, BarHeight = 46f;
     private const float Rises = 120f, WordAt = 430f, LetterStep = 78f, WindsUp = 1080f, Goes = 1300f, End = 1520f;
     private const string Call = "ORCAAA!";
+    private const int SortingOrder = 1000;
 
     private static Texture2D field;
 
@@ -18,7 +19,8 @@ public class BlockArmadaOrcaScene : MonoBehaviour, IBlockArmadaCanvas
     private Image[] trail;
     private Image shadow, orca, flash;
     private Action done;
-    private float start, height, slide;
+    private Canvas canvas;
+    private float played, height, slide;                 // played in ms
     private BlockArmadaPixelLayer paintOn;
     private Vector2 kick;
 
@@ -39,7 +41,10 @@ public class BlockArmadaOrcaScene : MonoBehaviour, IBlockArmadaCanvas
         rt.offsetMin = rt.offsetMax = Vector2.zero;
         var scene = go.AddComponent<BlockArmadaOrcaScene>();
         scene.done = done;
-        scene.start = Time.unscaledTime;
+        // Over everything, also what is on other canvases, such as the home button.
+        scene.canvas = go.GetComponent<Canvas>();
+        scene.canvas.overrideSorting = true;
+        scene.canvas.sortingOrder = SortingOrder;
         scene.Build(root, orcaFront);
         scene.Update();
         BlockArmadaSound.Play("orcaCall");
@@ -77,7 +82,12 @@ public class BlockArmadaOrcaScene : MonoBehaviour, IBlockArmadaCanvas
 
     private void Update()
     {
-        float age = (Time.unscaledTime - start) * 1000f;
+        // It waits, out of sight, while the pause screen or a popup is up.
+        bool covered = BlockArmadaFx.PopupShowing() || BlockArmadaEndScreen.Showing || BlockArmadaTutorial.Showing;
+        canvas.enabled = !covered;
+        if (covered) return;
+        played += Mathf.Min(Time.unscaledDeltaTime, .05f) * 1000f;
+        float age = played;
         if (age >= End)
         {
             Action after = done;
