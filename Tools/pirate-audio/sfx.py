@@ -45,3 +45,25 @@ def bell(f=620):
     q=t(1.8);return sum(np.sin(2*np.pi*f*m*q)*np.exp(-q*k)*v for m,k,v in((1,2.4,.8),(2.0,3.4,.5),(2.74,4.5,.45),(5.4,9,.25),(.5,2,.3)))
 save('bell',verb(mix((0,bell(),1),(.28,bell(),.9)),1.,.25),.6)
 save('game_over',verb(mix((0,bell(310),1),(.9,bell(310),.8),(1.0,boom(1.2,.2),.5)),1.8,.4),.75)
+# small cues, and two short tunes on the soundfont
+save('hint',verb(mix((0,coin(1900),.7),(.07,coin(2500),.6)),.4,.25),.4)
+save('symbol_grow',verb(mix((0,wood(520,.09),.6),(0,coin(1500),.35)),.2,.15),.45)
+save('symbol_reached',verb(mix((0,coin(2300),.8),(.02,wood(260,.1),.5)),.25,.15),.55)
+import mido,subprocess,os,tempfile
+def tune(name,notes,pk,guns=()):
+    d=tempfile.mkdtemp();mf=mido.MidiFile(ticks_per_beat=480);tr=mido.MidiTrack();mf.tracks.append(tr);ev=[]
+    tr.append(mido.MetaMessage('set_tempo',tempo=mido.bpm2tempo(168)))
+    for c,p in((0,21),(1,40),(2,43),(3,61)):tr.append(mido.Message('program_change',channel=c,program=p))
+    for c,n,t,l in notes:ev+=[(int(t*240),1,c,n),(int((t+l*.92)*240),0,c,n)]
+    last=0
+    for t,on,c,n in sorted(ev):tr.append(mido.Message('note_on',channel=c,note=n,velocity=104*on,time=t-last));last=t
+    mf.save(d+'/a.mid')
+    subprocess.run(['fluidsynth','-ni','-q','-g','0.6','-r','44100','-F',d+'/a.wav','/usr/share/sounds/sf2/FluidR3_GM.sf2',d+'/a.mid'],check=True,stdout=subprocess.DEVNULL)
+    x=wavfile.read(d+'/a.wav')[1].astype(float).mean(1);x/=np.abs(x).max();x=x[:int(3.4*R)]
+    save(name,mix((0,x,1),*[(t,boom(.9),.6) for t in guns]),pk)
+# D major lift: win; two bars of the same, shorter, for the next level and the good-news popup
+W=[(62,0,1),(66,1,1),(69,2,1),(74,3,2),(69,5,1),(74,6,1),(76,7,1),(78,8,4)]
+tune('level_complete',[(c,n+o,t,l) for n,t,l in W for c,o in((0,0),(1,0))]+[(2,38,0,3),(2,45,3,3),(2,38,6,2),(2,38,8,4),(3,62,8,4),(3,66,8,4),(3,69,8,4)],.75,(1.43,))
+N=[(69,0,1),(74,1,1),(78,2,2)]
+tune('next_level',[(0,n,t,l) for n,t,l in N]+[(2,38,0,2),(2,45,2,2)],.6)
+tune('good_news',[(c,n,t,l) for n,t,l in[(66,0,1),(69,1,1),(74,2,1),(78,3,3)] for c in(0,1)]+[(2,38,0,3),(2,38,3,3),(3,62,3,3),(3,66,3,3),(3,69,3,3)],.7)
