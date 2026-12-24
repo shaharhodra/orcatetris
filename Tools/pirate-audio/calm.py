@@ -33,6 +33,12 @@ class Song:
     def bass(s,c,ch,t,bar,v):
         r=chord(ch)[0]-12;s.n(c,r if r>=33 else r+12,t,bar*.95,v)
 def render(name,s,length,bpm,prog,wave,rms=-20.):
+    # A note still sounding when the same key comes again ends just before it, or its "off" would cut the new one.
+    notes=sorted((s.ev[i][0],s.ev[i][2],s.ev[i][3],s.ev[i+1][0],s.ev[i][4]) for i in range(0,len(s.ev),2));first={};ev=[]
+    for t,c,k,e,v in reversed(notes):
+        nxt=first.get((c,k),length+min(q[0] for q in notes if q[1:3]==(c,k)));first[c,k]=t
+        ev+=[(t,1,c,k,v),(max(t+.05,min(e,nxt-.04)),0,c,k,0)]
+    s.ev=ev
     mf=mido.MidiFile(ticks_per_beat=480);tr=mido.MidiTrack();mf.tracks.append(tr)
     tr.append(mido.MetaMessage('set_tempo',tempo=mido.bpm2tempo(bpm)))
     for c,(g,pan,vol,rev) in prog.items():
@@ -107,6 +113,6 @@ def opensea():      # 3: hardly a tune at all: long chords, surf and a few drops
                 for j in range(g.choice((2,3))):
                     s.n(1 if part!=1 else 2,ok[i],T+1+j*1.0,2.4,46-4*j);i=max(0,min(len(ok)-1,i+g.choice((-1,1))))
         t+=len(ch)*B
-    render('calm_3',s,t,76,{0:(46,50,74,85),1:(108,82,80,85),2:(46,84,76,90),4:(89,64,58,80),5:(32,64,76,40)},.4)
+    render('calm_3',s,t,76,{0:(46,50,74,85),1:(108,82,52,95),2:(46,84,76,90),4:(89,64,58,80),5:(32,64,76,40)},.4)
 if __name__=='__main__':
     with Pool(3) as P:[r.get() for r in [P.apply_async(f) for f in(harbour,nightwatch,opensea)]]
