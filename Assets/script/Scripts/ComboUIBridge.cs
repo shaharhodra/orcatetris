@@ -18,7 +18,6 @@ public class ComboUIBridge : MonoBehaviour
 
     // תמונה נוספת שמופיעה כאשר מנקים יותר משורה אחת בצעד אחד ("מדהים")
     [SerializeField] private Image amazingImage;
-    [SerializeField] private float amazingDuration = 2f;
     [SerializeField] private float amazingTweenDuration = 0.15f;
 
     [Header("Screen Shake")]
@@ -153,33 +152,35 @@ public class ComboUIBridge : MonoBehaviour
         // אם נמחקו יותר משורה אחת בצעד הזה, נציג אנימציה נפרדת של תמונת "מדהים"
         if (args.LinesClearedThisStep > 1 && amazingImage != null)
         {
-            ShowWord("AMAZING!", amazingDuration);
+            ShowWord("AMAZING!");
 
             // Grid glow particle runs for exactly as long as this popup stays on screen
             // (scale-in + hold + scale-out), so it's tied to the "Amazing" moment only.
-            ThemeManager.instance?.PlayGridGlowBurst(amazingTweenDuration * 2f + amazingDuration);
+            ThemeManager.instance?.PlayGridGlowBurst(amazingTweenDuration * 2f + PraiseSeconds);
         }
     }
 
-    private const float AdventureWordSeconds = 0.9f;
+    private const float PraiseSeconds = 0.9f;
 
     /// <summary>Adventure has no combo: a move that clears two lines or more gets GREAT! or AMAZING!, shown and said.</summary>
     public void PraiseMove(int lines)
     {
         BlockArmadaWordRules.ForMove(lines, 1, out string word, out _);
         if (word == null) return;
-        if (amazingImage != null) ShowWord(word, AdventureWordSeconds);
+        if (amazingImage != null) ShowWord(word);
         SoundManager.instance?.SayWord(word);
     }
 
-    // The word in the AMAZING picture's place: it pops in, stays a while and shrinks away.
-    private void ShowWord(string word, float seconds)
+    // The praise word, in the sky between the ships so that the board stays clear for the next move:
+    // it pops in, stays a moment and shrinks away.
+    private void ShowWord(string word)
     {
         amazingTween?.Kill();
 
         if (amazingWord == null)
-            amazingWord = BlockArmadaWordPicture.Replace(amazingImage.rectTransform, BlockArmadaPixelArt.Green, BlockArmadaPixelArt.Hex(0x062a18));
+            amazingWord = BlockArmadaWordPicture.Replace(amazingImage.rectTransform, BlockArmadaPixelArt.Green, BlockArmadaPixelArt.Hex(0x062a18), BlockArmadaWordPicture.Small);
         amazingWord.Say(word);
+        BlockArmadaLayout.CentreAboveBoard(amazingImage.rectTransform);
         amazingImage.gameObject.SetActive(true);
         amazingImage.rectTransform.localScale = Vector3.zero;
 
@@ -190,7 +191,7 @@ public class ComboUIBridge : MonoBehaviour
             {
                 amazingTween = amazingImage.rectTransform
                     .DOScale(0f, amazingTweenDuration)
-                    .SetDelay(seconds)
+                    .SetDelay(PraiseSeconds)
                     .SetEase(Ease.InBack)
                     .OnComplete(() => amazingImage.gameObject.SetActive(false));
             });
