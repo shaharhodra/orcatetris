@@ -13,8 +13,8 @@ public class BlockArmadaTutorial : MonoBehaviour
 {
     public static BlockArmadaTutorial Current { get; private set; }
 
-    /// <summary>A card is up: the clock and the enemies wait.</summary>
-    public static bool Showing => Current != null && Current.card != null;
+    /// <summary>A card, or the first-launch tutorial, is up: the clock and the enemies wait.</summary>
+    public static bool Showing => BlockArmadaFirstMove.Showing || (Current != null && Current.card != null);
 
     public const string SeenPref = "ba_tut_seen";
     private const float TeachDelay = 0.7f;   // the tray settles before its card comes
@@ -90,7 +90,7 @@ public class BlockArmadaTutorial : MonoBehaviour
             return;
         }
         // Wait for a quiet moment: nothing dragged, no popup, the orca not aiming.
-        if (queue.Count == 0 || Time.time < readyAt || root == null) return;
+        if (queue.Count == 0 || Time.time < readyAt || root == null || BlockArmadaFirstMove.Showing) return;
         if (Input.GetMouseButton(0) || BlockArmadaFx.PopupShowing() || BlockArmadaOrca.Busy || BlockArmadaEndScreen.Showing) return;
         string key = queue.Next();
         PlayerPrefs.SetString(SeenPref, string.Join(",", seen));

@@ -62,6 +62,9 @@ public class BlockArmadaHud : MonoBehaviour
         BlockArmadaPixelFont.Use(r.bestText);
         BlockArmadaPixelFont.Use(r.coinsText);
 
+        // The first game after installing, in every mode: a finger shows how to place a piece.
+        BlockArmadaFirstMove.AttachIfNew(gameObject);
+
         // The shine that rolls over the gems on the board.
         gameObject.AddComponent<BlockArmadaGemShine>();
 
