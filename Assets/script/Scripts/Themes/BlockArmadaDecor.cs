@@ -20,6 +20,7 @@ public class BlockArmadaDecor : ScriptableObject
 
     [Header("HUD")]
     public Sprite homeButton;      // ui/buttons/button_home_square
+    public Sprite settingsButton;  // ui/buttons/button_settings_wheel (a ship's wheel)
     public Sprite hudBox;          // ui/hud/hud_box_blank
     public Sprite starIcon;        // ui/hud/star_score
     public Sprite coinIcon;        // ui/icons/icon_coin

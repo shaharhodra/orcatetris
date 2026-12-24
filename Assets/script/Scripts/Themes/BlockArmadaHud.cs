@@ -36,7 +36,7 @@ public class BlockArmadaHud : MonoBehaviour
     private static readonly Rect HomeRect = new Rect(5f, 5f, 26f, 29f);
     private static readonly Rect ScoreRect = new Rect(35f, 7f, 64f, 25f);
     private static readonly Rect BestRect = new Rect(103f, 7f, 64f, 25f);
-    private static readonly Rect SettingsRect = new Rect(170f, 6f, 22f, 22f);
+    private static readonly Rect SettingsRect = new Rect(169f, 5f, 23f, 29f);
     private static readonly Rect CoinsRect = new Rect(74f, 36f, 50f, 20f);
 
     private static readonly Color Gold = new Color(1f, 0.84f, 0.35f, 1f);
@@ -143,9 +143,18 @@ public class BlockArmadaHud : MonoBehaviour
             if (r.oldCoinImage != null) r.oldCoinImage.enabled = false;
         }
 
-        // Settings: same button, moved into the bar.
+        // Settings: same button, as a ship's wheel on the home button's square.
         if (r.settingsButton != null)
+        {
+            var img = r.settingsButton.GetComponent<Image>();
+            if (img != null && decor.settingsButton != null)
+            {
+                img.sprite = decor.settingsButton;
+                img.color = Color.white;
+                img.preserveAspect = false;
+            }
             Track(r.settingsButton, SettingsRect);
+        }
 
         if (r.adventureTargets != null)
             BuildGoals(r.adventureTargets, decor);
