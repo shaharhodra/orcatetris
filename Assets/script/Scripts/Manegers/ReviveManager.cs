@@ -47,7 +47,6 @@ public class ReviveManager : MonoBehaviour
     private int usedRevives;
     private bool popupOpen;
     private bool adShowing;
-    private bool playGoesOn;        // the save box still takes a piece: turning the offer down ends nothing
     private Coroutine reviveCountdownCoroutine;
     private Tween countdownShakeTween;
     private int lastDisplayedSecond = -1;
@@ -163,33 +162,6 @@ public class ReviveManager : MonoBehaviour
             return;
         }
 
-        playGoesOn = false;
-        OfferRevive();
-    }
-
-    /// <summary>
-    /// Pirate mode: no piece has a place on the board, but the save box can still take the last one.
-    /// Offers a revive; without it the game goes on.
-    /// </summary>
-    public void OfferReviveBesideBox()
-    {
-        if (IsPopupOpen || !CanRevive)
-            return;
-        playGoesOn = true;
-        OfferRevive();
-    }
-
-    // The offer was turned down, ran out, or its ad was not watched.
-    private void NotRevived()
-    {
-        if (playGoesOn)
-            playGoesOn = false;
-        else
-            TriggerGameOver();
-    }
-
-    private void OfferRevive()
-    {
         LogReviveEvent(AnalyticsManager.AnalyticsEvent.ReviveOffered);
 
         // Show revive popup with countdown
@@ -251,13 +223,13 @@ public class ReviveManager : MonoBehaviour
                 {
                     adShowing = false;
                     LogReviveEvent(AnalyticsManager.AnalyticsEvent.ReviveAdNotCompleted);
-                    NotRevived();
+                    TriggerGameOver();
                 });
         }
         else
         {
             LogReviveEvent(AnalyticsManager.AnalyticsEvent.ReviveAdNotCompleted);
-            NotRevived();
+            TriggerGameOver();
         }
     }
 
@@ -277,7 +249,7 @@ public class ReviveManager : MonoBehaviour
         LogReviveEvent(AnalyticsManager.AnalyticsEvent.ReviveDeclined);
 
         ClosePopup();
-        NotRevived();
+        TriggerGameOver();
     }
 
     public void ClosePopup()
@@ -318,7 +290,7 @@ public class ReviveManager : MonoBehaviour
         reviveCountdownCoroutine = null;
         LogReviveEvent(AnalyticsManager.AnalyticsEvent.ReviveTimedOut);
         ClosePopup();
-        NotRevived();
+        TriggerGameOver();
     }
 
     private void UpdateCountdownUI(float remaining)

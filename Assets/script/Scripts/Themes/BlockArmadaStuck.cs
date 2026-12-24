@@ -1,19 +1,18 @@
 using UnityEngine;
 
-// Pirate mode: sees that no piece has a place on the board and offers the revive, so that nobody
-// waits for the clock to run out. The check after each placed piece misses some of these: a piece
-// put in the save box is not a placed one, and an empty box counts as a move for the last piece.
+// Pirate mode: sees that the player has no move left and offers the revive, so that nobody waits for
+// the clock to run out. The check after each placed piece misses a piece put in the save box, which is
+// not a placed one. An open, empty box is a move for the last piece: no revive then, the player is to
+// find out alone that the piece can be saved.
 // Built by BlockArmadaHud, next to the clock.
 public class BlockArmadaStuck : MonoBehaviour
 {
     private const float LookEvery = 0.25f;
     private const float OfferAfter = 1f;            // the last piece and its clear are seen first
-    private const float OfferAfterWithBox = 4f;     // time to put the last piece in the box
 
     private ShapeTrayManager tray;
     private ReviveManager revive;
     private float lookIn, stuckFor;
-    private bool offeredWithBox;
 
     private void Start()
     {
@@ -30,27 +29,16 @@ public class BlockArmadaStuck : MonoBehaviour
         if (lookIn > 0f) return;
         lookIn = LookEvery;
 
-        if (tray.AnyPieceFits())
+        if (tray.HasAnyMoveAvailable())
         {
             stuckFor = 0f;
-            offeredWithBox = false;
             return;
         }
 
         stuckFor += LookEvery;
-        if (Holding()) return;
-
-        if (!tray.HasAnyMoveAvailable())
-        {
-            if (stuckFor < OfferAfter) return;
-            stuckFor = 0f;
-            revive.RequestRevive();
-        }
-        else if (!offeredWithBox && stuckFor >= OfferAfterWithBox)
-        {
-            offeredWithBox = true;
-            revive.OfferReviveBesideBox();
-        }
+        if (stuckFor < OfferAfter || Holding()) return;
+        stuckFor = 0f;
+        revive.RequestRevive();
     }
 
     // A piece is under the finger.
