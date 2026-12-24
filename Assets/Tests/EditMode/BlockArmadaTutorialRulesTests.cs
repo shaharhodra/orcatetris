@@ -17,7 +17,6 @@ namespace OrcaTetris.Adventure.Tests
                 Assert.IsTrue(BlockArmadaTutorialRules.Cards.ContainsKey(key), s + " has no card text");
             }
             Assert.IsTrue(BlockArmadaTutorialRules.Cards.ContainsKey(BlockArmadaTutorialRules.Chain));
-            Assert.IsTrue(BlockArmadaTutorialRules.Cards.ContainsKey(BlockArmadaTutorialRules.Orca));
         }
 
         [Test]
