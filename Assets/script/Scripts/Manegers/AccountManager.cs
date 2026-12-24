@@ -110,6 +110,15 @@ public class AccountManager : Singleton<AccountManager>
         wallet.Synced += _ => PlayerManeger.instance.OnWalletSynced();
         if (showAccountBadge) AccountBadge.Ensure(badgeAnchor, badgeOffset, badgeSize);
 
+#if UNITY_EDITOR
+        // Played as a new player (NewPlayerTrial): the account on this computer stays out of it.
+        if (NewPlayerTrial.Active)
+        {
+            IsReady = true;
+            await PromptGuestAsync();
+            return;
+        }
+#endif
         bool ok = await firebase.InitAsync();
         if (!ok)
         {
@@ -124,12 +133,15 @@ public class AccountManager : Singleton<AccountManager>
         lastPushedTicks = PlayerManeger.instance.PlayerProgress.UpdatedAtUtcTicks;
         IsReady = true;
 
-        if (promptLoginIfGuest && !promptedThisSession && IsAnonymousAccount)
-        {
-            promptedThisSession = true;
-            await Task.Delay((int)(promptLoginDelay * 1000));
-            if (this != null && IsAnonymousAccount) LoginPopupController.Show();
-        }
+        await PromptGuestAsync();
+    }
+
+    async Task PromptGuestAsync()
+    {
+        if (!promptLoginIfGuest || promptedThisSession || !IsAnonymousAccount) return;
+        promptedThisSession = true;
+        await Task.Delay((int)(promptLoginDelay * 1000));
+        if (this != null && IsAnonymousAccount) LoginPopupController.Show();
     }
 
     void Merge(PlayerManeger.PlayerProgressData cloudData)
