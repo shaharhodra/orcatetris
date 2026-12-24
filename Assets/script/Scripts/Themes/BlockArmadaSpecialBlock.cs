@@ -41,11 +41,12 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
 
         BlockArmadaSpecial type = BlockArmadaSpecial.None;
         bool chestAllowed = chests && BlockArmadaHold.Current != null && !BlockArmadaHold.Current.IsOpen && !ChestInPlay(tray);
+        if (!TestEveryTray) chestAllowed &= BlockArmadaTutorial.MayDealChest();   // new things come a few at a time
         int chestTray = TestEveryTray ? 1 : BlockArmadaHoldRules.ForceChestTray;
 
         // The ORCA letters come first, unless this tray must bring the first chest.
         BlockArmadaOrca caller = BlockArmadaOrca.Current;
-        if (orca && caller != null)
+        if (orca && caller != null && (TestEveryTray || BlockArmadaTutorial.MayDealLetter(caller.Collected)))
         {
             bool chestForced = chestAllowed && !chestDealt && traysDealt >= chestTray;
             if (BlockArmadaOrcaRules.DealLetter(traysDealt, TestEveryTray ? 0.0 : Random.value, caller.Used, caller.Ready,
@@ -61,6 +62,7 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
         {
             type = BlockArmadaHoldRules.Deal(traysDealt, TestEveryTray ? 0.0 : Random.value, Random.value,
                 specials, BlockArmadaFeatures.Timer, chestAllowed, chestDealt, chestTray);
+            if (!TestEveryTray && specials) type = BlockArmadaTutorial.Settle(type, chestAllowed);
             if (type == BlockArmadaSpecial.Chest) chestDealt = true;
         }
         else if (type == BlockArmadaSpecial.None && specials)

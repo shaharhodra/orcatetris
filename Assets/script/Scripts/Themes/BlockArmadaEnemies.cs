@@ -84,8 +84,8 @@ public class BlockArmadaEnemies : MonoBehaviour
 
         if (Now >= nextPirate)
         {
-            PirateTurn();
-            nextPirate = Now + (TestEarly ? 6f : BlockArmadaEnemyRules.PirateGap(Random.value, Wave));
+            bool came = PirateTurn();
+            nextPirate = Now + (TestEarly ? 6f : came ? BlockArmadaEnemyRules.PirateGap(Random.value, Wave) : BlockArmadaEnemyRules.SharkRetry);
         }
         if (Timer != null && Now >= nextShark)
         {
@@ -145,10 +145,17 @@ public class BlockArmadaEnemies : MonoBehaviour
         return false;
     }
 
-    private void PirateTurn()
+    // Whether they fired. An enemy the player has not met waits its turn (see BlockArmadaPace).
+    private bool PirateTurn()
     {
         List<Vector2Int> gems = PlainGems();
         bool chain = BlockArmadaEnemyRules.ShotIsChain(gems.Count, Random.value);
+        if (!MayCome(chain ? BlockArmadaTutorialRules.Chain : BlockArmadaTutorialRules.Skull))
+        {
+            chain = !chain;
+            if (chain && gems.Count < BlockArmadaEnemyRules.ChainMinGems) return false;
+            if (!MayCome(chain ? BlockArmadaTutorialRules.Chain : BlockArmadaTutorialRules.Skull)) return false;
+        }
         var pool = new List<Vector2Int>();
         if (chain)
         {
@@ -163,14 +170,17 @@ public class BlockArmadaEnemies : MonoBehaviour
                     if (!board.IsOccupied(c) && !Aimed(c)) pool.Add(c);
                 }
         }
-        if (pool.Count == 0) return;
+        if (pool.Count == 0) return true;
 
         var shot = new Shot { cell = pool[Random.Range(0, pool.Count)], chain = chain, at = Now };
         if (Stage != null) shot.act = Stage.Play(float.PositiveInfinity, (g, _) => DrawShot(g, shot));
         shots.Add(shot);
         BlockArmadaTutorial.Teach(chain ? BlockArmadaTutorialRules.Chain : BlockArmadaTutorialRules.Skull);
         BlockArmadaSound.Play("aim");
+        return true;
     }
+
+    private static bool MayCome(string enemy) => TestEarly || BlockArmadaTutorial.MayCome(enemy);
 
     // The aim on the cell, and the shot flying there from the pirates' gun.
     private void DrawShot(IBlockArmadaCanvas g, Shot s)
@@ -297,7 +307,8 @@ public class BlockArmadaEnemies : MonoBehaviour
     private bool SharkTurn()
     {
         List<Vector2Int> gems = PlainGems();
-        if (gems.Count < BlockArmadaEnemyRules.SharkMinGems) return false;
+        if (gems.Count < BlockArmadaEnemyRules.SharkMinGems || !MayCome(BlockArmadaTutorialRules.Shark)) return false;
+        BlockArmadaTutorial.Came(BlockArmadaTutorialRules.Shark);   // nothing else new while the fin circles
         Vector2Int cell = gems[Random.Range(0, gems.Count)];
         GameObject block = board.GetPlacedBlock(cell);
         BlockArmadaSound.Play("sharkArrive");

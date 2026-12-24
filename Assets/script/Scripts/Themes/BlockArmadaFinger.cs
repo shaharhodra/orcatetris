@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 // The look shared by the tutorials that show instead of tell: the screen goes dim, what matters
 // stays bright through windows, and a pixel-art finger does the move. It only draws and never
-// takes a touch, so the player can do the real thing under it. All places are in screen pixels.
+// takes a touch, so the player can do the real thing under it. The dark, the gold and the finger are
+// GuideOverlay's, which stops the game to explain something. All places are in screen pixels.
 //
 //   finger = BlockArmadaFinger.Create("MyTutorial");
 //   finger.Show = true;                 // fades in and out by itself
@@ -15,37 +17,8 @@ public class BlockArmadaFinger : MonoBehaviour
 {
     private const float GameWidth = 195f;      // the screen is this many game pixels across
     private const float FadeSeconds = 0.25f;
-    private const float Dim = 0.62f;
     private const int SortingOrder = 100;      // over the HUD
-    private const float Dot = 2f;              // one pixel of the hand, in game pixels
-
-    private static readonly Color32 Veil = new Color32(3, 18, 38, 255);
-    private static readonly Color32 Outline = new Color32(6, 20, 42, 255);
-    private static readonly Color32 Skin = new Color32(255, 255, 255, 255);
-    private static readonly Color32 Shade = new Color32(178, 208, 226, 255);
-
-    // o outline, w hand, s its shaded side. The fingertip is the middle of the top.
-    private static readonly string[] Hand =
-    {
-        "....oo........",
-        "...owwo.......",
-        "...owwo.......",
-        "...owwo.......",
-        "...owwooo.....",
-        "...owwowwoo...",
-        "...owwowwowoo.",
-        "oo.owwowwowowo",
-        "owoowwwwwwwwso",
-        "owwowwwwwwwwso",
-        ".owwwwwwwwwwso",
-        "..owwwwwwwwwso",
-        "..owwwwwwwwsso",
-        "...owwwwwwwso.",
-        "...owwwwwwsso.",
-        "....owwwwsso..",
-        "....oooooooo..",
-    };
-    private const float TipX = 5f, TipY = 1f;
+    private const float Dot = 2f;              // one pixel of the finger, in game pixels
 
     /// <summary>Whether it should be seen; it fades both ways.</summary>
     public bool Show;
@@ -65,7 +38,8 @@ public class BlockArmadaFinger : MonoBehaviour
 
     private readonly List<BlockArmadaFirstMoveRules.Box> open = new List<BlockArmadaFirstMoveRules.Box>();
     private CanvasGroup group;
-    private BlockArmadaPixelLayer veil, hand;
+    private BlockArmadaPixelLayer veil;
+    private Image hand;
     private bool leaving;
 
     public static BlockArmadaFinger Create(string name)
@@ -88,7 +62,12 @@ public class BlockArmadaFinger : MonoBehaviour
         finger.Content.anchorMin = Vector2.zero;
         finger.Content.anchorMax = Vector2.one;
         finger.Content.offsetMin = finger.Content.offsetMax = Vector2.zero;
-        finger.hand = BlockArmadaPixelLayer.Create(go.transform, "Hand", size);
+        finger.hand = new GameObject("Hand", typeof(RectTransform)).AddComponent<Image>();
+        finger.hand.transform.SetParent(go.transform, false);
+        finger.hand.sprite = GuideOverlay.HandSprite();
+        finger.hand.raycastTarget = false;
+        finger.hand.rectTransform.anchorMin = finger.hand.rectTransform.anchorMax = Vector2.zero;
+        finger.hand.rectTransform.pivot = GuideOverlay.HandTip;
         return finger;
     }
 
@@ -108,14 +87,13 @@ public class BlockArmadaFinger : MonoBehaviour
         {
             if (leaving) Destroy(gameObject);
             veil.Wipe();
-            hand.Wipe();
             return;
         }
 
         Vector2 size = GameSize();
         float px = size.x / Mathf.Max(1, Screen.width);     // game pixels per screen pixel
         DrawVeil(size, px);
-        DrawHand(size, px);
+        DrawHand(px);
     }
 
     private void DrawVeil(Vector2 size, float px)
@@ -126,37 +104,23 @@ public class BlockArmadaFinger : MonoBehaviour
 
         veil.GameSize = size;
         veil.Begin();
-        Color32 dark = BlockArmadaPixelArt.Fade(Veil, Dim);
+        Color32 dark = GuideOverlay.Dark;
         foreach (var b in BlockArmadaFirstMoveRules.Around(size.x, size.y, open))
             veil.Fill(b.X0, b.Y0, b.X1 - b.X0, b.Y1 - b.Y0, dark);
 
         float beat = 0.22f + 0.16f * Mathf.Sin(Time.unscaledTime * 5f);
-        Color32 light = BlockArmadaPixelArt.Fade(BlockArmadaPixelArt.White, beat);
+        Color32 light = BlockArmadaPixelArt.Fade(GuideOverlay.Gold, beat);
         for (int i = Windows.Count; i < open.Count; i++)
             veil.Fill(open[i].X0 + 1f, open[i].Y0 + 1f, open[i].X1 - open[i].X0 - 2f, open[i].Y1 - open[i].Y0 - 2f, light);
         veil.End();
     }
 
-    private void DrawHand(Vector2 size, float px)
+    private void DrawHand(float px)
     {
-        hand.GameSize = size;
-        hand.Begin();
         float dot = Dot * Mathf.Lerp(1.12f, 1f, Press);     // a little closer to the eye when it is up
-        float x0 = Tip.x * px - TipX * dot, y0 = size.y - Tip.y * px - TipY * dot;
-        for (int y = 0; y < Hand.Length; y++)
-        {
-            string row = Hand[y];
-            for (int x = 0; x < row.Length;)
-            {
-                int from = x;
-                char c = row[x];
-                while (x < row.Length && row[x] == c) x++;
-                if (c == '.') continue;
-                Color32 color = c == 'o' ? Outline : c == 's' ? Shade : Skin;
-                hand.Fill(x0 + from * dot, y0 + y * dot, (x - from) * dot, dot, BlockArmadaPixelArt.Fade(color, FingerAlpha));
-            }
-        }
-        hand.End();
+        hand.rectTransform.sizeDelta = hand.sprite.rect.size * (dot / px);
+        hand.rectTransform.anchoredPosition = Tip;
+        hand.color = new Color(1f, 1f, 1f, FingerAlpha);
     }
 
     private static BlockArmadaFirstMoveRules.Box ToGame(Rect r, Vector2 size, float px) =>

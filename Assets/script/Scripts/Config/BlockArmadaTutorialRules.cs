@@ -17,7 +17,11 @@ public static class BlockArmadaTutorialRules
     }
 
     public const string Bomb = "bomb", Anchor = "anchor", Tide = "tide", Hourglass = "time", Star = "star",
-        Chest = "chest", OrcaLetter = "orcaA", Orca = "orca", Skull = "skull", Chain = "chain", Shark = "shark";
+        Chest = "chest", OrcaLetter = "orcaA", Skull = "skull", Chain = "chain", Shark = "shark";
+
+    // Shown with a finger on the dimmed game instead of a card, once each: a piece goes in the save box,
+    // the orca's button is tapped, and her strike is aimed.
+    public const string ChestDemo = "chestDemo", OrcaDemo = "orcaDemo", AimDemo = "aimDemo";
 
     public static readonly Dictionary<string, Card> Cards = new Dictionary<string, Card>
     {
@@ -28,7 +32,6 @@ public static class BlockArmadaTutorialRules
         { OrcaLetter, new Card("ORCA LETTER", "THERE ARE 3 DIFFERENT ONES. CLEAR THEM ALL TO SPELL ORCAAA AND CALL THE ORCA. ONCE PER GAME", true) },
         { Chest, new Card("TREASURE", "CLEAR ITS LINE TO EARN A SAVE BOX. DROP A PIECE IN IT TO KEEP IT FOR LATER. ONE USE", true) },
         { Star, new Card("STARFISH", "CLEAR IT TO DOUBLE THE POINTS OF THAT MOVE", true) },
-        { Orca, new Card("ORCA", "TAP THE ORCA, THEN PICK A SPOT. SHE SMASHES A DOUBLE CROSS AND SENDS THE PIRATES FAR AWAY. ONCE PER GAME", true) },
         { Skull, new Card("CANNON SHOT", "THE PIRATES AIM AT A CELL. COVER IT BEFORE THE SHOT LANDS, OR CLEAR ITS LINE LATER", false) },
         { Chain, new Card("CHAINED GEM", "THE PIRATES LOCK A GEM. CLEAR ITS LINE ONCE TO BREAK THE CHAIN, THEN AGAIN TO CLEAR IT", false) },
         { Shark, new Card("SHARK BITE", "CLEAR IT BEFORE ITS COUNT HITS 0, OR IT BITES 10 SECONDS OFF YOUR TIME", false) },
