@@ -82,6 +82,13 @@ public class BlockArmadaHud : MonoBehaviour
             gameObject.AddComponent<BlockArmadaBoardShow>();
             gameObject.AddComponent<BlockArmadaTrayShow>();
         }
+        // The plain Classic takes only the shots along the cleared lines and what they earned.
+        else if (BlockArmadaFeatures.InClassic && r.scoreText != null)
+        {
+            RectTransform root = CanvasRoot(r.scoreText.transform);
+            gameObject.AddComponent<BlockArmadaClearFx>().Init(root);
+            gameObject.AddComponent<BlockArmadaPoints>().Init(root, r.scoreText.rectTransform);
+        }
 
         // Home: the back button wears the home square; its arrow is hidden.
         if (r.backButton != null && decor.homeButton != null)

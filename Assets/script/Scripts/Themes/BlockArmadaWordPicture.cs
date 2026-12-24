@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// A big word in Block Armada's pixel letters where a picture of a word used to be: plain Classic's
-// COMBO and AMAZING popups (ComboUIBridge). It sits in the picture's place and grows, shrinks and
+// A big word in Block Armada's pixel letters where a picture of a word used to be: the words of
+// plain Classic and Adventure (ComboUIBridge). It sits in the picture's place and grows, shrinks and
 // hides with it.
 public class BlockArmadaWordPicture : MonoBehaviour
 {
@@ -29,8 +29,11 @@ public class BlockArmadaWordPicture : MonoBehaviour
         return word;
     }
 
-    public void Say(string word)
+    /// <summary>Shows a word, in one line or two (split by a line break), in other colours if given.</summary>
+    public void Say(string word, Color32[] newLetters = null, Color32? newShadow = null)
     {
+        if (newLetters != null && newLetters != letters) { letters = newLetters; shown = null; }
+        if (newShadow.HasValue) shadow = newShadow.Value;
         RectTransform rt = layer.rectTransform;
         rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
         rt.anchoredPosition = Vector2.zero;
@@ -40,9 +43,16 @@ public class BlockArmadaWordPicture : MonoBehaviour
         if (word == shown) return;
         shown = word;
         int k = size;
-        while (k > 1 && BlockArmadaPixelFont.Width(word, k) > MaxWidth) k--;
+        string[] lines = word.Split('\n');
+        foreach (string line in lines)
+            while (k > 1 && BlockArmadaPixelFont.Width(line, k) > MaxWidth) k--;
+        float step = 7f * k + 3f, y = Size.y * 0.5f - (lines.Length - 1) * step * 0.5f;
         layer.Begin();
-        BlockArmadaPixelArt.Letters(layer, word, Size.x * 0.5f, Size.y * 0.5f, k, letters, shadow);
+        foreach (string line in lines)
+        {
+            BlockArmadaPixelArt.Letters(layer, line, Size.x * 0.5f, y, k, letters, shadow);
+            y += step;
+        }
         layer.End();
     }
 }

@@ -8,12 +8,12 @@ public sealed class ComboManager
 
     public int ComboCount { get; private set; }
     public int TotalLinesClearedInCombo { get; private set; }
+    /// <summary>Clearing moves in a row so far; the combo is counted from the second.</summary>
+    public int ClearsInARow { get; private set; }
     public bool IsActive => ComboCount > 0;
 
     // כמה ניסיונות הצבת צורה ברצף בלי שנמחקה אף שורה
     public int FailedAttemptsWithoutClear { get; private set; }
-
-    private const int MAX_FAILED_ATTEMPTS = 10;
 
     public ComboManager(MonoBehaviour runner)
     {
@@ -30,10 +30,11 @@ public sealed class ComboManager
 
         TotalLinesClearedInCombo += linesClearedThisStep;
 
-        // קומבו מתחיל רק מהשורה השנייה שנמחקה בסדרה
-        if (TotalLinesClearedInCombo >= 2)
+        // Moves are counted, not lines: two lines at once are one step, praised with their own word.
+        ClearsInARow++;
+        if (ClearsInARow >= 2)
         {
-            ComboCount = TotalLinesClearedInCombo - 1; // שורה שנייה = קומבו 1
+            ComboCount = ClearsInARow;
             var tier = GetTier(ComboCount);
             OnComboStep?.Invoke(new ComboEventArgs(ComboCount, linesClearedThisStep, TotalLinesClearedInCombo, tier));
         }
@@ -48,7 +49,7 @@ public sealed class ComboManager
 
         FailedAttemptsWithoutClear++;
 
-        if (FailedAttemptsWithoutClear >= MAX_FAILED_ATTEMPTS)
+        if (FailedAttemptsWithoutClear >= ClassicMoveRules.MissesThatEndCombo)
         {
             BreakCombo();
         }
@@ -65,6 +66,7 @@ public sealed class ComboManager
     private void ResetCombo()
     {
         ComboCount = 0;
+        ClearsInARow = 0;
         TotalLinesClearedInCombo = 0;
         FailedAttemptsWithoutClear = 0;
     }

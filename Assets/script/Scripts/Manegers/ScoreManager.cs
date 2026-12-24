@@ -22,6 +22,12 @@ public class ScoreManager : Singleton<ScoreManager>
     /// <summary>The Block Armada scoring rule and its streak (Classic only).</summary>
     public BlockArmadaScoreRules BlockArmadaRules { get; } = new BlockArmadaScoreRules();
 
+    /// <summary>What the last move in the plain Classic earned for its clear, for showing it over the board.</summary>
+    public int ClassicClearPoints { get; set; }
+
+    /// <summary>The best score when this game began; 0 when there was none.</summary>
+    public int BestToBeat { get; private set; }
+
     /// <summary>The best score of Pirate mode, also on screens without a ScoreManager.</summary>
     public static int PirateBest => PlayerPrefs.GetInt(HIGH_SCORE_BLOCK_ARMADA, 0);
 
@@ -53,7 +59,7 @@ public class ScoreManager : Singleton<ScoreManager>
             AppManager.instance.OnDataLoaded += HandleOnDataLoaded;
 
         HandleLevelDataLoaded();
-		MaxScore = GetUserHighScore();
+		MaxScore = BestToBeat = GetUserHighScore();
         OnMaxScoreUpdatedEvent?.Invoke(MaxScore);
     }
 
@@ -294,7 +300,7 @@ public class ScoreManager : Singleton<ScoreManager>
     public void Restart ()
     {
         ResetScore();
-        MaxScore = GetUserHighScore();
+        MaxScore = BestToBeat = GetUserHighScore();
         OnMaxScoreUpdatedEvent?.Invoke(MaxScore);
         targetScore = Score;
     }

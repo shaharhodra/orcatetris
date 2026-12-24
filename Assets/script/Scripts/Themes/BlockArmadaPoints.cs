@@ -3,7 +3,7 @@ using UnityEngine;
 
 // The points over the board in Pirate mode, as in the HTML game: a +1 on every gem just placed,
 // which then flies to the score, and what a clear earned, rising from the cleared lines, with the
-// seconds it gave back. Only the look: the score itself is already counted. Built by BlockArmadaHud.
+// seconds it gave back. The plain Classic shows only what a clear earned, smaller. Only the look: the score itself is already counted. Built by BlockArmadaHud.
 // Runs after BlockArmadaBigWords, so the points are drawn over the words' star.
 [DefaultExecutionOrder(10)]
 public class BlockArmadaPoints : MonoBehaviour
@@ -60,7 +60,7 @@ public class BlockArmadaPoints : MonoBehaviour
 
     private void HandlePlaced(List<Vector2Int> cells)
     {
-        if (board == null) return;
+        if (board == null || !BlockArmadaFeatures.InPirate) return;
         for (int i = 0; i < cells.Count; i++)
             pluses.Add(new Plus
             {
@@ -75,6 +75,17 @@ public class BlockArmadaPoints : MonoBehaviour
         float first = now + BlockArmadaClearRules.FirstPopMs;
         int points = ScoreManager.instance != null ? ScoreManager.instance.BlockArmadaRules.LastClearPoints : 0;
         Vector2 centre = BlockArmadaClearFx.Current != null ? BlockArmadaClearFx.Current.Centre : new Vector2(88f, 88f);
+        if (!BlockArmadaFeatures.InPirate)
+        {
+            int earned = ScoreManager.instance != null ? ScoreManager.instance.ClassicClearPoints : 0;
+            if (earned > 0)
+                popups.Add(new Popup
+                {
+                    text = "+" + earned, at = centre + new Vector2(0f, -4f), rise = 16f, start = first + 100f, life = 800f, size = 1,
+                    color = BlockArmadaPixelArt.Hex(0xffe98f), outline = BlockArmadaPixelArt.Hex(0x4a2a08)
+                });
+            return;
+        }
         // The points rise from the lines; when a big word comes there, they go right under it instead.
         int streak = ScoreManager.instance != null ? ScoreManager.instance.BlockArmadaRules.Streak : 1;
         BlockArmadaWordRules.ForMove(result.LinesCleared, streak, out string word, out _);

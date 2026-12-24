@@ -972,7 +972,7 @@ public class GridBoard : MonoBehaviour
             powersFired = BlockArmadaEndRules.CountPowers(specials, shouldClear);
         }
 
-        // Block Armada, Pirate mode: the cleared blocks burst one by one as a cannon ball passes
+        // Block Armada, Classic: the cleared blocks burst one by one as a cannon ball passes
         // (only the look: the cells are free at once). Planned here, before the specials go off,
         // so their effects wait for their turn too.
         BlockArmadaClearFx clearFx = BlockArmadaClearFx.Current;

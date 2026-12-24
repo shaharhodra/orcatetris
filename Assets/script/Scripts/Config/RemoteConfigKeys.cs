@@ -74,6 +74,9 @@ public static class RemoteConfigKeys
     // The plain Classic's scoring (Pirate mode scores with the ba_* rules instead).
     public const string ScorePerPlacedCell = "score_per_placed_cell";
     public const string ScorePerClearedCell = "score_per_cleared_cell";
+    public const string ClassicComboStep = "classic_combo_step"; // added to a clear's multiplier for each clearing move in a row (0.1 = 10%)
+    public const string ClassicComboMaxSteps = "classic_combo_max_steps"; // most combo steps that count
+    public const string ClassicBoardClearBonus = "classic_board_clear_bonus"; // points for emptying the whole board
 
     // ---- Revive and economy ------------------------------------------------------------------
     public const string ReviveMaxPerRun = "revive_max_per_run";
@@ -188,6 +191,9 @@ public static class RemoteConfigKeys
         { ClassicRandomInitialShapes, (0, 10) },
         { ScorePerPlacedCell, (0, 10000) },
         { ScorePerClearedCell, (0, 10000) },
+        { ClassicComboStep, (0, 5) },
+        { ClassicComboMaxSteps, (0, 100) },
+        { ClassicBoardClearBonus, (0, 1000000) },
         { ReviveMaxPerRun, (0, 20) },
         { ReviveCountdownSeconds, (1, 60) },
         { NoMovesReviveDelay, (0, 60) },
@@ -302,6 +308,9 @@ public static class RemoteConfigKeys
             { ClassicRandomInitialShapes, 2L },
             { ScorePerPlacedCell, 10L },     // 1 and 2 in code, 10 and 100 in the scene: the scene wins
             { ScorePerClearedCell, 100L },
+            { ClassicComboStep, 0.1d },
+            { ClassicComboMaxSteps, 10L },   // so at most double
+            { ClassicBoardClearBonus, 4000L },   // five lines' worth, as in Pirate mode
 
             // Revive and economy. noMovesReviveDelay is 0.7 in code, 5 in the scene.
             { ReviveMaxPerRun, 3L },

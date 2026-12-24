@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
-// A cleared line in Pirate mode, as in the HTML game: our ship fires, a cannon ball flies along
+// A cleared line in Classic, plain or in Pirate mode, as in the HTML game: our ship fires, a cannon ball flies along
 // the line leaving a beam of light, and each gem flashes, shrinks and bursts as the ball passes.
 // GridBoard hands over the blocks it clears (Begin, then Take for each); the board itself is
 // already free by then, so play goes on underneath. Built by BlockArmadaHud.

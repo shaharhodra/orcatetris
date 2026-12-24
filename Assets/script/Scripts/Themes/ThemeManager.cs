@@ -144,7 +144,7 @@ public class ThemeManager : MonoBehaviour
         AnalyticsManager.instance?.SendEvent(
             AnalyticsManager.AnalyticsEvent.BoardCleared.ToString());
 
-        // In Pirate mode the last gems are still bursting: the new sea waits for them.
+        // In Classic the last gems are still bursting: the new sea waits for them.
         boardClearedTween?.Kill();
         if (BlockArmadaClearFx.Current != null)
             boardClearedTween = DOVirtual.DelayedCall(ClearSweepDelay, AdvanceTheme, ignoreTimeScale: false).SetLink(gameObject);

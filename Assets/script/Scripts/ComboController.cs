@@ -30,6 +30,19 @@ public class ComboController : MonoBehaviour
             Debug.Log("[ComboController] Subscribed to GridPlacer events");
     }
 
+    private void Start()
+    {
+        if (GameManager.instance != null) GameManager.instance.OnLevelRestartedEvent += HandleRestart;
+    }
+
+    private void OnDestroy()
+    {
+        if (GameManager.instance != null) GameManager.instance.OnLevelRestartedEvent -= HandleRestart;
+    }
+
+    // A combo gives points, so it must not carry over into the next game.
+    private void HandleRestart(LevelData _) => ComboManager.BreakCombo();
+
     private void OnDisable()
     {
         if (gridPlacer == null)

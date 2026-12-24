@@ -35,6 +35,9 @@ public static class BlockArmadaSounds
         return list;
     }
 
+    // It sounds as the first gem bursts (BlockArmadaClearRules.FirstPopMs).
+    private static Tone[] Rise(float note) => new[] { T(note, note, .22f, Tri, .06f, .2f), T(note * 2f, note * 2f, .14f, Sin, .02f, .2f) };
+
     /// <summary>Every sound, by name, as in the HTML game.</summary>
     public static readonly Dictionary<string, Tone[]> All = new Dictionary<string, Tone[]>
     {
@@ -54,6 +57,10 @@ public static class BlockArmadaSounds
         { "letter1", new[] { T(880, 1100, .14f, Tri, .08f) } },
         { "letter2", new[] { T(1100, 1320, .14f, Tri, .08f) } },
         { "fullTime", Notes(new[] { 523f, 659f, 784f, 1047f, 1319f }, .18f, Tri, .07f, .06f, 1f, .05f) },
+
+        // Plain Classic: a soft note over the guns, higher with each clearing move in a row.
+        { "rise0", Rise(523f) }, { "rise1", Rise(587f) }, { "rise2", Rise(659f) }, { "rise3", Rise(784f) },
+        { "rise4", Rise(880f) }, { "rise5", Rise(1047f) }, { "rise6", Rise(1175f) }, { "rise7", Rise(1319f) },
 
         // The save box.
         { "stash", new[] { T(700, 400, .15f, Tri, .06f) } },

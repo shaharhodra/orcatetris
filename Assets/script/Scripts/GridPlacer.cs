@@ -7,6 +7,7 @@ public class GridPlacer : MonoBehaviour
 {
     [SerializeField] private GridBoard board;
     private ComboUIBridge words;
+    private ComboController combo;
     // No need to serialize ScoreManager; use the singleton instance instead.
 
     [Header("Debug")]
@@ -228,8 +229,12 @@ public class GridPlacer : MonoBehaviour
         {
             scoreManager.AddScore(offsets.Length * scorePerPlacedCell);
             clearResult = board.ClearFullLinesDetailed();
-            if (clearResult.CellsCleared > 0)
-                scoreManager.AddScore(clearResult.CellsCleared * scorePerClearedCell);
+            if (combo == null) combo = FindFirstObjectByType<ComboController>();
+            int inARow = combo != null && combo.ComboManager != null ? combo.ComboManager.ClearsInARow + 1 : 1;
+            scoreManager.ClassicClearPoints = ClassicMoveRules.ClearPoints(clearResult.CellsCleared, scorePerClearedCell, inARow,
+                clearResult.LinesCleared > 0 && board.IsBoardEmpty());
+            if (scoreManager.ClassicClearPoints > 0)
+                scoreManager.AddScore(scoreManager.ClassicClearPoints);
         }
         else
         {
@@ -247,12 +252,9 @@ public class GridPlacer : MonoBehaviour
 
             // Play only one sound for this placement: the full-board-clear sting takes
             // over instead of stacking on top of the regular line-clear sound. The
-            // combo-tier stinger is NOT played here — ComboController/ComboManager
-            // already fire it (via ComboUIBridge) off this same OnLinesCleared event
-            // below, with its own streak-based tier count. Calling PlayCombo() here
-            // too meant two combo clips (often different tiers) played on top of each
-            // other on every 2nd+ clear in a streak.
-            // Adventure has no combo; Classic's words come with it (ComboUIBridge, BlockArmadaBigWords).
+            // combo's rising note and the word are NOT played here: ComboUIBridge.ClassicMove
+            // does it below (in Pirate mode BlockArmadaBigWords says the words).
+            // Adventure has no combo, only the words of praise.
             if (!isClassicMode)
             {
                 if (words == null) words = FindFirstObjectByType<ComboUIBridge>();
@@ -279,6 +281,13 @@ public class GridPlacer : MonoBehaviour
               //  Debug.Log("[GridPlacer] No lines cleared -> breaking combo");
             }
             OnNoLinesCleared?.Invoke();
+        }
+
+        // Plain Classic's word for the move, once the score and the combo know about it.
+        if (isClassicMode && !BlockArmadaFeatures.InPirate)
+        {
+            if (words == null) words = FindFirstObjectByType<ComboUIBridge>();
+            if (words != null) words.ClassicMove(clearResult.LinesCleared, clearResult.LinesCleared > 0 && board.IsBoardEmpty());
         }
 
         // אחרי שהלוח עודכן וקווים נמחקו, נודיע על הצבת הצורה.
@@ -341,7 +350,8 @@ public class GridPlacer : MonoBehaviour
             .Append(likeObject.transform.DOScale(targetScale, impressiveLikePopDuration).SetEase(Ease.OutBack))
             .AppendInterval(impressiveLikeHoldDuration)
             .Append(renderer.DOFade(0f, impressiveLikeFadeDuration))
-            .OnComplete(() => Destroy(likeObject));
+            .OnComplete(() => Destroy(likeObject))
+            .SetLink(likeObject);       // its block may burst first
     }
 
     private void AnimateImpressiveBlock(Transform block, float delay)

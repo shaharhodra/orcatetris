@@ -87,16 +87,16 @@ public static class BlockArmadaLayout
         PlaceOnScreen(rt, GameToScreen(gameRect, fromBottom));
 
     // The middle of a small word between the coin box (it ends 56 px down) and the board.
-    private const float WordAboveBoard = 16f;
+    private const float WordAboveBoard = 16f, TwoLinesAboveBoard = 19f;
 
     /// <summary>Moves a picture to the free sky over the board, between the ships and under the coin box.</summary>
-    public static void CentreAboveBoard(RectTransform rt)
+    public static void CentreAboveBoard(RectTransform rt, bool twoLines = false)
     {
         Canvas canvas = rt.GetComponentInParent<Canvas>(true);
         if (canvas == null) return;
         canvas = canvas.rootCanvas;
         Camera cam = canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
-        Vector2 at = GameToScreen(new Rect(W * 0.5f, BoardTop - WordAboveBoard, 0f, 0f)).position;
+        Vector2 at = GameToScreen(new Rect(W * 0.5f, BoardTop - (twoLines ? TwoLinesAboveBoard : WordAboveBoard), 0f, 0f)).position;
         if (RectTransformUtility.ScreenPointToWorldPointInRectangle((RectTransform)canvas.transform, at, cam, out Vector3 world))
             rt.position = world;
     }

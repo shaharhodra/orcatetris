@@ -10,24 +10,20 @@ public class ComboUIBridge : MonoBehaviour
     [SerializeField] private bool debugLogs;
 
     [Header("Popup")]
+    [Tooltip("The old combo popup: kept hidden, every word is now shown in the praise picture below.")]
     [SerializeField] private RectTransform popupRoot;
-    [Tooltip("Renders the combo count as composed digit sprites, so it isn't capped at a fixed set of whole-number images.")]
-    [SerializeField] private ComboDigitDisplay comboNumberDisplay;
-    [SerializeField] private float popupDuration = 0.6f;
-    [SerializeField] private float popupTweenDuration = 0.15f;
-
-    // תמונה נוספת שמופיעה כאשר מנקים יותר משורה אחת בצעד אחד ("מדהים")
+    // The picture whose place the words take.
     [SerializeField] private Image amazingImage;
     [SerializeField] private float amazingTweenDuration = 0.15f;
 
     [Header("Screen Shake")]
     [SerializeField] private Transform shakeTarget;
 
-    private Tween popupTween;
     private Tween amazingTween;
     private Tween shakeTween;
     private bool subscribed;
-    private BlockArmadaWordPicture comboWord, amazingWord;      // the popups' words, in the pixel font
+    private BlockArmadaWordPicture praiseWord;      // the words, in the pixel font
+    private bool bestBeaten, bestSaid;              // this game's NEW BEST!
 
     private void Awake()
     {
@@ -50,6 +46,18 @@ public class ComboUIBridge : MonoBehaviour
     private void Start()
     {
         TrySubscribe();
+        if (GameManager.instance != null) GameManager.instance.OnLevelRestartedEvent += HandleRestart;
+    }
+
+    private void OnDestroy()
+    {
+        if (GameManager.instance != null) GameManager.instance.OnLevelRestartedEvent -= HandleRestart;
+    }
+
+    private void HandleRestart(LevelData _)
+    {
+        bestBeaten = bestSaid = false;
+        HideNow();
     }
 
     private void OnEnable()
@@ -74,7 +82,6 @@ public class ComboUIBridge : MonoBehaviour
             return;
 
         comboController.ComboManager.OnComboStep += HandleComboStep;
-        comboController.ComboManager.OnComboEnded += HandleComboEnded;
         subscribed = true;
     }
 
@@ -86,7 +93,6 @@ public class ComboUIBridge : MonoBehaviour
         if (comboController != null && comboController.ComboManager != null)
         {
             comboController.ComboManager.OnComboStep -= HandleComboStep;
-            comboController.ComboManager.OnComboEnded -= HandleComboEnded;
         }
 
         subscribed = false;
@@ -105,65 +111,37 @@ public class ComboUIBridge : MonoBehaviour
                 AnalyticsManager.AnalyticsParam.Of("TotalLinesCleared", args.TotalLinesClearedInCombo),
                 AnalyticsManager.AnalyticsParam.Of("Tier", args.Tier.ToString()),
             });
-
-        ShowPopup(args);
-        PlayComboSound(args.Tier);
-        SayWord(args);
-        DoShake();
     }
 
-    private void HandleComboEnded()
+    /// <summary>
+    /// A move in the plain Classic has been counted. At most one word is shown and said for it, so
+    /// the board and the ear are left in peace; the combo's own sign on every step is a rising note.
+    /// </summary>
+    public void ClassicMove(int lines, bool boardCleared)
     {
-        if (debugLogs) { }
-        HidePopupImmediate();
-    }
+        int inARow = comboController != null && comboController.ComboManager != null ? comboController.ComboManager.ClearsInARow : 0;
 
-    private void ShowPopup(ComboEventArgs args)
-    {
-        // Pirate mode says it with Block Armada's own big words.
-        if (popupRoot == null || BlockArmadaBigWords.Current != null)
-            return;
+        ScoreManager score = ScoreManager.instance;
+        if (score != null && score.BestToBeat > 0 && score.FinalScore > score.BestToBeat) bestBeaten = true;
 
-        if (comboWord == null)
+        if (lines > 0)
         {
-            if (comboNumberDisplay != null) comboNumberDisplay.gameObject.SetActive(false);
-            comboWord = BlockArmadaWordPicture.Replace(popupRoot, BlockArmadaPixelArt.Gold, BlockArmadaPixelArt.Hex(0x4a1596), BlockArmadaWordPicture.Small);
+            BlockArmadaSound.Play(ClassicMoveRules.RisingNote(inARow));
+            if (lines > 1 || inARow > 1) DoShake();
         }
-        comboWord.Say("COMBO " + args.ComboCount);
-        // Off the board, in the same place as AMAZING!: when a move earns both, COMBO waits for it to leave.
-        BlockArmadaLayout.CentreAboveBoard(popupRoot);
-        HidePraise();
-        bool praised = args.LinesClearedThisStep > 1 && amazingImage != null;
 
-        popupTween?.Kill();
-        popupRoot.gameObject.SetActive(true);
-        popupRoot.localScale = Vector3.zero;
+        string word = ClassicMoveRules.WordFor(lines, inARow, boardCleared, bestBeaten && !bestSaid);
+        if (word == null) return;
+        if (word == ClassicMoveRules.NewBest) bestSaid = true;
+        if (amazingImage != null) ShowWord(word);
+        SoundManager.instance?.SayWord(word);
 
-        popupTween = popupRoot
-            .DOScale(1f, popupTweenDuration)
-            .SetDelay(praised ? amazingTweenDuration * 2f + PraiseSeconds : 0f)
-            .SetEase(Ease.OutBack)
-            .OnComplete(() =>
-            {
-                popupTween = popupRoot
-                    .DOScale(0f, popupTweenDuration)
-                    .SetDelay(popupDuration)
-                    .SetEase(Ease.InBack)
-                    .OnComplete(() => popupRoot.gameObject.SetActive(false));
-            });
-
-        // אם נמחקו יותר משורה אחת בצעד הזה, נציג אנימציה נפרדת של תמונת "מדהים"
-        if (praised)
-        {
-            ShowWord("AMAZING!");
-
-            // Grid glow particle runs for exactly as long as this popup stays on screen
-            // (scale-in + hold + scale-out), so it's tied to the "Amazing" moment only.
-            ThemeManager.instance?.PlayGridGlowBurst(amazingTweenDuration * 2f + PraiseSeconds);
-        }
+        // The board glows for as long as the word stays.
+        if (lines > 1) ThemeManager.instance?.PlayGridGlowBurst(amazingTweenDuration * 2f + PraiseSeconds);
     }
 
     private const float PraiseSeconds = 0.9f;
+    private static readonly Color32 GreenShadow = BlockArmadaPixelArt.Hex(0x062a18), GoldShadow = BlockArmadaPixelArt.Hex(0x4a1596);
 
     /// <summary>Adventure has no combo: a move that clears two lines or more gets GREAT! or AMAZING!, shown and said.
     /// Any clear trembles as in the other modes.</summary>
@@ -182,10 +160,13 @@ public class ComboUIBridge : MonoBehaviour
     {
         amazingTween?.Kill();
 
-        if (amazingWord == null)
-            amazingWord = BlockArmadaWordPicture.Replace(amazingImage.rectTransform, BlockArmadaPixelArt.Green, BlockArmadaPixelArt.Hex(0x062a18), BlockArmadaWordPicture.Small);
-        amazingWord.Say(word);
-        BlockArmadaLayout.CentreAboveBoard(amazingImage.rectTransform);
+        if (praiseWord == null)
+            praiseWord = BlockArmadaWordPicture.Replace(amazingImage.rectTransform, BlockArmadaPixelArt.Green, GreenShadow, BlockArmadaWordPicture.Small);
+        // The two longest would run over the ships: they stand in two lines.
+        bool twoLines = word == ClassicMoveRules.CleanSweep || word == ClassicMoveRules.NewBest;
+        bool gold = word.StartsWith("COMBO");
+        praiseWord.Say(twoLines ? word.Replace(' ', '\n') : word, gold ? BlockArmadaPixelArt.Gold : BlockArmadaPixelArt.Green, gold ? GoldShadow : GreenShadow);
+        BlockArmadaLayout.CentreAboveBoard(amazingImage.rectTransform, twoLines);
         amazingImage.gameObject.SetActive(true);
         amazingImage.rectTransform.localScale = Vector3.zero;
 
@@ -206,15 +187,11 @@ public class ComboUIBridge : MonoBehaviour
     public static void HideWords()
     {
         var bridge = FindFirstObjectByType<ComboUIBridge>();
-        if (bridge != null) bridge.HidePopupImmediate();
+        if (bridge != null) bridge.HideNow();
     }
 
-    private void HidePopupImmediate()
+    private void HideNow()
     {
-        popupTween?.Kill();
-        if (popupRoot != null)
-            popupRoot.gameObject.SetActive(false);
-
         HidePraise();
         ThemeManager.instance?.StopGridGlowBurst();
     }
@@ -242,33 +219,5 @@ public class ComboUIBridge : MonoBehaviour
         // plane, and the sea blinks out. A shake cut short still ends where it began.
         shakeTween?.Kill(true);
         shakeTween = shakeTarget.DOShakePosition(ShakeSeconds, new Vector3(ShakeStrength, ShakeStrength, 0f), 20, 90f, false, true);
-    }
-
-    // In Pirate mode BlockArmadaBigWords says each word as it appears.
-    private static void SayWord(ComboEventArgs args)
-    {
-        if (BlockArmadaBigWords.Current != null || SoundManager.instance == null)
-            return;
-
-        // The same words as on the screen: the AMAZING picture for two lines or more, else COMBO n.
-        SoundManager.instance.SayWord(args.LinesClearedThisStep > 1 ? "AMAZING!" : "COMBO " + args.ComboCount);
-    }
-
-    private void PlayComboSound(ComboTier tier)
-    {
-        if (SoundManager.instance != null)
-        {
-            int clearedLines = tier switch
-            {
-                ComboTier.Combo1 => 1,
-                ComboTier.Combo2 => 2,
-                ComboTier.Combo3 => 3,
-                ComboTier.Combo4 => 4,
-                ComboTier.Combo5Plus => 5,
-                _ => 0
-            };
-
-            SoundManager.instance.PlayCombo(clearedLines);
-        }
     }
 }
