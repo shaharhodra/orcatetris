@@ -89,13 +89,15 @@ public class SoundManager : MonoBehaviour
 
     public void PlayBackgroundMusic()
     {
-        if (musicSource == null || backgroundMusicClip == null)
+        AudioClip music = PirateAudio.Clip("music");
+        if (music == null) music = backgroundMusicClip;
+        if (musicSource == null || music == null)
             return;
 
         if (SettingsManager.instance != null && !SettingsManager.instance.MusicEnabled)
             return;
 
-        musicSource.clip = backgroundMusicClip;
+        musicSource.clip = music;
         musicSource.loop = true;
         musicSource.volume = musicVolume;
 
@@ -117,27 +119,43 @@ public class SoundManager : MonoBehaviour
         audioSource.PlayOneShot(clip, volume);
     }
 
+    // The pirate sound of this name, or the clip set in the scene when there is none.
+    private void PlayPirate(string pirateName, AudioClip sceneClip, float volume = 1f)
+    {
+        AudioClip pirate = PirateAudio.Clip(pirateName);
+        PlayClip(pirate != null ? pirate : sceneClip, volume);
+    }
+
     // ===== Public API =====
+
+    /// <summary>The pirate says a big word (COMBO 2, GREAT!, AMAZING!...). Words without a line stay silent.</summary>
+    public void SayWord(string word)
+    {
+        string voice = PirateAudio.VoiceFor(word);
+        if (voice != null) PlayClip(PirateAudio.Clip(voice));
+    }
 
     public void PlayClickShape()
     {
-        PlayClip(clickShapeClip);
+        PlayPirate("pick", clickShapeClip);
     }
 
     public void PlayPlaceShape()
     {
-        PlayClip(placeShapeClip);
+        PlayPirate("place", placeShapeClip);
     }
 
     public void PlayImpressivePlacement()
     {
         VibrationManager.instance?.Vibrate();
-        PlayClip(impressivePlacementClip);
+        // The old cheer is a voice too, and would talk over the pirate.
+        if (PirateAudio.Clip("voice_combo") == null) PlayClip(impressivePlacementClip);
     }
 
     public void PlayCombo(int clearedLines)
     {
-        if (clearedLines <= 0)
+        // The guns and the pirate's voice say it (PlayLineClear, SayWord).
+        if (clearedLines <= 0 || PirateAudio.Clip("voice_combo") != null)
             return;
 
         if (clearedLines == 1)
@@ -164,56 +182,59 @@ public class SoundManager : MonoBehaviour
        // Debug.Log($"Playing combo sound for {clearedLines} lines cleared.");
     }
 
-    public void PlayLineClear()
+    public void PlayLineClear(int lines = 1)
     {
         VibrationManager.instance?.Vibrate();
-        PlayClip(lineClearClip);
+        PlayPirate(PirateAudio.GunsFor(lines), lineClearClip);
     }
 
     public void PlayLineClearPossible()
     {
-        PlayClip(lineClearPossibleClip);
+        PlayPirate("hint", lineClearPossibleClip);
     }
 
     public void PlayBoardCleared()
     {
         VibrationManager.instance?.Vibrate();
-        PlayClip(boardClearedClip);
+        PlayPirate("broadside", boardClearedClip);
     }
 
     public void PlayGameStart()
     {
-        PlayClip(gameStartClip);
+        PlayPirate("bell", gameStartClip);
     }
 
     public void PlayLevelComplete()
     {
-        PlayClip(levelCompleteClip);
+        PlayPirate("level_complete", levelCompleteClip);
     }
 
     public void PlayGameOver()
     {
-        PlayClip(gameOverClip);
+        PlayPirate("game_over", gameOverClip);
     }
 
     public void PlayNextLevel()
     {
-        PlayClip(nextLevelClip);
+        PlayPirate("next_level", nextLevelClip);
     }
 
-    public float SymbolGrowClipLength => symbolGrowClip != null ? symbolGrowClip.length : 0f;
-    public float SymbolReachedTargetClipLength => symbolReachedTargetClip != null ? symbolReachedTargetClip.length : 0f;
+    // 0 for a pirate clip: it plays at its own pitch, not stretched to the animation.
+    public float SymbolGrowClipLength => PirateAudio.Clip("symbol_grow") != null ? 0f : symbolGrowClip != null ? symbolGrowClip.length : 0f;
+    public float SymbolReachedTargetClipLength => PirateAudio.Clip("symbol_reached") != null ? 0f : symbolReachedTargetClip != null ? symbolReachedTargetClip.length : 0f;
 
     public void PlaySymbolGrow(float pitch = 1f)
     {
         VibrationManager.instance?.Vibrate();
 
-        if (symbolGrowClip == null || audioSource == null)
+        AudioClip clip = PirateAudio.Clip("symbol_grow");
+        if (clip == null) clip = symbolGrowClip;
+        if (clip == null || audioSource == null)
             return;
 
         float prevPitch = audioSource.pitch;
         audioSource.pitch = pitch;
-        audioSource.PlayOneShot(symbolGrowClip);
+        audioSource.PlayOneShot(clip);
         audioSource.pitch = prevPitch;
     }
 
@@ -221,29 +242,31 @@ public class SoundManager : MonoBehaviour
     {
         VibrationManager.instance?.Vibrate();
 
-        if (symbolReachedTargetClip == null || audioSource == null)
+        AudioClip clip = PirateAudio.Clip("symbol_reached");
+        if (clip == null) clip = symbolReachedTargetClip;
+        if (clip == null || audioSource == null)
             return;
 
         float prevPitch = audioSource.pitch;
         audioSource.pitch = pitch;
-        audioSource.PlayOneShot(symbolReachedTargetClip);
+        audioSource.PlayOneShot(clip);
         audioSource.pitch = prevPitch;
     }
 
     public void PlayCoins()
     {
-        PlayClip(coinsClip);
+        PlayPirate("coins", coinsClip);
     }
 
     public void PlayAmazingPopup()
     {
-        PlayClip(amazingPopupClip);
+        PlayPirate("good_news", amazingPopupClip);
     }
 
     public void PlayButtonClick()
     {
         VibrationManager.instance?.Vibrate();
-        PlayClip(buttonClickClip);
+        PlayPirate("button", buttonClickClip);
     }
 
     // גנרי – אם תרצה להשמיע קליפ ספציפי מבחוץ

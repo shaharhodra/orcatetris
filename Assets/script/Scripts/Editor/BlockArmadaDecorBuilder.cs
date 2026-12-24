@@ -61,6 +61,7 @@ public static class BlockArmadaDecorBuilder
         decor.pirateShip = pirate;
 
         decor.homeButton = LoadSprite(Ui + "buttons/button_home_square.png");
+        decor.settingsButton = LoadSprite(Ui + "buttons/button_settings_wheel.png");
         decor.hudBox = LoadSprite(Ui + "hud/hud_box_blank.png");
         decor.starIcon = LoadSprite(Ui + "hud/star_score.png");
         decor.coinIcon = LoadSprite(Ui + "icons/icon_coin.png");
@@ -134,6 +135,10 @@ public static class BlockArmadaDecorBuilder
         decor.lobbyGemCurrent = LoadSprite(Png + "board/gems/gem_cyan/gem_cyan_00.png");
         decor.iconLock = LoadSprite(Png + "ui/icons/icon_lock.png");
         decor.iconPlay = LoadSprite(Png + "ui/icons/icon_play.png");
+        decor.gemStone = LoadSprite(Png + "board/gems/gem_stone.png");
+        decor.splashBackground = LoadSprite(Png + "splash/splash_background.png");
+        decor.splashLogo = LoadSprite(Png + "splash/splash_logo.png");
+        decor.splashFin = LoadSprite(Png + "splash/splash_fin.png");
 
         if (EditorJsonUtility.ToJson(decor) == before) return;
         EditorUtility.SetDirty(decor);

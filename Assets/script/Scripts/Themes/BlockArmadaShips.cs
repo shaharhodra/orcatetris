@@ -81,6 +81,17 @@ public class BlockArmadaShips : MonoBehaviour
         winkAt = float.NegativeInfinity;
     }
 
+    // ---- the end of a run ----
+
+    private const float SinkPxPerSecond = 1000f / 22f, SunkAt = 70f;
+    private float sinksSince = -1f;                // unscaled seconds; under 0: afloat
+
+    /// <summary>Our ship goes down, or is afloat again.</summary>
+    public void Sink(bool sinks) => sinksSince = sinks ? Time.unscaledTime : -1f;
+
+    // How far down our ship is, in game px.
+    private float Sunk => sinksSince < 0f ? 0f : Mathf.Min(SunkAt, Mathf.Round((Time.unscaledTime - sinksSince) * SinkPxPerSecond));
+
     // A place on the background, in its pixels, as a place on the screen.
     private Vector2 OnScreen(Vector2 at)
     {
@@ -292,7 +303,7 @@ public class BlockArmadaShips : MonoBehaviour
         }
         pirateAt.x = PirateX(out bool danger);
 
-        Place(heroRt, heroAt, heroDy);
+        Place(heroRt, heroAt, heroDy + Sunk);
         Place(pirateRt, pirateAt, pirateDy);
         gun = new Vector2(pirateAt.x + 4f * shipScale, pirateAt.yMax + pirateDy - (pirateAt.height - 49f) * shipScale);
         MoveOrca(heroDy);
@@ -350,7 +361,10 @@ public class BlockArmadaShips : MonoBehaviour
         sea.End();
 
         front.Begin();
-        if (hero != null && hero.enabled)
+        if (Sunk > 0f)
+            for (int i = 0; i < 6; i++)                                     // the last of the air
+                front.Fill(heroAt.x + (21f + i * 7f) * shipScale, Mathf.Round(WaterLine - 1f - Mathf.Repeat(ms / 300f + i / 6f, 1f) * 10f), 2f, 2f, BlockArmadaPixelArt.Hex(0xd8f6ff));
+        else if (hero != null && hero.enabled)
             BlockArmadaPixelArt.HullFoam(front, heroAt.x + 12f * shipScale, heroAt.x + 58f * shipScale, ms, WaterLine - 1f, 0.6f * shipScale, 1);
         if (pirate != null && pirate.enabled)
             BlockArmadaPixelArt.HullFoam(front, pirateAt.x + 17f * shipScale, pirateAt.x + 64f * shipScale, ms + 400f, WaterLine - 1f, 0.55f * shipScale, -1);

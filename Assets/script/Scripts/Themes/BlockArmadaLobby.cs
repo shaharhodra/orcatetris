@@ -153,6 +153,21 @@ public class BlockArmadaLobby : MonoBehaviour
 
     private Image playImage;
 
+    // The bar with PLAY hangs a fixed way down from the top, which is past the bottom of a short
+    // screen (16:9): there it moves up until the pill is all in.
+    private const float PlayMargin = 5f;                                         // game px
+
+    private static void KeepOnScreen(RectTransform pill)
+    {
+        var bar = pill.parent != null ? pill.parent.parent as RectTransform : null;
+        var root = (RectTransform)pill.GetComponentInParent<Canvas>(true).rootCanvas.transform;
+        if (bar == null || bar == root) return;
+        var corners = new Vector3[4];
+        pill.GetWorldCorners(corners);
+        float under = root.rect.yMin + PlayMargin * root.rect.width / BlockArmadaLayout.W - root.InverseTransformPoint(corners[0]).y;
+        if (under > 0f) bar.anchoredPosition += new Vector2(0f, under);
+    }
+
     private void Layout()
     {
         laidOutFor = new Vector2Int(Screen.width, Screen.height);
@@ -168,6 +183,7 @@ public class BlockArmadaLobby : MonoBehaviour
         {
             // The pill keeps its place and width; its ends are drawn at Block Armada's scale.
             BlockArmadaPopupSkin.Slice(playImage, 6f);
+            KeepOnScreen(playImage.rectTransform);
         }
         PlacePanel();
         giftLaidOut = false;
@@ -440,7 +456,6 @@ public class BlockArmadaLobby : MonoBehaviour
         {
             if (styled.Add(number))
             {
-                number.fontStyle = FontStyles.Bold;
                 number.outlineWidth = 0.25f;
                 number.outlineColor = new Color32(6, 20, 42, 255);
             }

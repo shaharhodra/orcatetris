@@ -78,7 +78,7 @@ public class BlockArmadaReviveSkin : MonoBehaviour
         card.SetSiblingIndex(1);
 
         Words(root, "BA_Title", "OUT OF MOVES!", 0f, 73f, 130f, 16f, k, Gold, 0.3f);
-        Words(root, "BA_Caption", "WATCH AN AD TO CONTINUE", 0f, -4f, 112f, 7f, k, Sky, 0.25f);
+        Words(root, "BA_Caption", AdsManager.HasAds ? "WATCH AN AD TO CONTINUE" : "KEEP ON PLAYING", 0f, -4f, 112f, 7f, k, Sky, 0.25f);
 
         // The countdown: a gold ring that empties around a dark disc with the seconds in it.
         if (ring != null)

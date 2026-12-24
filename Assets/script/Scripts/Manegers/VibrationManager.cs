@@ -86,6 +86,8 @@ public class VibrationManager : MonoBehaviour
         }
 #endif
 
+#if UNITY_ANDROID || UNITY_IOS // Handheld does not exist on other platforms, such as Web
         Handheld.Vibrate();
+#endif
     }
 }

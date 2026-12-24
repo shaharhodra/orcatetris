@@ -14,6 +14,7 @@ public class BlockArmadaBigWords : MonoBehaviour
         public Color32[] letters = BlockArmadaPixelArt.Gold;
         public Color32 shadow = BlockArmadaPixelArt.Hex(0x7a0c1e), star = BlockArmadaPixelArt.Hex(0xffd84a), subColor = BlockArmadaPixelArt.White;
         public float at, duration, y;
+        public bool said;
     }
     private struct Paper { public Vector2 p, v; public float life, phase; public Color32 color; }
 
@@ -158,6 +159,12 @@ public class BlockArmadaBigWords : MonoBehaviour
         float dt = Mathf.Min(Time.deltaTime, 0.05f) * 1000f;
         now += dt;
         WatchBest();
+        foreach (Word w in words)
+        {
+            if (w.said || now < w.at) continue;
+            w.said = true;
+            SoundManager.instance?.SayWord(w.text);
+        }
         if (layer == null) return;
 
         words.RemoveAll(w => now - w.at >= w.duration);

@@ -32,6 +32,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 3faa470b102741e4198e023bf19dde12, type: 3}
   frameTime: 0.11
   homeButton: {fileID: 21300000, guid: 29c49bf688e4395468568df6e3b295c8, type: 3}
+  settingsButton: {fileID: 21300000, guid: f72399048bae4968b5285889c11f4373, type: 3}
   hudBox: {fileID: 21300000, guid: a9c80e62ad2f9c54a9bb46e30f2cad6f, type: 3}
   starIcon: {fileID: 21300000, guid: 1dfcfad57cbd7164ba3adde9ca601124, type: 3}
   coinIcon: {fileID: 21300000, guid: f88126c0005bcd54db62aad3eece7dc9, type: 3}
@@ -479,3 +480,7 @@ MonoBehaviour:
   lobbyGemCurrent: {fileID: 21300000, guid: 87b627bbb8e6f5b44b9dd6608b05fe28, type: 3}
   iconLock: {fileID: 21300000, guid: 7e701cb33fce8a8498e8c7fe46818327, type: 3}
   iconPlay: {fileID: 21300000, guid: f07ad304f6c7bd24eade0764320b08a8, type: 3}
+  gemStone: {fileID: 21300000, guid: aeeef76cde2542f0ac65ed0f00894fa5, type: 3}
+  splashBackground: {fileID: 21300000, guid: 8f5d281fcfc4473ebc32dd9dd280ee08, type: 3}
+  splashLogo: {fileID: 21300000, guid: ea8da2bdc1144560a9d88e9775a4467c, type: 3}
+  splashFin: {fileID: 21300000, guid: c912ae419aad40b79f436cf10ce10898, type: 3}

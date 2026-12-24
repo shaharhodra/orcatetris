@@ -46,6 +46,7 @@ public class ReviveManager : MonoBehaviour
 
     private int usedRevives;
     private bool popupOpen;
+    private bool adShowing;
     private Coroutine reviveCountdownCoroutine;
     private Tween countdownShakeTween;
     private int lastDisplayedSecond = -1;
@@ -70,7 +71,8 @@ public class ReviveManager : MonoBehaviour
         }
     }
 
-    public bool IsPopupOpen => popupOpen;
+    /// <summary>The offer, or the ad it led to, is up: the game stands still.</summary>
+    public bool IsPopupOpen => popupOpen || adShowing;
 
     private void Start()
     {
@@ -127,7 +129,13 @@ public class ReviveManager : MonoBehaviour
             return;
         }
 
-        if (popupOpen)
+        if (IsPopupOpen)
+        {
+            return;
+        }
+
+        // Pirate mode's clock ran out: the game is over, with no revive.
+        if (BlockArmadaTimer.Current != null && BlockArmadaTimer.Current.Over)
         {
             return;
         }
@@ -175,7 +183,7 @@ public class ReviveManager : MonoBehaviour
     /// </summary>
     public void EndGameOutOfTime()
     {
-        if (popupOpen)
+        if (IsPopupOpen)
             return;
         TriggerGameOver();
     }
@@ -197,12 +205,23 @@ public class ReviveManager : MonoBehaviour
 
         ClosePopup();
 
-        if (AdsManager.instance != null)
+        if (!AdsManager.HasAds)
         {
+            // The Web build has no ads to watch: the revive is free there.
+            _ = WatchAdAndReviveAsync();
+        }
+        else if (AdsManager.instance != null)
+        {
+            adShowing = true;
             AdsManager.instance.ShowRewardedAd(
-                onRewardEarned: () => WatchAdAndReviveAsync(),
+                onRewardEarned: () =>
+                {
+                    adShowing = false;
+                    _ = WatchAdAndReviveAsync();
+                },
                 onNotCompleted: () =>
                 {
+                    adShowing = false;
                     LogReviveEvent(AnalyticsManager.AnalyticsEvent.ReviveAdNotCompleted);
                     TriggerGameOver();
                 });

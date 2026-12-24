@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+#if !UNITY_WEBGL || UNITY_EDITOR
 using Firebase;
 using Firebase.Extensions;
+#endif
 using UnityEngine;
 
 /// <summary>
@@ -20,6 +22,9 @@ using UnityEngine;
 /// without the prefab is worse than no analytics. This has nothing to wire up and cannot be
 /// left out of a scene.
 ///
+/// The Firebase Unity SDK does not support the Web platform, so a Web build reports itself as
+/// unavailable from the start and the game runs on its local defaults.
+///
 /// Consumers call <see cref="RunWhenReady"/> rather than checking a flag, so "already up" and
 /// "not up yet" are the same call and no caller has to remember to handle both.
 /// </summary>
@@ -34,7 +39,9 @@ public static class FirebaseBootstrap
     /// </summary>
     public static bool IsUnavailable { get; private set; }
 
+#if !UNITY_WEBGL || UNITY_EDITOR
     public static DependencyStatus Status { get; private set; } = DependencyStatus.UnavailableOther;
+#endif
 
     private static readonly List<Action> PendingActions = new List<Action>();
     private static bool initializationStarted;
@@ -47,6 +54,10 @@ public static class FirebaseBootstrap
 
         initializationStarted = true;
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        Debug.Log("[FirebaseBootstrap] Web build: running without Firebase.");
+        MarkUnavailable();
+#else
         FirebaseApp.CheckAndFixDependenciesAsync().ContinueWithOnMainThread(task =>
         {
             if (task.IsFaulted || task.IsCanceled)
@@ -80,6 +91,7 @@ public static class FirebaseBootstrap
 
             FlushPending();
         });
+#endif
     }
 
     /// <summary>

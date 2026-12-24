@@ -32,6 +32,14 @@ public class LoadingScenesManeger : MonoBehaviour
             return;
         }
 
+        // Block Armada's opening screen is up: the home screen is loaded when it is over.
+        if (BlockArmadaSplash.Showing)
+        {
+            while (!BlockArmadaSplash.WantsHome) await UniTask.Yield(PlayerLoopTiming.Update);
+            SceneManager.LoadScene(targetSceneIndex, LoadSceneMode.Single);
+            return;
+        }
+
         float duration = 2.0f;
         float elapsed = 0f;
 

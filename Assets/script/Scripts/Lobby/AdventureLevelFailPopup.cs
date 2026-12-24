@@ -97,6 +97,8 @@ public class AdventureLevelFailPopup : MonoBehaviour
         if (levelText != null)
             levelText.text = $"Level {levelNum}";
 
+        ComboUIBridge.HideWords();
+
         if (popupRoot != null)
             popupRoot.SetActive(true);
 

@@ -87,7 +87,7 @@ public class AccountBadge : MonoBehaviour
         lrt.anchorMin = Vector2.zero; lrt.anchorMax = Vector2.one; lrt.sizeDelta = Vector2.zero;
         label = labelGo.AddComponent<TextMeshProUGUI>();
         label.alignment = TextAlignmentOptions.Center;
-        label.fontStyle = FontStyles.Bold;
+        BlockArmadaPixelFont.Use(label);
         label.color = Color.white;
         label.enableAutoSizing = true;
         label.fontSizeMin = 20;
@@ -100,7 +100,9 @@ public class AccountBadge : MonoBehaviour
     {
         bool inMenu = SceneManager.GetActiveScene().name == MenuSceneName;
         if (canvas.enabled != inMenu) canvas.enabled = inMenu;
-        if (inMenu) UpdateView();
+        if (!inMenu) return;
+        BlockArmadaMenu.PlaceBadge((RectTransform)background.transform);
+        UpdateView();
     }
 
     void UpdateView()

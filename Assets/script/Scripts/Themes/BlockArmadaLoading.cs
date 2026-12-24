@@ -2,6 +2,7 @@ using UnityEngine;
 
 // The loading screen in Block Armada art: the beach background and the
 // BLOCK ARMADA title in place of TETRA RUSH, on the same sprite renderers.
+// The ORCAAA! opening plays over it (BlockArmadaSplash).
 // Turn useBlockArmada off to get the original loading screen back.
 public class BlockArmadaLoading : MonoBehaviour
 {
@@ -13,6 +14,12 @@ public class BlockArmadaLoading : MonoBehaviour
     // Same places as on the home screen (game px on the 195x422 grid).
     private static readonly Rect BlockTitleRect = new Rect(34.5f, 22f, 126f, 34f);
     private static readonly Rect ArmadaTitleRect = new Rect(20.5f, 58f, 154f, 34f);
+
+    // The opening screen covers all this, from the first frame until the home screen is up.
+    private void Awake()
+    {
+        if (useBlockArmada) BlockArmadaSplash.Play();
+    }
 
     private void Start()
     {
