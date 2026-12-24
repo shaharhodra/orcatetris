@@ -10,11 +10,6 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     [SerializeField] private Shape shape;
     [Header("Ghost Preview")]
     [SerializeField] private Shape ghostPrefab; // אופציונלי: אם לא הוגדר, נשתמש בעותק של הצורה עצמה
-    [SerializeField] private float ghostAlpha = 0.5f;
-    [SerializeField] private Color[] ghostColors = new Color[]
-    {
-        Color.cyan, Color.magenta, Color.yellow, Color.green, Color.red, new Color(1f, 0.5f, 0f), new Color(0.5f, 0f, 1f)
-    };
     [SerializeField, Min(0)] private int ghostSnapRadius = 0; // כמה תאים סביב התא המרכזי לחפש מיקום חוקי
     [Header("Click Particle")]
     [SerializeField] private GameObject clickParticlePrefab;
@@ -71,6 +66,40 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     // The drag feel comes from Remote Config (RemoteConfigKeys.Drag*), read when the piece is made.
     private float returnSeconds;
     private Tween returnTween;
+
+    // Where the piece belongs under the finger. It is drawn there too, except for a moment after it
+    // is picked up, when it glides from the tray to the finger instead of jumping.
+    private Vector3 aim, pickUpGap;
+    private float pickedUpAt;
+
+    private void ShowAtAim()
+    {
+        float t = pressScaleDuration > 0f ? Mathf.Clamp01((Time.unscaledTime - pickedUpAt) / pressScaleDuration) : 1f;
+        transform.position = aim + pickUpGap * ((1f - t) * (1f - t) * (1f - t));
+    }
+
+    private void Update()
+    {
+        if (!pointerDown || isPlaced || pickUpGap == Vector3.zero) return;
+        ShowAtAim();
+        if (Time.unscaledTime - pickedUpAt >= pressScaleDuration) pickUpGap = Vector3.zero;
+    }
+
+    // Slides back to the tray, over everything until it is there.
+    private void GoHome()
+    {
+        returnTween?.Kill();
+        returnTween = null;
+        pickUpGap = Vector3.zero;
+        if (returnSeconds > 0f && (transform.position - startPos).sqrMagnitude > 0.0001f)
+        {
+            returnTween = transform.DOMove(startPos, returnSeconds).SetEase(Ease.OutCubic).SetLink(gameObject)
+                .OnKill(() => { if (this != null) RestoreSortingOrder(); });
+            return;
+        }
+        transform.position = startPos;
+        RestoreSortingOrder();
+    }
 
     private void ApplyRemoteSettings()
     {
@@ -144,6 +173,8 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
 
         PlayClickParticle();
 
+        returnTween?.Kill();       // caught on its way back
+        returnTween = null;
         pointerDown = true;
         beganDrag = false;
 
@@ -174,7 +205,10 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         startPointerX = eventData.position.x;
         startPointerY = eventData.position.y;
 
-        transform.position = worldPos + dragOffset;
+        aim = worldPos + dragOffset;
+        pickUpGap = transform.position - aim;
+        pickedUpAt = Time.unscaledTime;
+        ShowAtAim();
 
         EnsureGhostCreated();
         UpdatePlacementFeedback();
@@ -237,7 +271,8 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
 
         // מיקום הצורה נקבע יחסית לאצבע, בתוספת אוף־סט התחלתי + אוף־סט דינמי בציר Y
         Vector3 targetPos = worldPos + dragOffset + Vector3.right * dynamicOffsetX + Vector3.up * dynamicOffsetY;
-        transform.position = targetPos;
+        aim = targetPos;
+        ShowAtAim();
 
         // Block Armada save box (Classic, chest and hold switch): grows under the finger.
         if (BlockArmadaHold.Current != null)
@@ -256,9 +291,8 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         if (beganDrag)
             return;
 
-        transform.position = startPos;
         SetAlpha(1f);
-        RestoreSortingOrder();
+        GoHome();
 
         if (usePressScale)
         {
@@ -310,13 +344,16 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         // נשתמש בתא החוקי האחרון שנמצא (עם הרדיוס), ואם אין – בתא מתחת לצורה
         Vector2Int cell = lastValidCell.HasValue
             ? lastValidCell.Value
-            : board.WorldToGrid((Vector2)transform.position);
+            : board.WorldToGrid((Vector2)aim);
 
         bool canPlace = boardPlacer.CanPlaceShape(shape, cell);
         if (canPlace)
         {
             if (hold != null)
                 hold.Played(shape);
+
+            // Dropped so quickly that it is still growing: its blocks must land full size.
+            if (scaleTween != null && scaleTween.IsActive()) scaleTween.Kill(true);
 
             bool linesCleared = boardPlacer.PlaceShape(shape, cell);
 
@@ -349,13 +386,8 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         }
         else
         {
-            returnTween?.Kill();
-            if (returnSeconds > 0f)
-                returnTween = transform.DOMove(startPos, returnSeconds).SetEase(Ease.OutQuad);
-            else
-                transform.position = startPos;
             SetAlpha(1f);
-            RestoreSortingOrder();
+            GoHome();
 
             if (usePressScale)
             {
@@ -434,7 +466,7 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         if (board == null || boardPlacer == null || shape == null)
             return;
 
-        Vector2Int baseCell = board.WorldToGrid((Vector2)transform.position);
+        Vector2Int baseCell = board.WorldToGrid((Vector2)aim);
 
         // חיפוש תא חוקי בטווח רדיוס מסביב לתא הבסיס
         Vector2Int chosenCell = baseCell;
@@ -495,7 +527,7 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
 
         bool foundAny = false;
         float bestDistSq = float.MaxValue;
-        Vector3 shapePos = transform.position;
+        Vector3 shapePos = aim;
 
         for (int dx = -radius; dx <= radius; dx++)
         {
@@ -575,17 +607,8 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     {
         if (currentGhost == null) return;
 
-        // Pick a random color for this ghost instance
-        if (ghostColors != null && ghostColors.Length > 0)
-            currentGhostColor = ghostColors[Random.Range(0, ghostColors.Length)];
-        else
-            currentGhostColor = Color.white;
-
-        currentGhostColor.a = Mathf.Clamp(ghostAlpha, 0.1f, 0.9f);
-
-        // In Pirate mode the place it will land shows the piece's own colours.
-        if (BlockArmadaFeatures.InPirate)
-            currentGhostColor = new Color(1f, 1f, 1f, 0.4f);
+        // The place it will land shows the piece's own colours, clearly enough to follow the piece from cell to cell.
+        currentGhostColor = new Color(1f, 1f, 1f, 0.4f);
 
         var renderers = currentGhost.GetComponentsInChildren<SpriteRenderer>();
         foreach (var r in renderers)

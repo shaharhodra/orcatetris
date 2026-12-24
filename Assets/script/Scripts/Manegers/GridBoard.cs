@@ -793,11 +793,19 @@ public class GridBoard : MonoBehaviour
                 continue;
 
             float dist = Vector2.Distance(child.position, cellWorldPos);
-            if (dist < threshold)
+            if (dist < threshold && !IsPlacedBlock(child.gameObject))      // a neighbour may still be sliding into its cell
             {
                 Destroy(child.gameObject);
             }
         }
+    }
+
+    private bool IsPlacedBlock(GameObject block)
+    {
+        if (placedBlocks == null) return false;
+        foreach (GameObject placed in placedBlocks)
+            if (placed == block) return true;
+        return false;
     }
 
     private ClearedSymbolVisual CaptureSymbolVisual(int x, int y)
@@ -830,7 +838,7 @@ public class GridBoard : MonoBehaviour
         }
 
         Transform t = block.transform;
-        t.DOKill();
+        t.DOKill(true);
         t.SetParent(null, true);
 
         Vector3 start = t.position;

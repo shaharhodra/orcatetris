@@ -136,6 +136,7 @@ public class GridPlacer : MonoBehaviour
 
         var placedCells = new List<Vector2Int>(offsets.Length);
         int blockIndex = 0;
+        var landing = new List<(Transform block, Vector3 from)>(offsets.Length);
 
         foreach (var offset in offsets)
         {
@@ -159,6 +160,7 @@ public class GridPlacer : MonoBehaviour
                 }
                 else
                 {
+                    landing.Add((block, block.position));
                     block.position = targetPosition;
                 }
 
@@ -281,6 +283,7 @@ public class GridPlacer : MonoBehaviour
               //  Debug.Log("[GridPlacer] No lines cleared -> breaking combo");
             }
             OnNoLinesCleared?.Invoke();
+            Settle(landing, !isImpressivePlacement);
         }
 
         // Plain Classic's word for the move, once the score and the combo know about it.
@@ -297,6 +300,22 @@ public class GridPlacer : MonoBehaviour
         Destroy(shape.gameObject);
 
         return clearResult.LinesCleared > 0;
+    }
+
+    // The dropped piece slides the last bit into its cells and gives a little, instead of jumping there.
+    // Only the look, and only when nothing was cleared: the blocks already belong to their cells.
+    private static void Settle(List<(Transform block, Vector3 from)> landing, bool give)
+    {
+        float seconds = GameSettings.GetFloat(RemoteConfigKeys.DragSettleSeconds);
+        if (seconds <= 0f) return;
+        foreach (var (block, from) in landing)
+        {
+            if (block == null) continue;
+            Vector3 cell = block.position;
+            block.position = new Vector3(from.x, from.y, cell.z);
+            block.DOMove(cell, seconds).SetEase(Ease.OutQuad).SetLink(block.gameObject);
+            if (give) block.DOPunchScale(block.localScale * -0.08f, 0.16f, 1, 0f).SetDelay(seconds * 0.6f).SetLink(block.gameObject);
+        }
     }
 
     // A shape counts as an impressive placement when it's bigger than a trivial 1-2 cell

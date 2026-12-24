@@ -112,6 +112,8 @@ public static class RemoteConfigKeys
     public const string DragHeldScale = "drag_held_scale";               // piece size while held
     public const string DragPickUpSeconds = "drag_pick_up_seconds";      // grow / shrink time when picked up or let go
     public const string DragReturnSeconds = "drag_return_seconds";       // time to slide back to the tray after a bad drop (0 = jump back)
+    public const string DragSettleSeconds = "drag_settle_seconds";       // time for a dropped piece to slide the last bit into its cells (0 = jump there)
+    public const string MobileFrameRate = "mobile_frame_rate";           // frames per second on phones (Unity's own default there is 30)
     public const string DragFollowGain = "drag_follow_gain";             // piece travel per px of finger travel (1 = glued to the finger, 1.3 = a little ahead of it)
     public const string DragStartPixels = "drag_start_pixels";           // finger travel before a drag starts (lower = the piece reacts sooner)
 
@@ -213,6 +215,8 @@ public static class RemoteConfigKeys
         { DragHeldScale, (0.1, 2) },
         { DragPickUpSeconds, (0, 2) },
         { DragReturnSeconds, (0, 2) },
+        { DragSettleSeconds, (0, 1) },
+        { MobileFrameRate, (30, 120) },
         { DragFollowGain, (0.5, 3) },
         { DragStartPixels, (0, 50) },
 
@@ -338,7 +342,9 @@ public static class RemoteConfigKeys
             { DragTrayScale, 0.65d },
             { DragHeldScale, 1d },
             { DragPickUpSeconds, 0.15d },
-            { DragReturnSeconds, 0d },
+            { DragReturnSeconds, 0.18d },
+            { DragSettleSeconds, 0.09d },
+            { MobileFrameRate, 60L },
             { DragFollowGain, 1.3d },
             { DragStartPixels, 3d },
 
