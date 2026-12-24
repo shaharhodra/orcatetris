@@ -66,6 +66,22 @@ namespace OrcaTetris.Adventure.Tests
         }
 
         [Test]
+        public void AReviveFillsTheClockAndKeepsTheWave()
+        {
+            var clock = new BlockArmadaClock();
+            clock.Tick(31f);
+            clock.Tick(60f);
+            Assert.IsTrue(clock.IsOut);
+            int wave = clock.Wave;
+            clock.Revive();
+            Assert.IsFalse(clock.IsOut);
+            Assert.AreEqual(60f, clock.Left);
+            Assert.AreEqual(wave, clock.Wave);
+            clock.Tick(1f);
+            Assert.Less(clock.Left, 60f);
+        }
+
+        [Test]
         public void ShowsMinutesAndSecondsRoundingUp()
         {
             Assert.AreEqual("1:00", BlockArmadaClock.Format(60f));

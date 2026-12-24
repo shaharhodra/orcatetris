@@ -89,12 +89,15 @@ public class AdsManager : Singleton<AdsManager>
 
 		AnalyticsManager.instance.SendEvent(evt.ToString(), parameters);
 	}
+	/// <summary>AdMob has no Web version, so the Web player never has an ad to show.</summary>
+	public static bool HasAds => Application.platform != RuntimePlatform.WebGLPlayer;
+
 	public void Init()
 	{
 		Debug.Log("AdsManager Init");
 
-		// AdMob has no Web version. With nothing loaded, every Show call takes its "not ready" path.
-		if (Application.platform == RuntimePlatform.WebGLPlayer)
+		// With nothing loaded, every Show call takes its "not ready" path.
+		if (!HasAds)
 			return;
 
 		MobileAds.Initialize((InitializationStatus initstatus) =>

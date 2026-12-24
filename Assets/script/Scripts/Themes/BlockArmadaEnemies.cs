@@ -78,7 +78,7 @@ public class BlockArmadaEnemies : MonoBehaviour
 
     private void Update()
     {
-        if (Timer != null && Timer.Clock.IsOut) gameOver = true;
+        if (Timer != null) gameOver = Timer.Clock.IsOut;   // a revive fills the clock again
         if (!Running()) return;
         if (Timer == null) played += Time.deltaTime;
 

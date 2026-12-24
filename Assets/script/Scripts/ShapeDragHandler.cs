@@ -279,7 +279,18 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     public void OnEndDrag(PointerEventData eventData)
     {
         if (InputBlocked)
+        {
+            // Pirate mode's clock ran out with this piece in the air: back to the tray, as a revive
+            // may go on with it.
+            if (!isPlaced && BlockArmadaTimer.Current != null && BlockArmadaTimer.Current.Over)
+            {
+                pointerDown = false;
+                if (BlockArmadaHold.Current != null)
+                    BlockArmadaHold.Current.EndHover();
+                ReturnHome();
+            }
             return;
+        }
 
         if (isPlaced)
             return;
@@ -349,28 +360,34 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         }
         else
         {
-            returnTween?.Kill();
-            if (returnSeconds > 0f)
-                returnTween = transform.DOMove(startPos, returnSeconds).SetEase(Ease.OutQuad);
-            else
-                transform.position = startPos;
-            SetAlpha(1f);
-            RestoreSortingOrder();
+            ReturnHome();
+        }
+    }
 
-            if (usePressScale)
-            {
-                scaleTween?.Kill();
-                // חזרה לגודל מנוחה קטן
-                Vector3 idleScale = originalScale * idleScaleFactor;
-                scaleTween = transform.DOScale(idleScale, pressScaleDuration).SetEase(Ease.OutQuad);
-            }
+    // Not placed: the piece goes back to its place in the tray.
+    private void ReturnHome()
+    {
+        returnTween?.Kill();
+        if (returnSeconds > 0f)
+            returnTween = transform.DOMove(startPos, returnSeconds).SetEase(Ease.OutQuad);
+        else
+            transform.position = startPos;
+        SetAlpha(1f);
+        RestoreSortingOrder();
 
-            HideAndDestroyGhost();
+        if (usePressScale)
+        {
+            scaleTween?.Kill();
+            // חזרה לגודל מנוחה קטן
+            Vector3 idleScale = originalScale * idleScaleFactor;
+            scaleTween = transform.DOScale(idleScale, pressScaleDuration).SetEase(Ease.OutQuad);
+        }
 
-            if (board != null)
-            {
-                board.ClearPreviewClear();
-            }
+        HideAndDestroyGhost();
+
+        if (board != null)
+        {
+            board.ClearPreviewClear();
         }
     }
 
