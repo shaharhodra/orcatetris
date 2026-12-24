@@ -60,7 +60,7 @@ public class BlockArmadaSpecialFx : MonoBehaviour
     private void Bomb(Vector2Int cell, Vector2 at)
     {
         Flash(White, .6f, 180f);
-        Stage.Shake(6f);
+        Stage.Shake(4f);
         int seed = Random.Range(0, 999);
         Stage.Play(BlockArmadaFxArt.BoomLife, (g, age) => BlockArmadaFxArt.Boom(g, at, age, seed));
         Stage.Ring(at, 46f, Gold, 360f);
@@ -108,7 +108,7 @@ public class BlockArmadaSpecialFx : MonoBehaviour
         Stage.After(fall, () =>
         {
             var bottom = new Vector2(at.x, last * BlockArmadaPixelLayer.Cell + 19f);
-            Stage.Shake(6f);
+            Stage.Shake(4f);
             Flash(0xbfe9ff, .35f, 160f);
             Stage.Ring(bottom, 40f, White, 300f);
             Stage.Burst(bottom, 24, new[] { White, Foam, 0x3fe0f5, 0x9fe0ff }, .05f, .15f, 1, 2, 650f, .12f);
@@ -133,7 +133,7 @@ public class BlockArmadaSpecialFx : MonoBehaviour
                 way * .05f + new Vector2((Random.value - .5f) * .04f, -.06f - Random.value * .05f), Random.value < .5f ? White : Foam, 350f);
         });
         Flash(0x9fe0ff, .3f, 240f);
-        Stage.Shake(3f);
+        Stage.Shake(2f);
         Stage.Ring(at, 22f, 0xd8fbff, 260f);
         Stage.Say("TIDE!", cell, 0xd8fbff, 0x0e5f80, 2);
         BlockArmadaSound.Play("tide");

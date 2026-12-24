@@ -269,7 +269,7 @@ public class BlockArmadaEnemies : MonoBehaviour
         {
             Vector2 at = Stage.Middle(cell);
             BlockArmadaSound.Play("chainBreak");
-            Stage.Shake(2.5f);
+            Stage.Shake(1.75f);
             Stage.Burst(at, 16, new[] { 0xd6deec, 0x8c98b0, 0x3a4258 }, .05f, .13f, 1, 2, 600f, .08f);
             Stage.Ring(at, 18f, 0xe2e8f4, 220f, 1);
             Stage.Say("UNLOCKED", cell, 0xe2e8f4, 0x26324a);

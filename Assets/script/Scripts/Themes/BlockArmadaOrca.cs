@@ -489,7 +489,7 @@ public class BlockArmadaOrca : MonoBehaviour
         {
             Flash(0xc41c34, .55f, 620f);
             Flash(0xffffff, .85f, 280f);
-            Stage.Shake(11f);
+            Stage.Shake(7f);
             Stage.Ring(at, 80f, 0xffffff, 460f);
             Stage.Ring(at, 52f, 0xffd84a, 330f);
             Stage.Burst(at, 30, new[] { 0xffffff, 0xffd84a, 0xff7a28, 0xbfeeff }, .06f, .22f, 1, 3, 750f, .08f);

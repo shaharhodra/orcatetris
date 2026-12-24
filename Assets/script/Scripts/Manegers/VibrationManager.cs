@@ -17,9 +17,15 @@ public class VibrationManager : MonoBehaviour
     private const int AndroidAmplitude = 80;
     private const long AndroidDurationMs = 30;
 
+    // Clearing lines: a lighter, shorter tap. The shorter time also softens it on phones that
+    // cannot change the amplitude.
+    private const int AndroidSoftAmplitude = 50;
+    private const long AndroidSoftDurationMs = 20;
+
 #if UNITY_ANDROID && !UNITY_EDITOR
     private AndroidJavaObject androidVibrator;
     private AndroidJavaObject vibrationEffect;
+    private AndroidJavaObject softVibrationEffect;
 #endif
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -58,17 +64,25 @@ public class VibrationManager : MonoBehaviour
             using var effectClass = new AndroidJavaClass("android.os.VibrationEffect");
             vibrationEffect = effectClass.CallStatic<AndroidJavaObject>(
                 "createOneShot", AndroidDurationMs, AndroidAmplitude);
+            softVibrationEffect = effectClass.CallStatic<AndroidJavaObject>(
+                "createOneShot", AndroidSoftDurationMs, AndroidSoftAmplitude);
         }
         catch
         {
             // Older/OEM devices without VibrationEffect support fall through to Handheld.Vibrate().
             androidVibrator = null;
             vibrationEffect = null;
+            softVibrationEffect = null;
         }
 #endif
     }
 
-    public void Vibrate()
+    public void Vibrate() => Vibrate(false);
+
+    /// <summary>For clearing lines, and what comes with it.</summary>
+    public void VibrateSoftly() => Vibrate(true);
+
+    private void Vibrate(bool soft)
     {
         if (SettingsManager.instance != null && !SettingsManager.instance.VibrationEnabled)
             return;
@@ -81,7 +95,7 @@ public class VibrationManager : MonoBehaviour
 #if UNITY_ANDROID && !UNITY_EDITOR
         if (androidVibrator != null && vibrationEffect != null)
         {
-            androidVibrator.Call("vibrate", vibrationEffect);
+            androidVibrator.Call("vibrate", soft ? softVibrationEffect : vibrationEffect);
             return;
         }
 #endif

@@ -219,7 +219,7 @@ public class ComboUIBridge : MonoBehaviour
         ThemeManager.instance?.StopGridGlowBurst();
     }
 
-    private const float PirateShake = 0.08f;
+    private const float PirateShake = 0.05f;
 
     private void DoShake(ComboTier tier)
     {
@@ -228,7 +228,7 @@ public class ComboUIBridge : MonoBehaviour
 
         float strength = baseShakeStrength * GetShakeMultiplier(tier);
         float duration = baseShakeDuration * GetShakeDurationMultiplier(tier);
-        // Block Armada only trembles, about 3 of its pixels (a board cell is 22 of them, half a unit wide).
+        // Block Armada only trembles, about 2 of its pixels (a board cell is 22 of them, half a unit wide).
         if (BlockArmadaFeatures.InPirate)
             strength = Mathf.Min(strength, PirateShake);
 
@@ -266,15 +266,17 @@ public class ComboUIBridge : MonoBehaviour
         }
     }
 
+    // Of the scene's strength (0.55, just over a board cell). A combo lasts until ten pieces in a row clear
+    // nothing, so most clears are Combo5Plus: it must stay under one cell too.
     private static float GetShakeMultiplier(ComboTier tier)
     {
         switch (tier)
         {
-            case ComboTier.Combo1: return 1f;
-            case ComboTier.Combo2: return 1.35f;
-            case ComboTier.Combo3: return 1.7f;
-            case ComboTier.Combo4: return 2.1f;
-            case ComboTier.Combo5Plus: return 2.6f;
+            case ComboTier.Combo1: return 0.45f;
+            case ComboTier.Combo2: return 0.55f;
+            case ComboTier.Combo3: return 0.65f;
+            case ComboTier.Combo4: return 0.7f;
+            case ComboTier.Combo5Plus: return 0.8f;
             default: return 0f;
         }
     }
@@ -284,10 +286,10 @@ public class ComboUIBridge : MonoBehaviour
         switch (tier)
         {
             case ComboTier.Combo1: return 1f;
-            case ComboTier.Combo2: return 1.1f;
-            case ComboTier.Combo3: return 1.2f;
-            case ComboTier.Combo4: return 1.35f;
-            case ComboTier.Combo5Plus: return 1.5f;
+            case ComboTier.Combo2: return 1.05f;
+            case ComboTier.Combo3: return 1.1f;
+            case ComboTier.Combo4: return 1.15f;
+            case ComboTier.Combo5Plus: return 1.2f;
             default: return 0f;
         }
     }
