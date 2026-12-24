@@ -9,7 +9,7 @@ Every value the game reads from Firebase Remote Config. Generated from
 - In the console, add the key exactly as written, of type Number or Boolean (ad IDs are String), then **Publish**.
 - New values are fetched when the game starts and take effect from the next game, never in the middle of one.
 - Board size applies to both Classic and Pirate mode (not Adventure). Layout and drag values apply to every mode.
-- `ba_*` keys are Pirate mode only; `score_per_*` keys are the plain Classic only.
+- `ba_*` keys are Pirate mode only; `score_per_*`, `classic_combo_*` and `classic_board_clear_bonus` keys are the plain Classic only.
 
 
 ## Ads
@@ -64,6 +64,9 @@ Every value the game reads from Firebase Remote Config. Generated from
 | `classic_random_initial_shapes` | 2 | 0 – 10 |  |
 | `score_per_placed_cell` | 10 | 0 – 10000 |  |
 | `score_per_cleared_cell` | 100 | 0 – 10000 |  |
+| `classic_combo_step` | 0.1 | 0 – 5 | added to a clear's multiplier for each clearing move in a row (0.1 = 10%) |
+| `classic_combo_max_steps` | 10 | 0 – 100 | most combo steps that count |
+| `classic_board_clear_bonus` | 4000 | 0 – 1000000 | points for emptying the whole board |
 
 ## Revive and economy
 
@@ -99,7 +102,9 @@ Every value the game reads from Firebase Remote Config. Generated from
 | `drag_tray_scale` | 0.65 | 0.1 – 2 | piece size in the tray (1 = board size) |
 | `drag_held_scale` | 1 | 0.1 – 2 | piece size while held |
 | `drag_pick_up_seconds` | 0.15 | 0 – 2 | grow / shrink time when picked up or let go |
-| `drag_return_seconds` | 0 | 0 – 2 | time to slide back to the tray after a bad drop (0 = jump back) |
+| `drag_return_seconds` | 0.18 | 0 – 2 | time to slide back to the tray after a bad drop (0 = jump back) |
+| `drag_settle_seconds` | 0.09 | 0 – 1 | time for a dropped piece to slide the last bit into its cells (0 = jump there) |
+| `mobile_frame_rate` | 60 | 30 – 120 | frames per second on phones (Unity's own default there is 30) |
 | `drag_follow_gain` | 1.3 | 0.5 – 3 | piece travel per px of finger travel (1 = glued to the finger, 1.3 = a little ahead of it) |
 | `drag_start_pixels` | 3 | 0 – 50 | finger travel before a drag starts (lower = the piece reacts sooner) |
 
