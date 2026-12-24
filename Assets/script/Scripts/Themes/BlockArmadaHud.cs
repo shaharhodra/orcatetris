@@ -223,6 +223,7 @@ public class BlockArmadaHud : MonoBehaviour
         gameObject.AddComponent<BlockArmadaTimeBar>().Init(root, decor.pirateHat, decor.pirateHatDanger);
 
         gameObject.AddComponent<BlockArmadaTimer>().Init(clockText, root, r.bestText.font);
+        gameObject.AddComponent<BlockArmadaStuck>();
     }
 
     // Adventure's goal counters: each one in a box (icon left, count right).

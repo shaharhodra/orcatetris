@@ -1050,6 +1050,20 @@ public class ShapeTrayManager : MonoBehaviour
         return false;
     }
 
+    /// <summary>
+    /// A piece of the tray, or the one in Pirate mode's save box, has a place on the board. Unlike
+    /// HasAnyMoveAvailable, putting the last piece in the empty box doesn't count.
+    /// </summary>
+    public bool AnyPieceFits()
+    {
+        if (board == null || placer == null || activeShapes.Count == 0)
+            return true;
+        if (activeShapes.Any(s => s != null && HasAnyMoveForShape(s)))
+            return true;
+        BlockArmadaHold hold = BlockArmadaHold.Current;
+        return hold != null && hold.Held != null && HasAnyMoveForShape(hold.Held);
+    }
+
     /// <summary>The piece has a place on the board.</summary>
     public bool HasPlace(Shape shape) => board == null || placer == null || HasAnyMoveForShape(shape);
 

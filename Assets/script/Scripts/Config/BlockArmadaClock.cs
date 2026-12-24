@@ -54,9 +54,6 @@ public sealed class BlockArmadaClock
         Left = Math.Min(Total, Left + seconds);
     }
 
-    /// <summary>A revive: the clock is full again, even after it ran out. The wave stays.</summary>
-    public void Revive() => Left = Total;
-
     /// <summary>Takes time off (a shark bite); it stops just short of 0 so the next tick ends the game.</summary>
     public void Take(float seconds)
     {

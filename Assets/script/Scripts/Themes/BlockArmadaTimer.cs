@@ -56,18 +56,6 @@ public class BlockArmadaTimer : MonoBehaviour
         BlockArmadaSound.Play("fullTime");
     }
 
-    /// <summary>A revive after the time ran out: a full clock, and the same wave goes on.</summary>
-    public void Revive()
-    {
-        clock.Revive();
-        over = false;
-        ShapeDragHandler.InputBlocked = false;
-        BlockArmadaEndScreen.MarkRevived();
-        ShowClock();
-        if (BlockArmadaTimeBar.Current != null) BlockArmadaTimeBar.Current.Flash(Gold);
-        BlockArmadaSound.Play("fullTime");
-    }
-
     private void Awake() => Current = this;
 
     public void Init(TextMeshProUGUI clockText, RectTransform canvasRoot, TMP_FontAsset font)
@@ -164,7 +152,7 @@ public class BlockArmadaTimer : MonoBehaviour
             Banner("OUT OF TIME", new Color(1f, 0.55f, 0.5f));
             BlockArmadaSound.Play("over");
             BlockArmadaEndScreen.MarkOutOfTime();
-            DOVirtual.DelayedCall(1.2f, () => { if (revive != null && over) revive.EndGameOutOfTime(); });
+            DOVirtual.DelayedCall(1.2f, () => { if (revive != null) revive.EndGameOutOfTime(); });
         }
     }
 

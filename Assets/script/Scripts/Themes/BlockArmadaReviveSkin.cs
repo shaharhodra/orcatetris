@@ -18,7 +18,7 @@ public class BlockArmadaReviveSkin : MonoBehaviour
     private ReviveManager manager;
     private bool built;
     private Text sourceNumber;
-    private TextMeshProUGUI number, title;
+    private TextMeshProUGUI number;
 
     public static void Attach(ReviveManager manager, TMP_FontAsset font)
     {
@@ -31,13 +31,10 @@ public class BlockArmadaReviveSkin : MonoBehaviour
 
     private void OnEnable()
     {
-        if (!built)
-        {
-            built = true;
-            try { Build(); }
-            catch (System.Exception e) { Debug.LogWarning("[BlockArmadaReviveSkin] " + e.Message); }
-        }
-        if (title != null) title.text = manager.OfferIsOutOfTime ? "OUT OF TIME!" : "OUT OF MOVES!";
+        if (built) return;
+        built = true;
+        try { Build(); }
+        catch (System.Exception e) { Debug.LogWarning("[BlockArmadaReviveSkin] " + e.Message); }
     }
 
     private void Update()
@@ -80,7 +77,7 @@ public class BlockArmadaReviveSkin : MonoBehaviour
         BlockArmadaPopupSkin.Slice(cardImg, 8f);
         card.SetSiblingIndex(1);
 
-        title = Words(root, "BA_Title", "OUT OF MOVES!", 0f, 73f, 130f, 16f, k, Gold, 0.3f);
+        Words(root, "BA_Title", "OUT OF MOVES!", 0f, 73f, 130f, 16f, k, Gold, 0.3f);
         Words(root, "BA_Caption", AdsManager.HasAds ? "WATCH AN AD TO CONTINUE" : "KEEP ON PLAYING", 0f, -4f, 112f, 7f, k, Sky, 0.25f);
 
         // The countdown: a gold ring that empties around a dark disc with the seconds in it.

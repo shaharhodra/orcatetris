@@ -47,7 +47,7 @@ public class ReviveManager : MonoBehaviour
     private int usedRevives;
     private bool popupOpen;
     private bool adShowing;
-    private bool outOfTime;         // the offer is for Pirate mode's clock, not for a stuck board
+    private bool playGoesOn;        // the save box still takes a piece: turning the offer down ends nothing
     private Coroutine reviveCountdownCoroutine;
     private Tween countdownShakeTween;
     private int lastDisplayedSecond = -1;
@@ -74,9 +74,6 @@ public class ReviveManager : MonoBehaviour
 
     /// <summary>The offer, or the ad it led to, is up: the game stands still.</summary>
     public bool IsPopupOpen => popupOpen || adShowing;
-
-    /// <summary>The offer came because Pirate mode's clock ran out.</summary>
-    public bool OfferIsOutOfTime => outOfTime;
 
     private void Start()
     {
@@ -138,7 +135,7 @@ public class ReviveManager : MonoBehaviour
             return;
         }
 
-        // Pirate mode's clock ran out: EndGameOutOfTime makes the one offer.
+        // Pirate mode's clock ran out: the game is over, with no revive.
         if (BlockArmadaTimer.Current != null && BlockArmadaTimer.Current.Over)
         {
             return;
@@ -166,8 +163,29 @@ public class ReviveManager : MonoBehaviour
             return;
         }
 
-        outOfTime = false;
+        playGoesOn = false;
         OfferRevive();
+    }
+
+    /// <summary>
+    /// Pirate mode: no piece has a place on the board, but the save box can still take the last one.
+    /// Offers a revive; without it the game goes on.
+    /// </summary>
+    public void OfferReviveBesideBox()
+    {
+        if (IsPopupOpen || !CanRevive)
+            return;
+        playGoesOn = true;
+        OfferRevive();
+    }
+
+    // The offer was turned down, ran out, or its ad was not watched.
+    private void NotRevived()
+    {
+        if (playGoesOn)
+            playGoesOn = false;
+        else
+            TriggerGameOver();
     }
 
     private void OfferRevive()
@@ -188,23 +206,14 @@ public class ReviveManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Pirate mode's clock ran out: the same offer as for a stuck board, from the same allowance.
-    /// Accepting it fills the clock. With none left the game ends.
+    /// Block Armada's clock ran out (Classic): the game ends at once,
+    /// with no revive, as in Block Armada.
     /// </summary>
     public void EndGameOutOfTime()
     {
         if (IsPopupOpen)
             return;
-
-        if (!CanRevive)
-        {
-            LogReviveEvent(AnalyticsManager.AnalyticsEvent.ReviveUnavailable);
-            TriggerGameOver();
-            return;
-        }
-
-        outOfTime = true;
-        OfferRevive();
+        TriggerGameOver();
     }
 
     public void ConfirmRevive()
@@ -242,13 +251,13 @@ public class ReviveManager : MonoBehaviour
                 {
                     adShowing = false;
                     LogReviveEvent(AnalyticsManager.AnalyticsEvent.ReviveAdNotCompleted);
-                    TriggerGameOver();
+                    NotRevived();
                 });
         }
         else
         {
             LogReviveEvent(AnalyticsManager.AnalyticsEvent.ReviveAdNotCompleted);
-            TriggerGameOver();
+            NotRevived();
         }
     }
 
@@ -268,7 +277,7 @@ public class ReviveManager : MonoBehaviour
         LogReviveEvent(AnalyticsManager.AnalyticsEvent.ReviveDeclined);
 
         ClosePopup();
-        TriggerGameOver();
+        NotRevived();
     }
 
     public void ClosePopup()
@@ -309,7 +318,7 @@ public class ReviveManager : MonoBehaviour
         reviveCountdownCoroutine = null;
         LogReviveEvent(AnalyticsManager.AnalyticsEvent.ReviveTimedOut);
         ClosePopup();
-        TriggerGameOver();
+        NotRevived();
     }
 
     private void UpdateCountdownUI(float remaining)
@@ -369,19 +378,6 @@ public class ReviveManager : MonoBehaviour
         {
             TriggerGameOver();
             return;
-        }
-
-        // Out of time: a full clock is the revive. The board is cleared below only if it is stuck too.
-        if (outOfTime)
-        {
-            outOfTime = false;
-            if (BlockArmadaTimer.Current != null)
-                BlockArmadaTimer.Current.Revive();
-            if (shapeTrayManager == null || shapeTrayManager.HasAnyMoveAvailable())
-            {
-                usedRevives++;
-                return;
-            }
         }
 
         // Perform revive: increment counter and actually clear space on the board

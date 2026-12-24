@@ -120,12 +120,6 @@ public class BlockArmadaEndScreen : MonoBehaviour
         if (Current != null) Current.reason = BlockArmadaEndRules.Reason.OutOfTime;
     }
 
-    /// <summary>The run goes on after the clock ran out, so it may still end another way.</summary>
-    public static void MarkRevived()
-    {
-        if (Current != null) Current.reason = BlockArmadaEndRules.Reason.BoardFull;
-    }
-
     /// <summary>The orca struck.</summary>
     public static void Strike(LineClearResult result)
     {
