@@ -129,9 +129,13 @@ public class ComboUIBridge : MonoBehaviour
         if (comboWord == null)
         {
             if (comboNumberDisplay != null) comboNumberDisplay.gameObject.SetActive(false);
-            comboWord = BlockArmadaWordPicture.Replace(popupRoot, BlockArmadaPixelArt.Gold, BlockArmadaPixelArt.Hex(0x4a1596));
+            comboWord = BlockArmadaWordPicture.Replace(popupRoot, BlockArmadaPixelArt.Gold, BlockArmadaPixelArt.Hex(0x4a1596), BlockArmadaWordPicture.Small);
         }
         comboWord.Say("COMBO " + args.ComboCount);
+        // Off the board, in the same place as AMAZING!: when a move earns both, COMBO waits for it to leave.
+        BlockArmadaLayout.CentreAboveBoard(popupRoot);
+        HidePraise();
+        bool praised = args.LinesClearedThisStep > 1 && amazingImage != null;
 
         popupTween?.Kill();
         popupRoot.gameObject.SetActive(true);
@@ -139,6 +143,7 @@ public class ComboUIBridge : MonoBehaviour
 
         popupTween = popupRoot
             .DOScale(1f, popupTweenDuration)
+            .SetDelay(praised ? amazingTweenDuration * 2f + PraiseSeconds : 0f)
             .SetEase(Ease.OutBack)
             .OnComplete(() =>
             {
@@ -150,7 +155,7 @@ public class ComboUIBridge : MonoBehaviour
             });
 
         // אם נמחקו יותר משורה אחת בצעד הזה, נציג אנימציה נפרדת של תמונת "מדהים"
-        if (args.LinesClearedThisStep > 1 && amazingImage != null)
+        if (praised)
         {
             ShowWord("AMAZING!");
 
@@ -210,14 +215,18 @@ public class ComboUIBridge : MonoBehaviour
         if (popupRoot != null)
             popupRoot.gameObject.SetActive(false);
 
+        HidePraise();
+        ThemeManager.instance?.StopGridGlowBurst();
+    }
+
+    private void HidePraise()
+    {
         amazingTween?.Kill();
         if (amazingImage != null)
         {
             amazingImage.gameObject.SetActive(false);
             amazingImage.rectTransform.localScale = Vector3.zero;
         }
-
-        ThemeManager.instance?.StopGridGlowBurst();
     }
 
     private const float PirateShake = 0.08f;
