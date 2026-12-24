@@ -174,6 +174,10 @@ public class ThemeManager : MonoBehaviour
         Vector3 spawnPos = gridBoard != null ? gridBoard.transform.position : Vector3.zero;
         GameObject instance = Instantiate(currentTheme.boardClearedParticlePrefab, spawnPos, Quaternion.identity);
 
+        // Its prefab goes up to order 5000: keep it under a dragged piece (120).
+        foreach (var r in instance.GetComponentsInChildren<ParticleSystemRenderer>(true))
+            r.sortingOrder = Mathf.Min(r.sortingOrder, 60);
+
         float maxDuration = 0f;
         foreach (var ps in instance.GetComponentsInChildren<ParticleSystem>(true))
         {

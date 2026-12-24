@@ -146,3 +146,7 @@ Every value the game reads from Firebase Remote Config. Generated from
 | `ba_alert_seconds` | 2.1 | 0.3 – 10 | how long an alert banner stays |
 | `ba_close_call_seconds` | 6 | 0 – 60 | clock seconds left that count as a close call |
 | `ba_tutorial_min_show` | 1.2 | 0 – 5 | seconds after a tutorial card appears before a tap can close it |
+| `ba_new_per_game` | 2 | 1 – 20 | most tiles and enemies a player meets for the first time in one game |
+| `ba_new_gap_seconds` | 40 | 0 – 600 | seconds of play between one new thing and the next |
+| `ba_kinds_per_game` | 4 | 1 – 7 | most kinds of power-ups in one game (there are 7) |
+| `ba_demo_min_show` | 2 | 0 – 6 | seconds a finger demonstration stays before a tap can close it |

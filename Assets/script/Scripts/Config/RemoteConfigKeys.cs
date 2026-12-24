@@ -155,6 +155,10 @@ public static class RemoteConfigKeys
     public const string BaAlertSeconds = "ba_alert_seconds"; // how long an alert banner stays
     public const string BaCloseCallSeconds = "ba_close_call_seconds"; // clock seconds left that count as a close call
     public const string BaTutorialMinShow = "ba_tutorial_min_show"; // seconds after a tutorial card appears before a tap can close it
+    public const string BaNewPerGame = "ba_new_per_game"; // most tiles and enemies a player meets for the first time in one game
+    public const string BaNewGapSeconds = "ba_new_gap_seconds"; // seconds of play between one new thing and the next
+    public const string BaKindsPerGame = "ba_kinds_per_game"; // most kinds of power-ups in one game (there are 7)
+    public const string BaDemoMinShow = "ba_demo_min_show"; // seconds a finger demonstration stays before a tap can close it
 
     /// <summary>
     /// The values a key may take. A fetched value outside its range is ignored (the default is
@@ -245,6 +249,10 @@ public static class RemoteConfigKeys
         { BaAlertSeconds, (0.3, 10) },
         { BaCloseCallSeconds, (0, 60) },
         { BaTutorialMinShow, (0, 5) },
+        { BaNewPerGame, (1, 20) },
+        { BaNewGapSeconds, (0, 600) },
+        { BaKindsPerGame, (1, 7) },
+        { BaDemoMinShow, (0, 6) },
     };
 
     /// <summary>
@@ -365,6 +373,10 @@ public static class RemoteConfigKeys
             { BaAlertSeconds, 2.1d },
             { BaCloseCallSeconds, 6d },
             { BaTutorialMinShow, 1.2d },
+            { BaNewPerGame, 2L },
+            { BaNewGapSeconds, 40d },
+            { BaKindsPerGame, 4L },
+            { BaDemoMinShow, 2d },
         };
     }
 }

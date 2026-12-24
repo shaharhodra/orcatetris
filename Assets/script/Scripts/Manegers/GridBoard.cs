@@ -446,7 +446,7 @@ public class GridBoard : MonoBehaviour
 
                     var iconSr = iconObj.AddComponent<SpriteRenderer>();
                     iconSr.sprite = symSprite;
-                    iconSr.sortingOrder = 10;
+                    iconSr.sortingOrder = BoardSymbolSortingOrder;
 
                     SetSymbol(pos, symbolType, iconObj);
                     Debug.Log($"[GridBoard] Initial block at ({blockData.x},{blockData.y}) with symbol {symbolType}");
@@ -679,10 +679,18 @@ public class GridBoard : MonoBehaviour
 
     // ===== Symbol tracking for Adventure mode =====
 
+    // A symbol on the board: over the placed blocks (2), under the tray (20) and the dragged piece (120).
+    private const int BoardSymbolSortingOrder = 10;
+
     public void SetSymbol(Vector2Int cell, ColectionTypes symbolType, GameObject iconObj)
     {
         if (!IsInside(cell) || cellSymbolTypes == null)
             return;
+
+        // The icon of a piece just played still has the raised order it was dragged with.
+        var iconRenderer = iconObj != null ? iconObj.GetComponent<SpriteRenderer>() : null;
+        if (iconRenderer != null)
+            iconRenderer.sortingOrder = BoardSymbolSortingOrder;
 
         cellSymbolTypes[cell.x, cell.y] = (int)symbolType;
 

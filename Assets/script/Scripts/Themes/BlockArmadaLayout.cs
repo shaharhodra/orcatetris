@@ -86,6 +86,21 @@ public static class BlockArmadaLayout
     public static void Place(RectTransform rt, Rect gameRect, bool fromBottom = false) =>
         PlaceOnScreen(rt, GameToScreen(gameRect, fromBottom));
 
+    // The middle of a small word between the coin box (it ends 56 px down) and the board.
+    private const float WordAboveBoard = 16f;
+
+    /// <summary>Moves a picture to the free sky over the board, between the ships and under the coin box.</summary>
+    public static void CentreAboveBoard(RectTransform rt)
+    {
+        Canvas canvas = rt.GetComponentInParent<Canvas>(true);
+        if (canvas == null) return;
+        canvas = canvas.rootCanvas;
+        Camera cam = canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+        Vector2 at = GameToScreen(new Rect(W * 0.5f, BoardTop - WordAboveBoard, 0f, 0f)).position;
+        if (RectTransformUtility.ScreenPointToWorldPointInRectangle((RectTransform)canvas.transform, at, cam, out Vector3 world))
+            rt.position = world;
+    }
+
     // An image child with a sprite, not catching clicks unless asked.
     public static UnityEngine.UI.Image MakeImage(Transform parent, string name, Sprite sprite, bool raycast = false)
     {

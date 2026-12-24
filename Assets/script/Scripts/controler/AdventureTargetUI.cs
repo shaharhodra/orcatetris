@@ -293,6 +293,7 @@ public class AdventureTargetUI : MonoBehaviour
                 var c = sr.color;
                 c.a = 1f;
                 sr.color = c;
+                sr.sortingOrder = FlyingSymbolSortingOrder;
             }
 
             preparedSymbols.Add(new PreparedSymbol
@@ -409,6 +410,9 @@ public class AdventureTargetUI : MonoBehaviour
         });
     }
 
+    // Over the board and the tray, under a dragged piece (120).
+    private const int FlyingSymbolSortingOrder = 50;
+
     private struct PreparedSymbol
     {
         public GameObject flyingIcon;
@@ -431,7 +435,7 @@ public class AdventureTargetUI : MonoBehaviour
 
         var sr = go.AddComponent<SpriteRenderer>();
         sr.sprite = symbolSprites[index];
-        sr.sortingOrder = 50;
+        sr.sortingOrder = FlyingSymbolSortingOrder;
 
         return go;
     }

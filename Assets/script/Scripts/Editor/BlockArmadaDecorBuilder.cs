@@ -61,6 +61,7 @@ public static class BlockArmadaDecorBuilder
         decor.pirateShip = pirate;
 
         decor.homeButton = LoadSprite(Ui + "buttons/button_home_square.png");
+        decor.settingsButton = LoadSprite(Ui + "buttons/button_settings_wheel.png");
         decor.hudBox = LoadSprite(Ui + "hud/hud_box_blank.png");
         decor.starIcon = LoadSprite(Ui + "hud/star_score.png");
         decor.coinIcon = LoadSprite(Ui + "icons/icon_coin.png");

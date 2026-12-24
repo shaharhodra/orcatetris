@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+#if !UNITY_WEBGL || UNITY_EDITOR // the Firebase SDK has no Web build
 using System.Threading.Tasks;
 using Firebase.Extensions;
 using Firebase.RemoteConfig;
+#endif
 using UnityEngine;
 
 /// <summary>
@@ -32,13 +34,16 @@ public class RemoteConfigManager : Singleton<RemoteConfigManager>
     {
         // Deferred rather than called directly: Firebase products are not safe to touch until the
         // dependency check completes, and this runs from AppManager.Start on the first frame.
+#if !UNITY_WEBGL || UNITY_EDITOR
         FirebaseBootstrap.RunWhenReady(BeginFetch);
+#endif
 
         // Firebase never coming up must not leave callers waiting on an event that will not fire.
         if (FirebaseBootstrap.IsUnavailable)
             CompleteWith("firebase_unavailable");
     }
 
+#if !UNITY_WEBGL || UNITY_EDITOR
     private void BeginFetch()
     {
         var remoteConfig = FirebaseRemoteConfig.DefaultInstance;
@@ -159,6 +164,7 @@ public class RemoteConfigManager : Singleton<RemoteConfigManager>
         Debug.Log($"[RemoteConfig] Staged {staged.Count} remote value(s); they take effect at the next level boundary.");
         GameSettings.StageRemoteValues(staged);
     }
+#endif
 
     private void CompleteWith(string result)
     {

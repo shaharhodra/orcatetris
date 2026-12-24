@@ -147,7 +147,7 @@ public class SoundManager : MonoBehaviour
 
     public void PlayImpressivePlacement()
     {
-        VibrationManager.instance?.Vibrate();
+        VibrationManager.instance?.VibrateSoftly();
         // The old cheer is a voice too, and would talk over the pirate.
         if (PirateAudio.Clip("voice_combo") == null) PlayClip(impressivePlacementClip);
     }
@@ -184,7 +184,7 @@ public class SoundManager : MonoBehaviour
 
     public void PlayLineClear(int lines = 1)
     {
-        VibrationManager.instance?.Vibrate();
+        VibrationManager.instance?.VibrateSoftly();
         PlayPirate(PirateAudio.GunsFor(lines), lineClearClip);
     }
 
@@ -195,7 +195,7 @@ public class SoundManager : MonoBehaviour
 
     public void PlayBoardCleared()
     {
-        VibrationManager.instance?.Vibrate();
+        VibrationManager.instance?.VibrateSoftly();
         PlayPirate("broadside", boardClearedClip);
     }
 
@@ -225,7 +225,7 @@ public class SoundManager : MonoBehaviour
 
     public void PlaySymbolGrow(float pitch = 1f)
     {
-        VibrationManager.instance?.Vibrate();
+        VibrationManager.instance?.VibrateSoftly();
 
         AudioClip clip = PirateAudio.Clip("symbol_grow");
         if (clip == null) clip = symbolGrowClip;
@@ -240,7 +240,7 @@ public class SoundManager : MonoBehaviour
 
     public void PlaySymbolReachedTarget(float pitch = 1f)
     {
-        VibrationManager.instance?.Vibrate();
+        VibrationManager.instance?.VibrateSoftly();
 
         AudioClip clip = PirateAudio.Clip("symbol_reached");
         if (clip == null) clip = symbolReachedTargetClip;

@@ -238,8 +238,7 @@ public class BlockArmadaOrca : MonoBehaviour
         else ShowButton();
         if (!BlockArmadaAlerts.Raise(BlockArmadaAlertRules.Kind.Orca))
             BlockArmadaFx.Banner(root, font, "ORCA IS HERE!", new Color(1f, 0.42f, 0.42f));
-        if (Stage != null) Stage.After(900f, () => BlockArmadaTutorial.Teach(BlockArmadaTutorialRules.Orca));      // once she has leapt
-        else BlockArmadaTutorial.Teach(BlockArmadaTutorialRules.Orca);
+        BlockArmadaTutorial.Demonstrate(BlockArmadaTutorialRules.OrcaDemo);      // comes once her button is up
         BlockArmadaSound.Play("orcaArrive");
     }
 
@@ -295,6 +294,7 @@ public class BlockArmadaOrca : MonoBehaviour
         if (striking) return;
         if (aiming) { StopAiming(); BlockArmadaSound.Play("orcaCancel"); return; }
         if (!Ready || !buttonUp || BlockArmadaFx.PopupShowing()) return;
+        BlockArmadaTutorial.OrcaTapped();       // before the input is blocked: the demonstration gives it back
         aiming = true;
         pressing = false;
         BlockArmadaSound.Play("orcaAim");
@@ -303,7 +303,16 @@ public class BlockArmadaOrca : MonoBehaviour
         button.localScale = Vector3.one;
         ShowState();
         if (Stage != null) aim = Stage.Play(float.PositiveInfinity, (g, _) => DrawAim(g));
+        BlockArmadaTutorial.AimStarted(board);
     }
+
+    /// <summary>The player is picking a spot and has not pressed the board yet.</summary>
+    public bool WaitsForSpot => aiming && !pressing;
+
+    /// <summary>Her button is up and at rest, waiting to be tapped.</summary>
+    public bool WaitsForTap => Ready && buttonUp && !aiming && !DOTween.IsTweening(button);
+
+    public RectTransform ButtonRect => button;
 
     private void DropAim()
     {
@@ -480,7 +489,7 @@ public class BlockArmadaOrca : MonoBehaviour
         {
             Flash(0xc41c34, .55f, 620f);
             Flash(0xffffff, .85f, 280f);
-            Stage.Shake(11f);
+            Stage.Shake(7f);
             Stage.Ring(at, 80f, 0xffffff, 460f);
             Stage.Ring(at, 52f, 0xffd84a, 330f);
             Stage.Burst(at, 30, new[] { 0xffffff, 0xffd84a, 0xff7a28, 0xbfeeff }, .06f, .22f, 1, 3, 750f, .08f);

@@ -1,4 +1,6 @@
+#if !UNITY_WEBGL || UNITY_EDITOR // the Firebase SDK has no Web build
 using Firebase.Analytics;
+#endif
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -93,6 +95,7 @@ public class AnalyticsManager : Singleton<AnalyticsManager>
 
         public string Name => name;
 
+#if !UNITY_WEBGL || UNITY_EDITOR
         public Parameter ToFirebase()
         {
             switch (kind)
@@ -102,6 +105,7 @@ public class AnalyticsManager : Singleton<AnalyticsManager>
                 default: return new Parameter(name, stringValue);
             }
         }
+#endif
 
         public override string ToString()
         {
@@ -187,7 +191,9 @@ public class AnalyticsManager : Singleton<AnalyticsManager>
 
     private static void Dispatch(string eventName, List<AnalyticsParam> parameters)
     {
+#if !UNITY_WEBGL || UNITY_EDITOR
         FirebaseAnalytics.LogEvent(eventName, parameters.Select(p => p.ToFirebase()).ToArray());
+#endif
     }
 
     /// <summary>

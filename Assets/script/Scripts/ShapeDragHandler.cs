@@ -406,6 +406,9 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
 
     private void RaiseSortingOrder()
     {
+        // Already raised (a second finger on the same piece): raising again would lose the resting orders.
+        if (originalSortingOrders != null) return;
+
         var renderers = GetComponentsInChildren<SpriteRenderer>();
         originalSortingOrders = new int[renderers.Length];
         for (int i = 0; i < renderers.Length; i++)
@@ -522,6 +525,8 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         return foundAny;
     }
 
+    private const int GhostOrderDrop = 50;
+
     private void EnsureGhostCreated()
     {
         if (currentGhost != null || board == null || shape == null)
@@ -543,10 +548,12 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         }
 
         // להוריד את ה-sortingOrder של ה-Ghost כדי שיהיה מתחת לצורה הנגררת
-        var ghostRenderers = currentGhost.GetComponentsInChildren<SpriteRenderer>();
+        // The ghost is a copy of the raised piece: it goes down far enough that its symbols and
+        // signs (up to +10 over its blocks) stay under the dragged blocks too.
+        var ghostRenderers = currentGhost.GetComponentsInChildren<Renderer>(true);
         foreach (var r in ghostRenderers)
         {
-            r.sortingOrder -= 10;
+            r.sortingOrder -= GhostOrderDrop;
         }
 
         // להסיר ThemeBlock מה-Ghost כדי שלא ידרוס את האלפה

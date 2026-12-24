@@ -122,6 +122,15 @@ public static class BlockArmadaFeatureMenu
         Debug.Log("[BlockArmada] Tutorial cards reset: each shows again the next time it comes up.");
     }
 
+    [MenuItem(Root + "Test: First-Launch Tutorial Again", false, 203)]
+    private static void ResetFirstMove()
+    {
+        PlayerPrefs.DeleteKey(BlockArmadaFirstMove.SeenPref);
+        PlayerPrefs.DeleteKey(BlockArmadaFirstMove.OldTutorialPref);
+        PlayerPrefs.Save();
+        Debug.Log("[BlockArmada] The next game shows the first-launch tutorial, in any mode.");
+    }
+
     [MenuItem(Root + "Test: Enemies Early", false, 201)]
     private static void EnemiesEarly()
     {

@@ -147,6 +147,20 @@ public class BlockArmadaHold : MonoBehaviour
         root.DOKill();
         root.DOScale(1f, 0.32f).SetEase(Ease.OutBack).SetLink(root.gameObject);
         SoundManager.instance?.PlayButtonClick();
+        BlockArmadaTutorial.Demonstrate(BlockArmadaTutorialRules.ChestDemo);
+    }
+
+    /// <summary>The box is in its place and empty.</summary>
+    public bool WaitsForPiece => IsOpen && shown && Held == null;
+
+    /// <summary>The box and its words, in the world.</summary>
+    public Bounds Area
+    {
+        get
+        {
+            float cell = board != null ? board.cellSize : 1f;
+            return new Bounds(root.position + new Vector3(cell * 1.55f, 0f, 0f), new Vector3(cell * 5.1f, cell * 1.9f, 0f));
+        }
     }
 
     /// <summary>Blocks cleared another way (the orca strike): a chest among them opens the box.</summary>
