@@ -165,9 +165,11 @@ public class ComboUIBridge : MonoBehaviour
 
     private const float PraiseSeconds = 0.9f;
 
-    /// <summary>Adventure has no combo: a move that clears two lines or more gets GREAT! or AMAZING!, shown and said.</summary>
+    /// <summary>Adventure has no combo: a move that clears two lines or more gets GREAT! or AMAZING!, shown and said.
+    /// Any clear trembles as in the other modes.</summary>
     public void PraiseMove(int lines)
     {
+        DoShake();
         BlockArmadaWordRules.ForMove(lines, 1, out string word, out _);
         if (word == null) return;
         if (amazingImage != null) ShowWord(word);
@@ -227,9 +229,9 @@ public class ComboUIBridge : MonoBehaviour
         }
     }
 
-    // A nudge that is hardly seen, the same in every mode and for every combo: about 1 of Block Armada's
-    // pixels (a board cell is 22 of them, half a unit wide). Players found anything larger too strong.
-    private const float ShakeStrength = 0.02f, ShakeSeconds = 0.25f;
+    // The gentle tremble Shahar liked in Pirate mode, now the same in every mode and for every combo: about 2 of
+    // Block Armada's pixels (a board cell is 22 of them, half a unit wide). Players found anything larger too strong.
+    private const float ShakeStrength = 0.05f, ShakeSeconds = 0.35f;
 
     private void DoShake()
     {
@@ -239,7 +241,7 @@ public class ComboUIBridge : MonoBehaviour
         // Sideways and up only: shaking the camera in depth can push the background past its far
         // plane, and the sea blinks out. A shake cut short still ends where it began.
         shakeTween?.Kill(true);
-        shakeTween = shakeTarget.DOShakePosition(ShakeSeconds, new Vector3(ShakeStrength, ShakeStrength, 0f), 12, 90f, false, true);
+        shakeTween = shakeTarget.DOShakePosition(ShakeSeconds, new Vector3(ShakeStrength, ShakeStrength, 0f), 20, 90f, false, true);
     }
 
     // In Pirate mode BlockArmadaBigWords says each word as it appears.
