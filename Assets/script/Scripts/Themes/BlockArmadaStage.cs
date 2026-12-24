@@ -210,11 +210,14 @@ public class BlockArmadaStage : MonoBehaviour
             size = size, at = Now + delay, life = life
         });
 
-    /// <summary>The board jumps once, this many px, and settles.</summary>
+    // Players found the shaking too strong: every shake is a quarter of what its caller asks, 1.5 px at most.
+    private const float ShakeScale = .25f, MostShake = 1.5f;
+
+    /// <summary>The board nudges once and settles; px is how hard the hit is, not how far the board moves.</summary>
     public void Shake(float px)
     {
         if (board == null) return;
-        float strength = px * board.cellSize / BlockArmadaPixelLayer.Cell;
+        float strength = Mathf.Min(px * ShakeScale, MostShake) * board.cellSize / BlockArmadaPixelLayer.Cell;
         DG.Tweening.ShortcutExtensions.DOKill(board.transform, true);
         DG.Tweening.ShortcutExtensions.DOShakePosition(board.transform, .3f, new Vector3(0f, strength, 0f), 20, 0f);
     }

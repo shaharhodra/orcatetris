@@ -22,8 +22,6 @@ public class ComboUIBridge : MonoBehaviour
 
     [Header("Screen Shake")]
     [SerializeField] private Transform shakeTarget;
-    [SerializeField] private float baseShakeDuration = 0.15f;
-    [SerializeField] private float baseShakeStrength = 0.15f;
 
     private Tween popupTween;
     private Tween amazingTween;
@@ -111,7 +109,7 @@ public class ComboUIBridge : MonoBehaviour
         ShowPopup(args);
         PlayComboSound(args.Tier);
         SayWord(args);
-        DoShake(args.Tier);
+        DoShake();
     }
 
     private void HandleComboEnded()
@@ -229,23 +227,19 @@ public class ComboUIBridge : MonoBehaviour
         }
     }
 
-    private const float PirateShake = 0.05f;
+    // A nudge that is hardly seen, the same in every mode and for every combo: about 1 of Block Armada's
+    // pixels (a board cell is 22 of them, half a unit wide). Players found anything larger too strong.
+    private const float ShakeStrength = 0.02f, ShakeSeconds = 0.25f;
 
-    private void DoShake(ComboTier tier)
+    private void DoShake()
     {
         if (shakeTarget == null)
             return;
 
-        float strength = baseShakeStrength * GetShakeMultiplier(tier);
-        float duration = baseShakeDuration * GetShakeDurationMultiplier(tier);
-        // Block Armada only trembles, about 2 of its pixels (a board cell is 22 of them, half a unit wide).
-        if (BlockArmadaFeatures.InPirate)
-            strength = Mathf.Min(strength, PirateShake);
-
         // Sideways and up only: shaking the camera in depth can push the background past its far
         // plane, and the sea blinks out. A shake cut short still ends where it began.
         shakeTween?.Kill(true);
-        shakeTween = shakeTarget.DOShakePosition(duration, new Vector3(strength, strength, 0f), 20, 90f, false, true);
+        shakeTween = shakeTarget.DOShakePosition(ShakeSeconds, new Vector3(ShakeStrength, ShakeStrength, 0f), 12, 90f, false, true);
     }
 
     // In Pirate mode BlockArmadaBigWords says each word as it appears.
@@ -273,34 +267,6 @@ public class ComboUIBridge : MonoBehaviour
             };
 
             SoundManager.instance.PlayCombo(clearedLines);
-        }
-    }
-
-    // Of the scene's strength (0.55, just over a board cell). A combo lasts until ten pieces in a row clear
-    // nothing, so most clears are Combo5Plus: it must stay under one cell too.
-    private static float GetShakeMultiplier(ComboTier tier)
-    {
-        switch (tier)
-        {
-            case ComboTier.Combo1: return 0.45f;
-            case ComboTier.Combo2: return 0.55f;
-            case ComboTier.Combo3: return 0.65f;
-            case ComboTier.Combo4: return 0.7f;
-            case ComboTier.Combo5Plus: return 0.8f;
-            default: return 0f;
-        }
-    }
-
-    private static float GetShakeDurationMultiplier(ComboTier tier)
-    {
-        switch (tier)
-        {
-            case ComboTier.Combo1: return 1f;
-            case ComboTier.Combo2: return 1.05f;
-            case ComboTier.Combo3: return 1.1f;
-            case ComboTier.Combo4: return 1.15f;
-            case ComboTier.Combo5Plus: return 1.2f;
-            default: return 0f;
         }
     }
 }
