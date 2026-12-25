@@ -119,7 +119,7 @@ public class ComboUIBridge : MonoBehaviour
 
     /// <summary>
     /// A move in the plain Classic has been counted. At most one word is shown and said for it, so
-    /// the board and the ear are left in peace; the combo's own sign on every step is a rising note.
+    /// the board and the ear are left in peace; the combo's own sign on every step is a sound that grows.
     /// </summary>
     public void ClassicMove(int lines, bool boardCleared)
     {
@@ -130,7 +130,7 @@ public class ComboUIBridge : MonoBehaviour
 
         if (lines > 0)
         {
-            BlockArmadaSound.Play(ClassicMoveRules.RisingNote(inARow));
+            BlockArmadaSound.Play(ComboLadder.StepSound(inARow));
             if (lines > 1 || inARow > 1) DoShake();
         }
 
@@ -141,11 +141,11 @@ public class ComboUIBridge : MonoBehaviour
         SoundManager.instance?.SayWord(word);
 
         // The board glows for as long as the word stays.
-        if (lines > 1) ThemeManager.instance?.PlayGridGlowBurst(amazingTweenDuration * 2f + PraiseSeconds);
+        if (lines > 1 || ComboLadder.NumberIn(word) > 0) ThemeManager.instance?.PlayGridGlowBurst(amazingTweenDuration * 2f + PraiseSeconds);
     }
 
     private const float PraiseSeconds = 0.9f;
-    private static readonly Color32 GreenShadow = BlockArmadaPixelArt.Hex(0x062a18), GoldShadow = BlockArmadaPixelArt.Hex(0x4a1596);
+    private static readonly Color32 GreenShadow = BlockArmadaPixelArt.Hex(0x062a18), ComboShadow = BlockArmadaPixelArt.Hex(0x4a1596);
 
     /// <summary>Adventure has no combo: a move that clears two lines or more gets GREAT! or AMAZING!, shown and said.
     /// Any clear trembles as in the other modes.</summary>
@@ -166,10 +166,12 @@ public class ComboUIBridge : MonoBehaviour
 
         if (praiseWord == null)
             praiseWord = BlockArmadaWordPicture.Replace(amazingImage.rectTransform, BlockArmadaPixelArt.Green, GreenShadow, BlockArmadaWordPicture.Small);
-        // The two longest would run over the ships: they stand in two lines.
-        bool twoLines = word == ClassicMoveRules.CleanSweep || word == ClassicMoveRules.NewBest;
-        bool gold = word.StartsWith("COMBO");
-        praiseWord.Say(twoLines ? word.Replace(' ', '\n') : word, gold ? BlockArmadaPixelArt.Gold : BlockArmadaPixelArt.Green, gold ? GoldShadow : GreenShadow);
+        // The two longest would run over the ships: they stand in two lines. A combo has its rank under it.
+        int combo = ComboLadder.NumberIn(word);
+        string rank = ComboLadder.RankFor(combo);
+        bool split = word == ClassicMoveRules.CleanSweep || word == ClassicMoveRules.NewBest, twoLines = split || rank != null;
+        string text = split ? word.Replace(' ', '\n') : rank != null ? word + "\n" + rank : word;
+        praiseWord.Say(text, combo > 0 ? BlockArmadaPixelArt.ComboLetters[ComboLadder.Tier(combo)] : BlockArmadaPixelArt.Green, combo > 0 ? ComboShadow : GreenShadow);
         BlockArmadaLayout.CentreAboveBoard(amazingImage.rectTransform, twoLines);
         amazingImage.gameObject.SetActive(true);
         amazingImage.rectTransform.localScale = Vector3.zero;

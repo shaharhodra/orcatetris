@@ -47,15 +47,5 @@ namespace OrcaTetris.Adventure.Tests
             Assert.AreEqual("NEW BEST!", ClassicMoveRules.WordFor(0, 0, false, true));
             Assert.AreEqual("CLEAN SWEEP!", ClassicMoveRules.WordFor(3, 5, true, true));
         }
-
-        [Test]
-        public void TheNoteRisesAndStaysAtTheTop()
-        {
-            Assert.AreEqual("rise0", ClassicMoveRules.RisingNote(1));
-            Assert.AreEqual("rise4", ClassicMoveRules.RisingNote(5));
-            Assert.AreEqual("rise7", ClassicMoveRules.RisingNote(40));
-            for (int combo = 0; combo < 12; combo++)
-                Assert.IsTrue(BlockArmadaSounds.All.ContainsKey(ClassicMoveRules.RisingNote(combo)));
-        }
     }
 }

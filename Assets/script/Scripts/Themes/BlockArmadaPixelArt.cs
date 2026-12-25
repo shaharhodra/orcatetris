@@ -388,6 +388,15 @@ public static class BlockArmadaPixelArt
 
     public static readonly Color32[] Gold = Ramp(0xfff6c4, 0xffe98f, 0xffd84a, 0xffd84a, 0xf5a90c, 0xe07800, 0xc45a00);
     public static readonly Color32[] Green = Ramp(0xf0ffe0, 0xc6f7a0, 0x9cee78, 0x6ae06a, 0x3fd277, 0x22b26a, 0x14905a);
+    private static readonly Color32[] Ember = Ramp(0xfff0c8, 0xffd98a, 0xffb84a, 0xff9a2e, 0xff7a1a, 0xe8560c, 0xb83a00);
+    private static readonly Color32[] Scarlet = Ramp(0xffe6d0, 0xffb8a0, 0xff8a78, 0xff5a52, 0xf03038, 0xc81428, 0x960a20);
+    private static readonly Color32[] Violet = Ramp(0xfbeaff, 0xecc4ff, 0xd896ff, 0xc068ff, 0xa444f0, 0x8428d0, 0x6414a4);
+    private static readonly Color32[] Rainbow = Ramp(0xff8a8a, 0xffb84a, 0xffe45a, 0x7cf08a, 0x4ae0f0, 0x7a9cff, 0xd07aff);
+
+    /// <summary>The letters of COMBO n: gold, ember, scarlet, violet and at last every colour (ComboLadder.Tier).</summary>
+    public static readonly Color32[][] ComboLetters = { Gold, Ember, Scarlet, Violet, Rainbow };
+    /// <summary>The burst behind COMBO n, by tier.</summary>
+    public static readonly Color32[] ComboStar = { Hex(0xff8ad8), Hex(0xffd84a), Hex(0xffb03a), Hex(0x7cf0ff), Hex(0xfff6c4) };
 
     private static Color32[] Ramp(params int[] rgb)
     {

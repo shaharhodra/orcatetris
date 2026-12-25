@@ -109,6 +109,7 @@ public class AdsManager : Singleton<AdsManager>
 			  }
 
 			  Debug.Log("Google Mobile Ads initialization complete.");
+			  FollowSoundSetting();
 			  InitInterstitialAds();
 			  InitRewardedAds();
 
@@ -117,6 +118,16 @@ public class AdsManager : Singleton<AdsManager>
 			  // use MobileAdsEventExecutor.ExecuteInUpdate(). For more information, see:
 			  // https://developers.google.com/admob/unity/global-settings#raise_ad_events_on_the_unity_main_thread
 		  });
+	}
+
+	// With all sound off, the ads are silent too. (These events can come off the main thread, so the
+	// settings object is only read as plain C#.)
+	private static void FollowSoundSetting()
+	{
+		SettingsManager settings = SettingsManager.instance;
+		if (settings is null) return;
+		MobileAds.SetApplicationMuted(!settings.SoundEnabled);
+		settings.OnSoundEnabledChanged += on => MobileAds.SetApplicationMuted(!on);
 	}
 
 	public void InitInterstitialAds()

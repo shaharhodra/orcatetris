@@ -307,6 +307,7 @@ public class BlockArmadaEndScreen : MonoBehaviour
     private void BuildPause()
     {
         BlockArmadaDecor decor = BlockArmadaDecor.Load();
+        refreshToggles = null;
         RectTransform s = Open("BA_Pause");
         BlockArmadaSound.Play("pause");
         RectTransform panel = Place(s, "Panel", 0f, 0f, 143f, 146f);
@@ -336,18 +337,33 @@ public class BlockArmadaEndScreen : MonoBehaviour
         }, 150f);
         ButtonArt(panel, "Home", decor != null ? decor.homeButton : null, 44f, -18f, 26f, 29f, GoHome, 190f);
 
-        // Music and vibration, which the old settings panel had.
-        Toggle(panel, decor, -30f, "MUSIC", () => SettingsManager.instance != null && SettingsManager.instance.MusicEnabled,
-            on => SettingsManager.instance?.SetMusicEnabled(on));
+        // All sound, and under it music and vibration.
+        SoundToggle(panel, decor, -42f, 116f, 15f);
+        MusicToggle(panel, decor, -30f, -58.5f, 56f, 15f);
         Toggle(panel, decor, 30f, "VIBRATE", () => SettingsManager.instance != null && SettingsManager.instance.VibrationEnabled,
-            on => SettingsManager.instance?.SetVibrationEnabled(on));
+            on => SettingsManager.instance?.SetVibrationEnabled(on), -58.5f, 56f, 15f);
     }
+
+    /// <summary>Silences the whole game, whatever the music button says.</summary>
+    private void SoundToggle(RectTransform panel, BlockArmadaDecor decor, float y, float w, float h) =>
+        Toggle(panel, decor, 0f, "SOUND", () => SettingsManager.instance != null && SettingsManager.instance.SoundEnabled,
+            on => SettingsManager.instance?.SetSoundEnabled(on), y, w, h);
+
+    // While all sound is off the music shows as off too; turning it on brings the sound back.
+    private void MusicToggle(RectTransform panel, BlockArmadaDecor decor, float x, float y, float w, float h) =>
+        Toggle(panel, decor, x, "MUSIC", () => SettingsManager.instance != null && SettingsManager.instance.SoundEnabled && SettingsManager.instance.MusicEnabled,
+            on =>
+            {
+                if (on) SettingsManager.instance?.SetSoundEnabled(true);
+                SettingsManager.instance?.SetMusicEnabled(on);
+            }, y, w, h);
 
     // ---- the settings panel (plain Classic and Adventure) ----
 
     private void BuildSettings()
     {
         BlockArmadaDecor decor = BlockArmadaDecor.Load();
+        refreshToggles = null;
         RectTransform s = Open("BA_Settings");
         BlockArmadaSound.Play("pause");
 
@@ -365,15 +381,17 @@ public class BlockArmadaEndScreen : MonoBehaviour
 
         Text(panel, "Title", "SETTINGS", 0f, 76f, 120f, 24f, Gold, TextAlignmentOptions.Center, 0.3f);
 
-        Toggle(panel, decor, 0f, "MUSIC", () => SettingsManager.instance != null && SettingsManager.instance.MusicEnabled,
-            on => SettingsManager.instance?.SetMusicEnabled(on), 40f, 115f, 27f);
+        SoundToggle(panel, decor, 47f, 115f, 23f);
+        MusicToggle(panel, decor, 0f, 21.5f, 115f, 23f);
         Toggle(panel, decor, 0f, "VIBRATION", () => SettingsManager.instance != null && SettingsManager.instance.VibrationEnabled,
-            on => SettingsManager.instance?.SetVibrationEnabled(on), 6f, 115f, 27f);
-        ButtonArt(panel, "Resume", decor != null ? decor.buttonResume : null, 0f, -34f, 115f, 31f, Close);
+            on => SettingsManager.instance?.SetVibrationEnabled(on), -4f, 115f, 23f);
+        ButtonArt(panel, "Resume", decor != null ? decor.buttonResume : null, 0f, -37f, 115f, 31f, Close);
     }
 
+    private Action refreshToggles;                         // shows every toggle of the open panel as it is now
+
     private void Toggle(RectTransform panel, BlockArmadaDecor decor, float x, string label, Func<bool> get, Action<bool> set,
-        float y = -50f, float w = 56f, float h = 17f)
+        float y, float w, float h)
     {
         Image img = Picture(panel, label, null, x, y, w, h);
         img.raycastTarget = true;
@@ -388,12 +406,13 @@ public class BlockArmadaEndScreen : MonoBehaviour
             t.text = label + (on ? " ON" : " OFF");
         }
         Show();
+        refreshToggles += Show;
         var b = img.gameObject.AddComponent<Button>();
         b.transition = Selectable.Transition.None;
         b.onClick.AddListener(() =>
         {
             set(!get());
-            Show();
+            refreshToggles?.Invoke();                    // one can change what another shows
             BlockArmadaSound.Play("press");
         });
     }

@@ -25,10 +25,10 @@ public static class NewPlayerTrial
     // All that the game keeps in PlayerPrefs. A new key belongs here too.
     private static readonly string[] IntKeys =
     {
-        "selected_game_mode", "classic_pirate_mode", "settings_music_enabled", "settings_vibration_enabled",
+        "selected_game_mode", "classic_pirate_mode", "settings_sound_enabled", "settings_music_enabled", "settings_vibration_enabled",
         ScoreManager.HIGH_SCORE, ScoreManager.HIGH_SCORE_BLOCK_ARMADA,
         BlockArmadaFirstMove.SeenPref, BlockArmadaFirstMove.OldTutorialPref,
-        BlockArmadaSpecialBlock.TestEveryTrayPref, BlockArmadaEnemies.TestEarlyPref
+        BlockArmadaSpecialBlock.TestEveryTrayPref, BlockArmadaEnemies.TestEarlyPref, OtherMusic.CheckWorksPref
     };
     private static readonly string[] TextKeys =
     {

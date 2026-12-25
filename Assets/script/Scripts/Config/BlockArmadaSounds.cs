@@ -58,9 +58,10 @@ public static class BlockArmadaSounds
         { "letter2", new[] { T(1100, 1320, .14f, Tri, .08f) } },
         { "fullTime", Notes(new[] { 523f, 659f, 784f, 1047f, 1319f }, .18f, Tri, .07f, .06f, 1f, .05f) },
 
-        // Plain Classic: a soft note over the guns, higher with each clearing move in a row.
+        // A combo's steps (ComboLadder.StepSound): higher with each clearing move in a row, then three that take turns.
         { "rise0", Rise(523f) }, { "rise1", Rise(587f) }, { "rise2", Rise(659f) }, { "rise3", Rise(784f) },
         { "rise4", Rise(880f) }, { "rise5", Rise(1047f) }, { "rise6", Rise(1175f) }, { "rise7", Rise(1319f) },
+        { "rise8", Rise(1397f) }, { "rise9", Rise(1568f) }, { "rise10", Rise(1760f) },
 
         // The save box.
         { "stash", new[] { T(700, 400, .15f, Tri, .06f) } },
