@@ -82,6 +82,7 @@ public class BlockArmadaBigWords : MonoBehaviour
         if (result.LinesCleared <= 0) return;             // the orca's strike has its own words
         int streak = ScoreManager.instance != null ? ScoreManager.instance.BlockArmadaRules.Streak : 1;
         BlockArmadaWordRules.ForMove(result.LinesCleared, streak, out string text, out string sub);
+        BlockArmadaSound.Play(ComboLadder.StepSound(streak));
         if (text == null) return;
         float centre = BlockArmadaClearFx.Current != null ? BlockArmadaClearFx.Current.Centre.y : 102f;
         var word = new Word { text = text, sub = sub, y = WordY(centre), at = now + first + WordDelay };
@@ -89,7 +90,15 @@ public class BlockArmadaBigWords : MonoBehaviour
         {
             word.duration = 1100f;
             word.shadow = BlockArmadaPixelArt.Hex(0x4a1596);
-            word.star = BlockArmadaPixelArt.Hex(0xff8ad8);
+            int tier = ComboLadder.Tier(streak);
+            word.letters = BlockArmadaPixelArt.ComboLetters[tier];
+            word.star = BlockArmadaPixelArt.ComboStar[tier];
+            string rank = ComboLadder.RankFor(streak);
+            if (rank != null)
+            {
+                word.sub = rank;
+                if (tier >= 2) Confetti();
+            }
         }
         else
         {

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 // SoundManager – Singleton for global SFX control
@@ -67,12 +68,34 @@ public class SoundManager : MonoBehaviour
         if (SettingsManager.instance != null)
             SettingsManager.instance.OnMusicEnabledChanged += HandleMusicEnabledChanged;
 
-        if (SettingsManager.instance == null || SettingsManager.instance.MusicEnabled)
-            PlayBackgroundMusic();
+        StartCoroutine(MusicUnlessThePlayerHasOther(askAgain: false));
+    }
+
+    // Back from another app, where the player may have started or stopped music of their own.
+    private void OnApplicationPause(bool paused)
+    {
+        if (!paused && musicStarted) StartCoroutine(MusicUnlessThePlayerHasOther(askAgain: true));
+    }
+
+    private bool musicStarted, checkingOtherMusic;
+
+    // The player's own music app goes before the game's music; the other sounds stay. Turning MUSIC on
+    // in the settings plays the game's music all the same.
+    private IEnumerator MusicUnlessThePlayerHasOther(bool askAgain)
+    {
+        if (checkingOtherMusic) yield break;
+        checkingOtherMusic = true;
+        bool wanted = SettingsManager.instance == null || SettingsManager.instance.MusicEnabled && SettingsManager.instance.SoundEnabled;
+        if (wanted && (askAgain || !OtherMusic.Asked)) yield return OtherMusic.Check();
+        checkingOtherMusic = false;
+        musicStarted = true;
+        if (wanted && OtherMusic.Playing) StopBackgroundMusic();
+        else PlayBackgroundMusic();
     }
 
     private void OnDestroy()
     {
+        if (checkingOtherMusic) OtherMusic.EndCheck();     // the scene closed in the middle of it
         if (SettingsManager.instance != null)
             SettingsManager.instance.OnMusicEnabledChanged -= HandleMusicEnabledChanged;
     }
@@ -95,6 +118,9 @@ public class SoundManager : MonoBehaviour
             return;
 
         if (SettingsManager.instance != null && !SettingsManager.instance.MusicEnabled)
+            return;
+
+        if (musicSource.isPlaying && musicSource.clip == music)
             return;
 
         musicSource.clip = music;
