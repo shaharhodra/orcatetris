@@ -429,6 +429,7 @@ public class ReviveManager : MonoBehaviour
     private void TriggerGameOver()
     {
         Debug.Log("[ReviveManager] TriggerGameOver called");
+        SavedGameKeeper.End();
 
         if (SoundManager.instance != null)
             SoundManager.instance.PlayGameOver();
@@ -497,6 +498,11 @@ public class ReviveManager : MonoBehaviour
         usedRevives = 0;
         // Debug.Log("[ResetRevives] Revives reset to 0");
     }
+
+    // ---- a game left in the middle (SavedGameKeeper) ----
+
+    public void Save(SavedGame game) => game.revivesUsed = usedRevives;
+    public void Restore(SavedGame game) => usedRevives = game.revivesUsed;
 
     private void LogReviveEvent(AnalyticsManager.AnalyticsEvent evt)
     {

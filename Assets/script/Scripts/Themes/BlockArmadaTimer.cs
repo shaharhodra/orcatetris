@@ -56,6 +56,21 @@ public class BlockArmadaTimer : MonoBehaviour
         BlockArmadaSound.Play("fullTime");
     }
 
+    // ---- a game left in the middle (SavedGameKeeper) ----
+
+    public void Save(SavedPirateGame game)
+    {
+        game.timeLeft = clock.Left;
+        game.timePlayed = clock.Played;
+        game.wave = clock.Wave;
+    }
+
+    public void Restore(SavedPirateGame game)
+    {
+        clock.Resume(game.timeLeft, game.timePlayed, game.wave);
+        ShowClock();
+    }
+
     private void Awake() => Current = this;
 
     public void Init(TextMeshProUGUI clockText, RectTransform canvasRoot, TMP_FontAsset font)
@@ -148,6 +163,7 @@ public class BlockArmadaTimer : MonoBehaviour
         if (clock.IsOut)
         {
             over = true;
+            SavedGameKeeper.End();
             ShapeDragHandler.InputBlocked = true;
             Banner("OUT OF TIME", new Color(1f, 0.55f, 0.5f));
             BlockArmadaSound.Play("over");

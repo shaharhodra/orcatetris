@@ -166,9 +166,6 @@ public class AdventureLevelCompletePopup : MonoBehaviour
 
         GameManager.instance.SetLevelCompleted(currentLevel);
 
-        // The level is done — drop any saved mid-level state so it can't leak into the next one.
-        AdventureSessionCache.Clear();
-
         // Show the interstitial now (on the player's own action) instead of the moment
         // the level finished, and only advance to the next level once it's closed —
         // that's what triggers the next level's own start popup.

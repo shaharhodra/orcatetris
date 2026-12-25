@@ -30,7 +30,11 @@ public static class NewPlayerTrial
         BlockArmadaFirstMove.SeenPref, BlockArmadaFirstMove.OldTutorialPref,
         BlockArmadaSpecialBlock.TestEveryTrayPref, BlockArmadaEnemies.TestEarlyPref
     };
-    private static readonly string[] TextKeys = { ScoreManager.PLAYER_DATA, BlockArmadaTutorial.SeenPref };
+    private static readonly string[] TextKeys =
+    {
+        ScoreManager.PLAYER_DATA, BlockArmadaTutorial.SeenPref,
+        SavedGameKeeper.ClassicKey, SavedGameKeeper.PirateKey, SavedGameKeeper.AdventureKey
+    };
 
     private static string BackupPath => Path.Combine(Application.persistentDataPath, "before_new_player_trial.json");
     private static string ProgressPath => Path.Combine(Application.persistentDataPath, "player_progress.json");

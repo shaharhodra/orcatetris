@@ -30,6 +30,23 @@ public sealed class BlockArmadaPace
         lastNewAt = null;
     }
 
+    public void Save(SavedPirateGame game)
+    {
+        game.met = new List<string>(met);
+        game.kinds = new List<string>(kinds);
+        game.anyNew = lastNewAt.HasValue;
+        game.lastNewAt = lastNewAt ?? 0f;
+    }
+
+    /// <summary>Goes on with a game left in the middle.</summary>
+    public void Restore(SavedPirateGame game)
+    {
+        Reset();
+        met.UnionWith(game.met);
+        kinds.UnionWith(game.kinds);
+        if (game.anyNew) lastNewAt = game.lastNewAt;
+    }
+
     /// <summary>Enough play since the last new thing or demonstration.</summary>
     public bool Rested(float now) => !lastNewAt.HasValue || now - lastNewAt.Value >= NewGapSeconds;
 

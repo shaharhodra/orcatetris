@@ -63,6 +63,23 @@ public sealed class ComboManager
         ResetCombo();
     }
 
+    // ---- a game left in the middle (SavedGameKeeper) ----
+
+    public void Save(SavedGame game)
+    {
+        game.clearsInARow = ClearsInARow;
+        game.linesInCombo = TotalLinesClearedInCombo;
+        game.missesInARow = FailedAttemptsWithoutClear;
+    }
+
+    public void Restore(SavedGame game)
+    {
+        ClearsInARow = game.clearsInARow;
+        ComboCount = ClearsInARow >= 2 ? ClearsInARow : 0;
+        TotalLinesClearedInCombo = game.linesInCombo;
+        FailedAttemptsWithoutClear = game.missesInARow;
+    }
+
     private void ResetCombo()
     {
         ComboCount = 0;

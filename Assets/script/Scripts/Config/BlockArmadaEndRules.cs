@@ -70,6 +70,25 @@ public static class BlockArmadaEndRules
         /// <summary>A cannon shot landed on a covered cell.</summary>
         public void ShotBlocked() => Blocked++;
 
+        public void Save(SavedPirateGame game)
+        {
+            game.lines = Lines;
+            game.bestCombo = BestCombo;
+            game.powers = Powers;
+            game.blocked = Blocked;
+            game.comboNow = streak;
+        }
+
+        /// <summary>Goes on with a game left in the middle.</summary>
+        public void Restore(SavedPirateGame game)
+        {
+            Lines = game.lines;
+            BestCombo = game.bestCombo;
+            Powers = game.powers;
+            Blocked = game.blocked;
+            streak = game.comboNow;
+        }
+
         public void Reset()
         {
             Lines = BestCombo = Powers = Blocked = streak = 0;

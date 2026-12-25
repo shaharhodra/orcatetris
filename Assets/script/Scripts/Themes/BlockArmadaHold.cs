@@ -190,8 +190,19 @@ public class BlockArmadaHold : MonoBehaviour
         hovered = false;
         if (!CanTake(shape) || !IsOver(pointerWorld)) return false;
 
-        Held = shape;
         shape.transform.SetParent(root, true);
+        Keep(shape);
+        chest.transform.DOKill(true);
+        chest.transform.DOPunchScale(Vector3.one * boxSize * 0.25f, 0.25f, 6, 0.5f);
+        BlockArmadaSound.Play("stash");
+
+        if (tray != null) tray.ReleaseShape(shape);
+        return true;
+    }
+
+    private void Keep(Shape shape)
+    {
+        Held = shape;
         var drag = shape.GetComponent<ShapeDragHandler>();
         if (drag != null) drag.SetHome(World(PieceView), PieceScale);
 
@@ -199,12 +210,29 @@ public class BlockArmadaHold : MonoBehaviour
         if (decor != null) chest.sprite = decor.dockChestClosed;
         chest.transform.localPosition = Vector3.zero;
         label.enabled = false;
-        chest.transform.DOKill(true);
-        chest.transform.DOPunchScale(Vector3.one * boxSize * 0.25f, 0.25f, 6, 0.5f);
-        BlockArmadaSound.Play("stash");
+    }
 
-        if (tray != null) tray.ReleaseShape(shape);
-        return true;
+    // ---- a game left in the middle (SavedGameKeeper) ----
+
+    public void Save(SavedPirateGame game)
+    {
+        game.boxOpen = IsOpen;
+        if (Held != null && tray != null) game.boxed.Add(tray.SavePiece(Held));
+    }
+
+    public void Restore(SavedPirateGame game)
+    {
+        if (!game.boxOpen || root == null) return;
+        IsOpen = shown = true;
+        root.localScale = Vector3.one;
+        root.gameObject.SetActive(true);
+        Shape shape = game.boxed.Count > 0 && tray != null ? tray.SpawnPiece(game.boxed[0], root) : null;
+        if (shape != null)
+        {
+            tray.DressPiece(shape, game.boxed[0]);
+            Keep(shape);
+        }
+        else BlockArmadaTutorial.Demonstrate(BlockArmadaTutorialRules.ChestDemo);
     }
 
     /// <summary>The saved piece is being played: the box's one use is spent.</summary>

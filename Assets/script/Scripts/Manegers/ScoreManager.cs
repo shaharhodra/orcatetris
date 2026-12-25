@@ -158,6 +158,24 @@ public class ScoreManager : Singleton<ScoreManager>
         OnScoreUpdatedEvent?.Invoke(Score);
     }
 
+    // ---- a game left in the middle (SavedGameKeeper) ----
+
+    public void Save(SavedGame game)
+    {
+        game.score = FinalScore;
+        game.coinSteps = lastAwardedThreshold;
+        game.bestToBeat = BestToBeat;
+        game.armada.streak = BlockArmadaRules.Streak;
+    }
+
+    public void Restore(SavedGame game)
+    {
+        lastAwardedThreshold = game.coinSteps;      // those coins were given already
+        BestToBeat = game.bestToBeat;
+        BlockArmadaRules.Resume(game.armada.streak);
+        InvokeOnScoreUpdatedEvent(game.score);
+    }
+
     private void CheckAndAwardCoins(int currentScore)
     {
         // In Adventure mode there are no coins rewards.

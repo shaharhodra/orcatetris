@@ -107,6 +107,11 @@ public class BlockArmadaTutorial : MonoBehaviour
         return false;
     }
 
+    // ---- a game left in the middle (SavedGameKeeper) ----
+
+    public static void Save(SavedPirateGame game) { if (Current != null) Current.pace.Save(game); }
+    public static void Restore(SavedPirateGame game) { if (Current != null) Current.pace.Restore(game); }
+
     // ---- the demonstrations ----
 
     /// <summary>Asks for a demonstration; it comes at the next quiet moment, if this player has not seen it.</summary>

@@ -103,6 +103,21 @@ public class BlockArmadaEndScreen : MonoBehaviour
         coinsBefore = PlayerManeger.instance != null ? PlayerManeger.instance.GetCoins() : 0;
     }
 
+    // ---- a game left in the middle (SavedGameKeeper) ----
+
+    public void Save(SavedGame game)
+    {
+        stats.Save(game.armada);
+        game.coinsEarned = PlayerManeger.instance != null ? Mathf.Max(0, PlayerManeger.instance.GetCoins() - coinsBefore) : 0;
+    }
+
+    public void Restore(SavedGame game)
+    {
+        stats.Restore(game.armada);
+        bestBefore = game.bestToBeat;
+        coinsBefore -= game.coinsEarned;        // the end screen counts them too
+    }
+
     private void HandleRestart(LevelData _)
     {
         Close();
@@ -283,6 +298,7 @@ public class BlockArmadaEndScreen : MonoBehaviour
     private static void GoHome()
     {
         ShapeDragHandler.InputBlocked = false;
+        SavedGameKeeper.Leave();
         BlockArmadaWipe.Load("menu", after: 0f);
     }
 

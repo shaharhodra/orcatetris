@@ -110,6 +110,41 @@ public class ThemeManager : MonoBehaviour
         ApplyTheme(ActiveDefault, instant: true);
     }
 
+    // ===== A game left in the middle (SavedGameKeeper) =====
+
+    /// <summary>Which theme is on; -1 is the one a game starts with.</summary>
+    public int ThemeIndex => currentThemeIndex;
+
+    /// <summary>Back to the sea the game was in.</summary>
+    public void Restore(SavedGame game)
+    {
+        if (game.theme == currentThemeIndex || ThemeAt(game.theme) == null) return;
+        currentThemeIndex = game.theme;
+        ApplyTheme(ThemeAt(game.theme), instant: true);
+    }
+
+    private ThemeData ThemeAt(int index) =>
+        index < 0 ? ActiveDefault : ActiveThemes != null && index < ActiveThemes.Length ? ActiveThemes[index] : null;
+
+    /// <summary>The theme and the colour a block's picture comes from; the theme that is on comes first.</summary>
+    public SavedLook LookOf(Sprite sprite)
+    {
+        var look = new SavedLook { theme = currentThemeIndex, colour = ColourIn(currentTheme, sprite) };
+        for (int i = -1; look.colour == SavedLook.NoColour && ActiveThemes != null && i < ActiveThemes.Length; i++)
+            look = new SavedLook { theme = i, colour = ColourIn(ThemeAt(i), sprite) };
+        return look;
+    }
+
+    /// <summary>The picture of a look; null when its theme is gone.</summary>
+    public Sprite SpriteFor(SavedLook look)
+    {
+        Sprite[] colours = ThemeAt(look.theme)?.blockSpriteVariants;
+        return colours != null && look.colour >= 0 && look.colour < colours.Length ? colours[look.colour] : null;
+    }
+
+    private static int ColourIn(ThemeData theme, Sprite sprite) =>
+        theme == null || theme.blockSpriteVariants == null || sprite == null ? SavedLook.NoColour : System.Array.IndexOf(theme.blockSpriteVariants, sprite);
+
     // ===== Public API =====
 
     public void ApplyThemeToGrid(GridBoard board)

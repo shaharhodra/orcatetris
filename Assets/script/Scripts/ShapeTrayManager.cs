@@ -187,11 +187,9 @@ public class ShapeTrayManager : MonoBehaviour
     private int currentWaveIndex;
     private bool useAdventureWaves;
 
-    public int CurrentWaveIndex => currentWaveIndex;
-
-    // Guards RefillIfNeeded's cache-restore check so it only fires on the very first
+    // Guards RefillIfNeeded's saved-game check so it only fires on the very first
     // fill after this component loads, not on every subsequent tray refill during play.
-    private bool adventureCacheRestoreAttempted;
+    private bool savedTrayAsked;
 
     // Fixed sorting order for any shape sitting idle in a tray slot, so it always
     // renders above blocks already placed on the grid (sortingOrder 2) regardless
@@ -409,7 +407,7 @@ public class ShapeTrayManager : MonoBehaviour
 
         // Reset revive state whenever the tray is created
         noMovesReviveTriggered = false;
-        adventureCacheRestoreAttempted = false;
+        savedTrayAsked = false;
 
         var app = AppManager.instance;
 
@@ -614,18 +612,15 @@ public class ShapeTrayManager : MonoBehaviour
         bool isAdventureMode = AppManager.instance != null &&
                                AppManager.instance.CurrentGameMode == AppManager.GameMode.Adventure;
 
-        // Resume a saved mid-level tray instead of drawing a fresh one, but only on the
-        // first fill after load — later refills during play must behave normally.
-        if (isAdventureMode && !adventureCacheRestoreAttempted && AppManager.instance.CurrentLevelData != null)
+        // Resume the tray of a game left in the middle instead of drawing a fresh one, but only
+        // on the first fill after load — later refills during play must behave normally.
+        if (!savedTrayAsked)
         {
-            adventureCacheRestoreAttempted = true;
+            savedTrayAsked = true;
 
-            var snapshot = AdventureSessionCache.GetSnapshotFor(AppManager.instance.CurrentLevelData.Level);
-            if (snapshot != null)
-            {
-                RestoreTrayState(snapshot.traySlots, snapshot.currentWaveIndex);
+            SavedGame saved = SavedGameKeeper.Resuming;
+            if (saved != null && RestoreTray(saved))
                 return;
-            }
         }
 
         // Per-level override: a level whose JSON defines ShapeWaves (e.g. Level 1's
@@ -738,6 +733,7 @@ public class ShapeTrayManager : MonoBehaviour
             activeShapes.Add(shape);
 
             // Apply symbols from JSON data to the shape
+            shape.FromWave = true;
             var shapeData = wave.Shapes[shapeIndex];
             if (shapeData.Symbols != null && shapeData.Symbols.Count > 0)
             {
@@ -784,7 +780,7 @@ public class ShapeTrayManager : MonoBehaviour
 
     /// <summary>
     /// Maps each of a shape's blocks to its normalized (spacing-relative) grid
-    /// position, shared by ApplySymbolsToShape (JSON → block) and CaptureTrayState
+    /// position, shared by ApplySymbolsToShape (JSON → block) and SavePiece
     /// (block → JSON) so both directions agree on the same coordinate system.
     /// </summary>
     private Dictionary<Vector2Int, BlockSymbol> BuildShapeGridMap(Shape shape)
@@ -874,92 +870,111 @@ public class ShapeTrayManager : MonoBehaviour
             : instanceName;
     }
 
-    /// <summary>
-    /// Snapshots the currently visible tray (which prefab sits in each slot, plus its
-    /// symbol assignments) so it can be handed to RestoreTrayState later.
-    /// </summary>
-    public List<TraySlotSnapshot> CaptureTrayState()
+    // ===== A game left in the middle (SavedGameKeeper) =====
+
+    /// <summary>The tray has been dealt.</summary>
+    public bool HasPieces => activeShapes.Exists(shape => shape != null);
+
+    public void Save(SavedGame game)
     {
-        var result = new List<TraySlotSnapshot>();
-
-        if (slots == null)
-            return result;
-
-        for (int i = 0; i < slots.Length; i++)
+        game.wave = currentWaveIndex;
+        game.refillsSinceGift = refillsSinceLastGift;
+        foreach (Shape shape in GetAvailableShapes())
         {
-            var slot = slots[i];
-            if (slot == null)
-                continue;
-
-            var shape = slot.GetComponentInChildren<Shape>();
-            if (shape == null)
-                continue;
-
-            var symbols = new List<SymbolData>();
-            foreach (var kvp in BuildShapeGridMap(shape))
-            {
-                if (kvp.Value != null && kvp.Value.HasSymbol)
-                    symbols.Add(new SymbolData { Type = kvp.Value.SymbolType, Position = new Vector2(kvp.Key.x, kvp.Key.y) });
-            }
-
-            result.Add(new TraySlotSnapshot
-            {
-                slotIndex = i,
-                shapeName = StripCloneSuffix(shape.name),
-                symbols = symbols
-            });
+            SavedPiece piece = SavePiece(shape);
+            piece.slot = System.Array.IndexOf(slots, shape.transform.parent);
+            game.tray.Add(piece);
         }
-
-        return result;
     }
 
-    /// <summary>
-    /// Rebuilds the tray from a saved snapshot instead of drawing new shapes, resuming a
-    /// level exactly where the player left it.
-    /// </summary>
-    public void RestoreTrayState(List<TraySlotSnapshot> savedSlots, int waveIndex)
+    /// <summary>Which prefab a piece is, with its colour, its special block and its symbols.</summary>
+    public SavedPiece SavePiece(Shape shape)
     {
-        for (int i = 0; i < activeShapes.Count; i++)
+        var piece = new SavedPiece { name = StripCloneSuffix(shape.name), fromWave = shape.FromWave, gift = shape.IsGiftShape };
+        var gem = shape.GetComponentInChildren<ThemeBlock>();
+        if (gem != null) piece.look = gem.Look;
+        var special = shape.GetComponentInChildren<BlockArmadaSpecialBlock>();
+        if (special != null)
         {
-            if (activeShapes[i] != null)
-                Destroy(activeShapes[i].gameObject);
+            piece.special = (int)special.Type;
+            piece.specialChild = special.transform.GetSiblingIndex();
         }
-        activeShapes.Clear();
+        foreach (var kvp in BuildShapeGridMap(shape))
+        {
+            if (kvp.Value != null && kvp.Value.HasSymbol)
+                piece.symbols.Add(new SavedSymbol { type = (int)kvp.Value.SymbolType, x = kvp.Key.x, y = kvp.Key.y });
+        }
+        return piece;
+    }
 
-        currentWaveIndex = waveIndex;
+    // Puts the saved pieces back in their slots. False when none could be, so that a new tray is dealt.
+    // Their colours and specials come later, from Dress: the theme is not there yet.
+    private bool RestoreTray(SavedGame game)
+    {
+        currentWaveIndex = game.wave;
+        refillsSinceLastGift = game.refillsSinceGift;
         noMovesReviveTriggered = false;
 
-        if (savedSlots != null)
+        foreach (SavedPiece piece in game.tray)
         {
-            foreach (var saved in savedSlots)
-            {
-                if (slots == null || saved.slotIndex < 0 || saved.slotIndex >= slots.Length)
-                    continue;
+            if (piece.slot < 0 || piece.slot >= slots.Length || slots[piece.slot] == null)
+                continue;
 
-                var slot = slots[saved.slotIndex];
-                if (slot == null)
-                    continue;
-
-                Shape shape = InstantiateShapeByName(saved.shapeName, slot);
-                if (shape == null)
-                {
-                    Debug.LogWarning($"[ShapeTrayManager] Could not restore tray shape '{saved.shapeName}' — prefab not found.");
-                    continue;
-                }
-
-                SetTraySortingOrder(shape);
+            Shape shape = SpawnPiece(piece, slots[piece.slot]);
+            if (shape != null)
                 activeShapes.Add(shape);
-
-                if (saved.symbols != null && saved.symbols.Count > 0)
-                    ApplySymbolsToShape(shape, saved.symbols);
-
-                var handler = shape.GetComponent<ShapeDragHandler>();
-                if (handler != null)
-                    handler.Init(board, placer, shape);
-            }
         }
 
-        CheckNoMovesAndMaybeRevive();
+        return activeShapes.Count > 0;
+    }
+
+    /// <summary>Makes a saved piece again; null when its prefab is gone.</summary>
+    public Shape SpawnPiece(SavedPiece piece, Transform parent)
+    {
+        // Some of the Addressables have the names of other prefabs of the ordinary pool.
+        Shape prefab = piece.fromWave || classicShapePrefabs == null ? null
+            : classicShapePrefabs.FirstOrDefault(p => p != null && p.name == piece.name);
+        Shape shape = prefab != null ? Instantiate(prefab, parent.position, parent.rotation, parent) : InstantiateShapeByName(piece.name, parent);
+        if (shape == null)
+        {
+            Debug.LogWarning($"[ShapeTrayManager] Could not restore piece '{piece.name}' — prefab not found.");
+            return null;
+        }
+
+        shape.FromWave = piece.fromWave;
+        shape.IsGiftShape = piece.gift;
+        SetTraySortingOrder(shape);
+        if (piece.symbols.Count > 0)
+            ApplySymbolsToShape(shape, piece.symbols.ConvertAll(s => new SymbolData { Type = (ColectionTypes)s.type, Position = new Vector2(s.x, s.y) }));
+
+        var handler = shape.GetComponent<ShapeDragHandler>();
+        if (handler != null)
+            handler.Init(board, placer, shape);
+        return shape;
+    }
+
+    /// <summary>Gives the restored tray its colours and its special blocks.</summary>
+    public void Dress(SavedGame game)
+    {
+        foreach (Shape shape in GetAvailableShapes())
+        {
+            int slot = System.Array.IndexOf(slots, shape.transform.parent);
+            SavedPiece piece = game.tray.Find(p => p.slot == slot);
+            if (piece != null)
+                DressPiece(shape, piece);
+        }
+    }
+
+    public void DressPiece(Shape shape, SavedPiece piece)
+    {
+        foreach (ThemeBlock gem in shape.GetComponentsInChildren<ThemeBlock>())
+            gem.Look = piece.look;
+
+        var special = (BlockArmadaSpecial)piece.special;
+        if (special == BlockArmadaSpecial.None || piece.specialChild < 0 || piece.specialChild >= shape.transform.childCount)
+            return;
+        BlockArmadaSpecialBlock.Make(shape.transform.GetChild(piece.specialChild).gameObject, special);
+        BlockArmadaTutorial.Teach(special);
     }
 
     private void CheckNoMovesAndMaybeRevive()
@@ -1089,8 +1104,6 @@ public class ShapeTrayManager : MonoBehaviour
 
     public void Restart()
     {
-        adventureCacheRestoreAttempted = false;
-
         if (activeShapes != null)
         {
             for (int i = 0; i < activeShapes.Count; i++)

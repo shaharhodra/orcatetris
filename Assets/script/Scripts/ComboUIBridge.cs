@@ -98,6 +98,10 @@ public class ComboUIBridge : MonoBehaviour
         subscribed = false;
     }
 
+    // A game left in the middle (SavedGameKeeper): NEW BEST! is said once a game.
+    public void Save(SavedGame game) => game.newBestSaid = bestSaid;
+    public void Restore(SavedGame game) => bestBeaten = bestSaid = game.newBestSaid;
+
     private void HandleComboStep(ComboEventArgs args)
     {
         if (debugLogs) { }

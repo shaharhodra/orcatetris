@@ -24,6 +24,22 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
         letterDealt = false;
     }
 
+    // ---- a game left in the middle (SavedGameKeeper) ----
+
+    public static void SaveRun(SavedPirateGame game)
+    {
+        game.traysDealt = traysDealt;
+        game.chestDealt = chestDealt;
+        game.letterDealt = letterDealt;
+    }
+
+    public static void RestoreRun(SavedPirateGame game)
+    {
+        traysDealt = game.traysDealt;
+        chestDealt = game.chestDealt;
+        letterDealt = game.letterDealt;
+    }
+
     // Editor-only test aid (Tools > Block Armada > Features > Specials On Every Tray).
     public const string TestEveryTrayPref = "ba_test_specials_every_tray";
 #if UNITY_EDITOR

@@ -36,6 +36,14 @@ public sealed class BlockArmadaClock
         Wave = 0;
     }
 
+    /// <summary>Goes on with a game left in the middle.</summary>
+    public void Resume(float left, float played, int wave)
+    {
+        Left = Math.Min(Total, left);
+        Played = played;
+        Wave = Math.Max(0, Math.Min(MaxWave, wave));
+    }
+
     /// <summary>Runs the clock for dt seconds. Returns true when a new wave starts.</summary>
     public bool Tick(float dt)
     {

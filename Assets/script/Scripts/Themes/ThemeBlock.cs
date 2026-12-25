@@ -74,6 +74,20 @@ public class ThemeBlock : MonoBehaviour
     // and kept after the block is moved onto the board.
     private int variantSeed = -1;
 
+    /// <summary>The colour the block wears, to be kept with a game left in the middle and given back to it.</summary>
+    public SavedLook Look
+    {
+        get => sr != null && ThemeManager.instance != null ? ThemeManager.instance.LookOf(sr.sprite) : new SavedLook();
+        set
+        {
+            if (sr == null || ThemeManager.instance == null || value == null || value.colour == SavedLook.NoColour) return;
+            variantSeed = value.colour;
+            // In Pirate mode a block keeps the colour of the sea it came in, not of the sea now.
+            if (BlockArmadaFeatures.InPirate) keptSprite = ThemeManager.instance.SpriteFor(value);
+            ApplyTheme(ThemeManager.instance.CurrentTheme, instant: true);
+        }
+    }
+
     private Sprite PickThemeSprite(ThemeData theme)
     {
         var variants = theme.blockSpriteVariants;

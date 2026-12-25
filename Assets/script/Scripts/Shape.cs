@@ -16,6 +16,9 @@ public class Shape : MonoBehaviour
     // the prefab asset itself, so every fresh instance starts false.
     [System.NonSerialized] public bool IsGiftShape;
 
+    // Dealt by a level's fixed tray (ShapeWaves), whose prefabs are found another way.
+    [System.NonSerialized] public bool FromWave;
+
     // Which of a theme's blockSpriteVariants this shape's blocks use (one colour per piece).
     // Picked once per instance, the first time a block asks.
     [System.NonSerialized] private int colorVariant = -1;

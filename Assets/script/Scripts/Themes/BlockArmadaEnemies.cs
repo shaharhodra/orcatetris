@@ -63,6 +63,21 @@ public class BlockArmadaEnemies : MonoBehaviour
         nextShark = TestEarly ? 8f : BlockArmadaEnemyRules.FirstSharkAt;
     }
 
+    // ---- a game left in the middle (SavedGameKeeper); shots still in the air are let go ----
+
+    public void Save(SavedPirateGame game)
+    {
+        game.nextPirate = nextPirate;
+        game.nextShark = nextShark;
+    }
+
+    public void Restore(SavedPirateGame game)
+    {
+        DropShots();
+        nextPirate = game.nextPirate;
+        nextShark = game.nextShark;
+    }
+
     // ---- time ----
 
     private BlockArmadaTimer Timer => BlockArmadaTimer.Current;

@@ -34,6 +34,13 @@ public sealed class BlockArmadaScoreRules
         LastClearPoints = 0;
     }
 
+    /// <summary>Goes on with a game left in the middle.</summary>
+    public void Resume(int streak)
+    {
+        Streak = streak;
+        LastClearPoints = 0;
+    }
+
     /// <summary>Points for one move, and moves the streak along.</summary>
     public int ScoreMove(int placedCells, int linesCleared, bool boardCleared, int extraCells = 0, int stars = 0)
     {

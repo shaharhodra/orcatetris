@@ -521,7 +521,7 @@ public class AppManager : Singleton<AppManager>
         // Adventure re-stamps in AdventureLevelStartPopup once the player actually starts.
         AnalyticsManager.instance.MarkLevelStarted();
 
-        bool isResumed = AdventureSessionCache.GetSnapshotFor(levelData.Level) != null;
+        bool isResumed = SavedGameKeeper.For(levelData) != null;
 
         AnalyticsManager.instance.SendEvent(AnalyticsManager.AnalyticsEvent.LevelStart.ToString(), new List<AnalyticsManager.AnalyticsParam>() {
             AnalyticsManager.AnalyticsParam.Of("GameType", levelData.LevelType ?? string.Empty),

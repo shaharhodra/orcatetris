@@ -117,7 +117,7 @@ public class AdventureManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Resumes saved targets from AdventureSessionCache if the player is re-entering the
+    /// Resumes saved targets from SavedGameKeeper if the player is re-entering the
     /// same level they exited mid-play, otherwise inits fresh targets from the level JSON.
     /// </summary>
     private void LoadTargetsForLevel(LevelData levelData)
@@ -126,9 +126,9 @@ public class AdventureManager : MonoBehaviour
         // saved remainder alone can't tell us what the level originally asked for.
         totalTargets = CountTotalTargets(levelData);
 
-        var snapshot = AdventureSessionCache.GetSnapshotFor(levelData.Level);
-        if (snapshot != null && snapshot.remainingTargets != null)
-            RestoreTargets(snapshot.remainingTargets);
+        SavedGame saved = SavedGameKeeper.For(levelData);
+        if (saved != null && saved.targets.Count > 0)
+            RestoreTargets(saved.targets);
         else
             InitTargets(levelData);
     }
@@ -137,16 +137,13 @@ public class AdventureManager : MonoBehaviour
     /// Restores remaining targets exactly as they were saved, bypassing the normal
     /// recompute from LevelTargets.
     /// </summary>
-    public void RestoreTargets(Dictionary<ColectionTypes, int> savedTargets)
+    public void RestoreTargets(List<SavedTarget> savedTargets)
     {
         remainingTargets.Clear();
         levelCompleted = false;
 
-        if (savedTargets != null)
-        {
-            foreach (var kvp in savedTargets)
-                remainingTargets[kvp.Key] = kvp.Value;
-        }
+        foreach (SavedTarget target in savedTargets)
+            remainingTargets[(ColectionTypes)target.type] = target.left;
 
         OnTargetsUpdated?.Invoke(remainingTargets);
     }
@@ -222,6 +219,7 @@ public class AdventureManager : MonoBehaviour
         }
 
         levelCompleted = true;
+        SavedGameKeeper.End();
 
         if (debugLogs)
             Debug.Log("[AdventureManager] All targets completed!");

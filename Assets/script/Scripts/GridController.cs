@@ -9,7 +9,7 @@ public class GridController : MonoBehaviour
     {
        
         GameManager.instance.OnDataLoaded += HandleOnDataLoadedEvent;
-
+        gameObject.AddComponent<SavedGameKeeper>();
     
     }
 
@@ -24,22 +24,17 @@ public class GridController : MonoBehaviour
         if (board == null)
             return;
 
-        bool isAdventure = AppManager.instance != null
-            && AppManager.instance.CurrentGameMode == AppManager.GameMode.Adventure;
-
-        var snapshot = isAdventure ? AdventureSessionCache.GetSnapshotFor(levelData.Level) : null;
-
-        if (snapshot != null)
-        {
-            // Resume the exact board the player left, instead of the level's authored
-            // layout — including the case where they'd cleared the board completely.
-            board.SetInitialBlocks(snapshot.gridBlocks, suppressRandomFallback: true);
-        }
-        else if (levelData.InitialBlocks != null && levelData.InitialBlocks.Count > 0)
+        if (levelData.InitialBlocks != null && levelData.InitialBlocks.Count > 0)
         {
             // Pass initial blocks to the board before rebuilding (they'll be applied after BuildGrid)
             board.SetInitialBlocks(levelData.InitialBlocks);
         }
+
+        // Resume the exact board the player left, instead of a new layout — including the case
+        // where they'd cleared the board completely.
+        SavedGame saved = SavedGameKeeper.For(levelData);
+        if (saved != null)
+            board.SetSavedBlocks(saved.blocks);
 
         board.ApplySize(levelData.GridColumns, levelData.GridRows);
     }

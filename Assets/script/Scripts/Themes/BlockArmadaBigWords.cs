@@ -121,6 +121,13 @@ public class BlockArmadaBigWords : MonoBehaviour
         words.Add(word);
     }
 
+    /// <summary>Goes on with a game left in the middle: NEW BEST! comes once a game.</summary>
+    public void Restore(SavedGame game)
+    {
+        bestBefore = game.bestToBeat;
+        bestBeaten = game.score > bestBefore;
+    }
+
     private void WatchBest()
     {
         ScoreManager score = ScoreManager.instance;

@@ -33,6 +33,7 @@ public class BlockArmadaOrca : MonoBehaviour
     private GridBoard board;
     private GridPlacer placer;
     private bool aiming, striking, pressing;
+    private bool struck;                     // this strike's blow has landed
     private Vector2Int? aimCell;
     private int landed;                      // letters that have flown to their place
     private int flying;
@@ -252,6 +253,28 @@ public class BlockArmadaOrca : MonoBehaviour
         button.DOScale(1f, 0.32f).SetEase(Ease.OutBack).SetLink(button.gameObject);
     }
 
+    // ---- a game left in the middle (SavedGameKeeper) ----
+
+    // Left while she is on her way to strike: her call is not spent yet.
+    public void Save(SavedPirateGame game)
+    {
+        game.orcaLetters = Collected;
+        game.orcaUsed = Used && !(striking && !struck);
+    }
+
+    public void Restore(SavedPirateGame game)
+    {
+        Collected = landed = Mathf.Clamp(game.orcaLetters, 0, slots.Length);
+        flying = 0;
+        Used = game.orcaUsed;
+        Ready = buttonUp = !Used && Collected >= slots.Length;
+        ShowState();
+        if (!Ready) return;
+        BlockArmadaOrcaScene.Prepare();
+        if (BlockArmadaShips.Current != null) BlockArmadaShips.Current.OrcaComes();
+        BlockArmadaTutorial.Demonstrate(BlockArmadaTutorialRules.OrcaDemo);
+    }
+
     // The gold light round the button while she waits to be called.
     private void DrawGlow()
     {
@@ -391,6 +414,7 @@ public class BlockArmadaOrca : MonoBehaviour
     {
         aiming = false;
         striking = true;
+        struck = false;
         Ready = false;
         buttonUp = false;
         Used = true;
@@ -476,6 +500,7 @@ public class BlockArmadaOrca : MonoBehaviour
 
     private void Impact(bool[,] cross, Vector2Int first, Vector2 at)
     {
+        struck = true;
         if (BlockArmadaClearFx.Current != null) BlockArmadaClearFx.Current.StrikeNext(first.x, first.y);
         LineClearResult result = board.Strike(cross);
         BlockArmadaEndScreen.Strike(result);
