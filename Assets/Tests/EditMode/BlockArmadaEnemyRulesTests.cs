@@ -52,7 +52,7 @@ namespace OrcaTetris.Adventure.Tests
         {
             var clock = new BlockArmadaClock();
             clock.Take(BlockArmadaEnemyRules.BiteSeconds);
-            Assert.AreEqual(50f, clock.Left, 1e-4);
+            Assert.AreEqual(80f, clock.Left, 1e-4);
             clock.Take(100f);
             Assert.IsFalse(clock.IsOut);
             clock.Tick(0.1f);

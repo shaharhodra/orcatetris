@@ -112,11 +112,11 @@ Every value the game reads from Firebase Remote Config. Generated from
 
 | Key | Default | Allowed | Notes |
 |---|---|---|---|
-| `ba_clock_seconds` | 60 | 5 – 600 | the clock's full time, in seconds |
+| `ba_clock_seconds` | 90 | 5 – 600 | the clock's full time, in seconds |
 | `ba_wave_seconds` | 30 | 5 – 600 | seconds of play per wave |
 | `ba_max_wave` | 5 | 0 – 20 | 0-based: 5 means waves 1 to 6 |
-| `ba_drain_per_wave` | 0.15 | 0 – 2 | each wave the clock runs this much faster (0.15 = 15%) |
-| `ba_seconds_per_line` | 3 | 0 – 60 | seconds added for each cleared line |
+| `ba_drain_per_wave` | 0.1 | 0 – 2 | each wave the clock runs this much faster (0.1 = 10%) |
+| `ba_seconds_per_line` | 4 | 0 – 60 | seconds added for each cleared line |
 | `ba_board_clear_seconds` | 5 | 0 – 120 | seconds added for clearing the whole board |
 | `ba_hourglass_seconds` | 10 | 0 – 120 | seconds the hourglass adds |
 | `ba_points_per_placed_cell` | 1 | 0 – 1000 | points per block placed |

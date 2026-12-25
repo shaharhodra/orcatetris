@@ -1,12 +1,12 @@
 using System;
 
 /// <summary>
-/// Block Armada's clock and waves, as in the HTML game, kept free of Unity so they can be tested.
+/// Block Armada's clock and waves, more generous than the HTML game (60 s, 15%, 3 s), kept free of Unity so they can be tested.
 /// Used in Classic only.
 ///
-///   the clock starts at 60 s and never goes above it
-///   every 30 s of play is a new wave, up to wave 6; each wave drains the clock 15% faster
-///   clearing lines gives back 3 s a line, clearing the board 5 s, an hourglass 10 s
+///   the clock starts at 90 s and never goes above it
+///   every 30 s of play is a new wave, up to wave 6; each wave drains the clock 10% faster
+///   clearing lines gives back 4 s a line, clearing the board 5 s, an hourglass 10 s
 ///   at 0 s the game is over
 /// </summary>
 public sealed class BlockArmadaClock

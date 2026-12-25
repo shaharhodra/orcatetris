@@ -121,7 +121,7 @@ public static class RemoteConfigKeys
     public const string BaClockSeconds = "ba_clock_seconds"; // the clock's full time, in seconds
     public const string BaWaveSeconds = "ba_wave_seconds"; // seconds of play per wave
     public const string BaMaxWave = "ba_max_wave";                       // 0-based: 5 means waves 1 to 6
-    public const string BaDrainPerWave = "ba_drain_per_wave"; // each wave the clock runs this much faster (0.15 = 15%)
+    public const string BaDrainPerWave = "ba_drain_per_wave"; // each wave the clock runs this much faster (0.1 = 10%)
     public const string BaSecondsPerLine = "ba_seconds_per_line"; // seconds added for each cleared line
     public const string BaBoardClearSeconds = "ba_board_clear_seconds"; // seconds added for clearing the whole board
     public const string BaHourglassSeconds = "ba_hourglass_seconds"; // seconds the hourglass adds
@@ -349,11 +349,11 @@ public static class RemoteConfigKeys
             { DragStartPixels, 3d },
 
             // Block Armada rules: as in the HTML game.
-            { BaClockSeconds, 60d },
+            { BaClockSeconds, 90d },
             { BaWaveSeconds, 30d },
             { BaMaxWave, 5L },
-            { BaDrainPerWave, 0.15d },
-            { BaSecondsPerLine, 3d },
+            { BaDrainPerWave, 0.1d },
+            { BaSecondsPerLine, 4d },
             { BaBoardClearSeconds, 5d },
             { BaHourglassSeconds, 10d },
             { BaPointsPerPlacedCell, 1L },
