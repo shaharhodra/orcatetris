@@ -149,9 +149,9 @@ namespace OrcaTetris.Adventure.Tests
                 GameSettings.ApplyPending();
 
                 Assert.AreEqual(8, GameSettings.GetInt(RemoteConfigKeys.ClassicBoardWidth));
-                Assert.AreEqual(60f, GameSettings.GetFloat(RemoteConfigKeys.BaClockSeconds));
+                Assert.AreEqual(90f, GameSettings.GetFloat(RemoteConfigKeys.BaClockSeconds));
                 Assert.AreEqual(10, GameSettings.GetInt(RemoteConfigKeys.ClassicBoardHeight));
-                Assert.AreEqual(60f, BlockArmadaClock.Total);
+                Assert.AreEqual(90f, BlockArmadaClock.Total);
             }
             finally
             {

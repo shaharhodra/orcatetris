@@ -2,16 +2,16 @@ using NUnit.Framework;
 
 namespace OrcaTetris.Adventure.Tests
 {
-    /// <summary>Block Armada's clock runs like the HTML game's.</summary>
+    /// <summary>Block Armada's clock: the HTML game's rules with more time to play.</summary>
     public class BlockArmadaClockTests
     {
         [Test]
-        public void StartsAtSixtyAndRunsDownOneSecondPerSecondInTheFirstWave()
+        public void StartsAtNinetyAndRunsDownOneSecondPerSecondInTheFirstWave()
         {
             var clock = new BlockArmadaClock();
-            Assert.AreEqual(60f, clock.Left);
+            Assert.AreEqual(90f, clock.Left);
             clock.Tick(10f);
-            Assert.AreEqual(50f, clock.Left, 1e-4);
+            Assert.AreEqual(80f, clock.Left, 1e-4);
             Assert.AreEqual(0, clock.Wave);
         }
 
@@ -26,7 +26,7 @@ namespace OrcaTetris.Adventure.Tests
             Assert.AreEqual(1, clock.Wave);
             float before = clock.Left;
             clock.Tick(1f);
-            Assert.AreEqual(before - 1.15f, clock.Left, 1e-4);
+            Assert.AreEqual(before - 1.1f, clock.Left, 1e-4);
         }
 
         [Test]
@@ -38,27 +38,27 @@ namespace OrcaTetris.Adventure.Tests
         }
 
         [Test]
-        public void TimeGivenBackNeverGoesAboveSixty()
+        public void TimeGivenBackNeverGoesAboveNinety()
         {
             var clock = new BlockArmadaClock();
             clock.Tick(5f);
             clock.Add(30f);
-            Assert.AreEqual(60f, clock.Left);
+            Assert.AreEqual(90f, clock.Left);
         }
 
         [Test]
-        public void BonusesAreThreeALineFiveForTheBoardTenAnHourglass()
+        public void BonusesAreFourALineFiveForTheBoardTenAnHourglass()
         {
-            Assert.AreEqual(6f, BlockArmadaClock.BonusFor(2, false, 0));
-            Assert.AreEqual(3f + 5f, BlockArmadaClock.BonusFor(1, true, 0));
-            Assert.AreEqual(3f + 10f, BlockArmadaClock.BonusFor(1, false, 1));
+            Assert.AreEqual(8f, BlockArmadaClock.BonusFor(2, false, 0));
+            Assert.AreEqual(4f + 5f, BlockArmadaClock.BonusFor(1, true, 0));
+            Assert.AreEqual(4f + 10f, BlockArmadaClock.BonusFor(1, false, 1));
         }
 
         [Test]
         public void RunsOutAndStaysOut()
         {
             var clock = new BlockArmadaClock();
-            clock.Tick(61f);
+            clock.Tick(91f);
             Assert.IsTrue(clock.IsOut);
             Assert.AreEqual(0f, clock.Left);
             clock.Add(10f);
