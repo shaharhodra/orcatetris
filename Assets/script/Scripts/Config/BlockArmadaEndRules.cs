@@ -5,9 +5,9 @@
 /// </summary>
 public static class BlockArmadaEndRules
 {
-    public enum Reason { BoardFull, OutOfTime }
+    public enum Reason { BoardFull, ShipSunk }
 
-    public static string ReasonText(Reason why) => why == Reason.OutOfTime ? "OUT OF TIME" : "BOARD FULL";
+    public static string ReasonText(Reason why) => why == Reason.ShipSunk ? "SHIP SUNK" : "BOARD FULL";
 
     /// <summary>Whether a special tile counts as a power used when it goes off.</summary>
     public static bool IsPower(BlockArmadaSpecial s)

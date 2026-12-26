@@ -40,7 +40,7 @@ namespace OrcaTetris.Adventure.Tests
         [Test]
         public void TheChestPoolHasTwoChests()
         {
-            var pool = BlockArmadaSpecialRules.Pool(withTimer: true, withChest: true);
+            var pool = BlockArmadaSpecialRules.Pool(withHourglass: true, withChest: true);
             Assert.AreEqual(9, pool.Length);
             Assert.AreEqual(2, System.Array.FindAll(pool, s => s == BlockArmadaSpecial.Chest).Length);
         }

@@ -44,6 +44,11 @@ public static class BlockArmadaSounds
         // Our ship's guns, clearing a line.
         { "cannon", new[] { T(110, 40, .28f, Saw, .07f), T(70, 30, .32f, Sq, .05f, .02f) } },
 
+        { "gun0", new[] { T(110, 40, .28f, Saw, .07f), T(70, 30, .32f, Sq, .05f, .02f) } },
+        { "gun1", new[] { T(120, 44, .28f, Saw, .07f), T(76, 32, .32f, Sq, .05f, .02f) } },
+        { "gun2", new[] { T(100, 36, .28f, Saw, .07f), T(64, 28, .32f, Sq, .05f, .02f) } },
+        { "shipGrows", Notes(new[] { 523f, 659f, 784f, 1047f }, .2f, Tri, .08f, .09f) },
+
         // Special tiles going off.
         { "bomb", new[] { T(140, 34, .5f, Saw, .18f), T(70, 28, .6f, Sin, .34f), T(2400, 300, .15f, Sq, .03f) } },
         { "anchorDrop", new[] { T(900, 140, .25f, Tri, .09f) } },
@@ -100,7 +105,7 @@ public static class BlockArmadaSounds
         { "alertFull", new[] { T(300, 240, .14f, Sq, .05f), T(300, 220, .18f, Sq, .05f, .18f) } },
         { "alertSafe", new[] { T(523, 523, .08f, Tri, .07f), T(659, 659, .08f, Tri, .07f, .08f), T(784, 784, .14f, Tri, .07f, .16f) } },
 
-        // The clock.
+        // The last seconds before the pirates fire, waves and the end.
         { "tick", new[] { T(980, 980, .03f, Sq, .03f) } },
         { "tickLast", new[] { T(980, 980, .03f, Sq, .03f), T(660, 660, .08f, Sq, .05f) } },
         { "hurry", new[] { T(880, 880, .09f, Sq, .05f), T(880, 880, .09f, Sq, .05f, .16f) } },

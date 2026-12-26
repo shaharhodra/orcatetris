@@ -1,10 +1,10 @@
 using UnityEngine;
 
 // Pirate mode: sees that the player has no move left and offers the revive, so that nobody waits for
-// the clock to run out. The check after each placed piece misses a piece put in the save box, which is
+// the pirates to sink us. The check after each placed piece misses a piece put in the save box, which is
 // not a placed one. An open, empty box is a move for the last piece: no revive then, the player is to
 // find out alone that the piece can be saved.
-// Built by BlockArmadaHud, next to the clock.
+// Built by BlockArmadaHud, with the battle.
 public class BlockArmadaStuck : MonoBehaviour
 {
     private const float LookEvery = 0.25f;
@@ -22,8 +22,8 @@ public class BlockArmadaStuck : MonoBehaviour
 
     private void Update()
     {
-        BlockArmadaTimer timer = BlockArmadaTimer.Current;
-        if (tray == null || revive == null || timer == null || !timer.Running || ShapeDragHandler.InputBlocked) return;
+        BlockArmadaBattleRun run = BlockArmadaBattleRun.Current;
+        if (tray == null || revive == null || run == null || !run.Running || ShapeDragHandler.InputBlocked) return;
 
         lookIn -= Time.deltaTime;
         if (lookIn > 0f) return;

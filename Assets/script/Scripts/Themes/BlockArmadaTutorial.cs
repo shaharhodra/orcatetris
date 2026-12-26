@@ -6,8 +6,8 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // Block Armada's tutorial cards in Classic: the first
-// time a tile or an enemy shows up, a card drops in to explain it. Tap to go on. The clock and
-// the enemies wait while a card is up. Each card is shown once per player. Built by
+// time a tile or an enemy shows up, a card drops in to explain it. Tap to go on. The battle and
+// the shark wait while a card is up. Each card is shown once per player. Built by
 // BlockArmadaHud. See BlockArmadaTutorialRules.
 //
 // The save box and the orca are also shown with a finger on the dimmed game (GuideOverlay), once each.
@@ -16,7 +16,7 @@ public class BlockArmadaTutorial : MonoBehaviour
 {
     public static BlockArmadaTutorial Current { get; private set; }
 
-    /// <summary>A card, a demonstration or the first-launch tutorial is up: the clock and the enemies wait.</summary>
+    /// <summary>A card, a demonstration or the first-launch tutorial is up: the battle waits.</summary>
     public static bool Showing => BlockArmadaFirstMove.Showing || Current != null && (Current.card != null || Current.guide != null);
 
     public const string SeenPref = "ba_tut_seen";
@@ -49,12 +49,18 @@ public class BlockArmadaTutorial : MonoBehaviour
         Current.Enqueue(key);
     }
 
+    /// <summary>Asks for a card of the battle itself, which every game has: it does not count as a new thing.</summary>
+    public static void Tell(string key)
+    {
+        if (Current != null) Current.Enqueue(key);
+    }
+
     public static void Teach(BlockArmadaSpecial special) => Teach(BlockArmadaTutorialRules.KeyFor(special));
 
     // ---- what may come now ----
 
-    // Seconds of play: the clock stands still while a card is up.
-    private static float Now => BlockArmadaTimer.Current != null ? BlockArmadaTimer.Current.Clock.Played : Time.timeSinceLevelLoad;
+    // Seconds of play: they stand still while a card is up.
+    private static float Now => BlockArmadaBattleRun.Current != null ? BlockArmadaBattleRun.Current.Battle.Played : Time.timeSinceLevelLoad;
 
     /// <summary>Whether this tile or enemy may come now.</summary>
     public static bool MayCome(string key) => Current == null || Current.pace.MayCome(key, Now, ChestDemoDue || OrcaDemoDue);
@@ -80,7 +86,7 @@ public class BlockArmadaTutorial : MonoBehaviour
 
     /// <summary>The special a tray gets: the one picked, or another if that one may not come now.</summary>
     public static BlockArmadaSpecial Settle(BlockArmadaSpecial picked, bool chestAllowed) => Current == null ? picked :
-        Current.pace.Settle(picked, BlockArmadaSpecialRules.Pool(BlockArmadaFeatures.Timer, chestAllowed), Random.value, Now,
+        Current.pace.Settle(picked, BlockArmadaSpecialRules.Pool(BlockArmadaFeatures.Battle, chestAllowed), Random.value, Now,
             ChestDemoDue || OrcaDemoDue, chestAllowed);
 
     // A chest is in play, or its box is open, and the player has not been shown the box yet.
@@ -285,7 +291,7 @@ public class BlockArmadaTutorial : MonoBehaviour
         // Wait for a quiet moment: nothing dragged, no popup, the orca not aiming, no other guide.
         if (queue.Count == 0 && demosDue.Count == 0 || GuideOverlay.Showing || BlockArmadaFirstMove.Showing || Time.time < readyAt || root == null) return;
         if (Input.GetMouseButton(0) || BlockArmadaFx.PopupShowing() || BlockArmadaOrca.Busy || BlockArmadaEndScreen.Showing) return;
-        if (BlockArmadaTimer.Current != null && BlockArmadaTimer.Current.Over) return;
+        if (BlockArmadaBattleRun.Current != null && BlockArmadaBattleRun.Current.Over) return;
         if (NextDemo() || queue.Count == 0) return;
         string key = queue.Next();
         PlayerPrefs.SetString(SeenPref, string.Join(",", seen));
@@ -376,8 +382,8 @@ public class BlockArmadaTutorial : MonoBehaviour
             case BlockArmadaTutorialRules.Chest: return decor.SpecialFrames(BlockArmadaSpecial.Chest);
             case BlockArmadaTutorialRules.OrcaLetter: return decor.SpecialFrames(BlockArmadaSpecial.OrcaA1);
             case BlockArmadaTutorialRules.Shark: return decor.SpecialFrames(BlockArmadaSpecial.Shark);
-            case BlockArmadaTutorialRules.Skull: return decor.SpecialFrames(BlockArmadaSpecial.Skull);
-            case BlockArmadaTutorialRules.Chain: return decor.chainOverlay != null ? new[] { decor.chainOverlay } : null;
+            case BlockArmadaTutorialRules.Battle: return decor.heroShip;
+            case BlockArmadaTutorialRules.Shot: return decor.SpecialFrames(BlockArmadaSpecial.Skull);
             default: return null;
         }
     }

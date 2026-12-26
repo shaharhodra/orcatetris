@@ -56,7 +56,7 @@ public class SavedGame
                 if (b.x < 0 || b.y < 0 || b.x >= columns || b.y >= rows) return false;
             foreach (SavedPiece p in tray)
                 if (string.IsNullOrEmpty(p.name)) return false;
-            return !pirate || armada != null && armada.timeLeft > 0f;
+            return !pirate || armada != null && armada.battle;
         }
     }
 }
@@ -115,11 +115,13 @@ public class SavedTarget
 [Serializable]
 public class SavedPirateGame
 {
-    public float timeLeft, timePlayed;
-    public int wave;
+    public bool battle;                     // false in a save from before the ships' battle, which had a clock
+    public float timePlayed;
+    public int sunk, hearts, foeLeft;       // see BlockArmadaBattle
+    public bool sinking;                    // the pirates were going down already, and the points for it given
     public int streak;
 
-    public float nextPirate, nextShark;     // in seconds of play
+    public float nextShot, nextShark;       // in seconds of play
 
     public int traysDealt;
     public bool chestDealt, letterDealt;

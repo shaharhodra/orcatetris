@@ -5,7 +5,7 @@ using UnityEngine;
 //   powder keg - white flash, fireball, shock rings, debris, embers and smoke, BOOM!
 //   anchor     - drops down its column and lands with a splash, ANCHOR!
 //   tide       - four wave fronts race out along its row and its column, TIDE!
-//   hourglass  - flips and flies into the time bar
+//   hourglass  - flips and flies to our ship's hearts
 //   starfish   - leaps to the middle, spins its light, then dives into the score
 //   treasure   - opens in a burst of gold and flies to where the save box will be, TREASURE!
 //   ORCA A     - flies to its place in the ORC plaque
@@ -141,7 +141,7 @@ public class BlockArmadaSpecialFx : MonoBehaviour
 
     private void Hourglass(Vector2 from)
     {
-        Vector2 to = BlockArmadaTimeBar.PortholeOnBoard;
+        Vector2 to = BlockArmadaHullBars.OursOnBoard;
         BlockArmadaStage.Picture glass = null;
         BlockArmadaStage.Act act = Stage.Play(620f, (g, age) =>
         {
@@ -150,10 +150,10 @@ public class BlockArmadaSpecialFx : MonoBehaviour
             glass.Place(BlockArmadaFxArt.Thrown(from, to, 40f, t), Mathf.Max(1f, size * Mathf.Abs(Mathf.Cos(t * Mathf.PI * 4f))), size);
         }, () =>
         {
-            if (BlockArmadaTimeBar.Current != null) BlockArmadaTimeBar.Current.Flash(BlockArmadaPixelArt.Hex(Gold));
+            if (BlockArmadaHullBars.Current != null) BlockArmadaHullBars.Current.FlashOurs(BlockArmadaPixelArt.Hex(Gold));
             Stage.Ring(to, 26f, Gold, 320f);
             Stage.Burst(to, 14, new[] { Gold, White, 0xffd84a }, .04f, .1f, 1, 2, 500f, .05f);
-            Stage.Text("+" + Mathf.RoundToInt(BlockArmadaClock.HourglassSeconds) + "s", new Vector2(110f, -50f), 8f, Gold, 0x5a3400, 2, 1200f);
+            Stage.Text("+1 HEART", to - new Vector2(0f, 30f), 8f, Gold, 0x5a3400, 2, 1200f);
         });
         glass = act.Show(Tile(BlockArmadaSpecial.Hourglass));
         Stage.Ring(from, 20f, Gold, 260f);

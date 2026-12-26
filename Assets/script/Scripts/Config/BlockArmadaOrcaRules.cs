@@ -7,8 +7,8 @@ using System;
 /// Three A tiles are dealt one at a time (never two in play): from the 6th tray, 15% of trays,
 /// and the first one by the 10th tray at the latest. Clearing all three spells ORCAAA and calls
 /// the orca, once per game. Tap her, pick a spot: she smashes two rows and two columns there,
-/// sets off the specials she hits, gives 20 points a block plus 100, fills the clock and sends
-/// the pirates away. The clock stands still while you aim.
+/// sets off the specials she hits, gives 20 points a block plus 100, mends our ship and spoils
+/// the pirates' aim. The battle stands still while you aim.
 /// </summary>
 public static class BlockArmadaOrcaRules
 {

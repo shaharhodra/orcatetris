@@ -73,7 +73,7 @@ public class BlockArmadaBigWords : MonoBehaviour
             Say(new Word
             {
                 text = "CLEAN SWEEP!", y = 88f, at = now + first + 250f, duration = 1700f, star = BlockArmadaPixelArt.Hex(0x7cf0a2),
-                sub = "+" + BlockArmadaScoreRules.BoardClearBonus + "  +" + Mathf.RoundToInt(BlockArmadaClock.BoardClearSeconds) + "s",
+                sub = "+" + BlockArmadaScoreRules.BoardClearBonus + "  +1 HEART",
                 subColor = BlockArmadaPixelArt.Hex(0xffe98f)
             });
             Confetti();
@@ -113,6 +113,12 @@ public class BlockArmadaBigWords : MonoBehaviour
     {
         text = "WAVE " + number, sub = string.IsNullOrEmpty(sea) ? null : sea.ToUpperInvariant(), y = 70f, at = now + 120f, duration = 1600f,
         subColor = BlockArmadaPixelArt.Hex(0xbfe9ff)
+    });
+
+    /// <summary>News of the battle, with a line under it.</summary>
+    public void Tell(string text, string sub, float duration) => Say(new Word
+    {
+        text = text, sub = sub, y = 70f, at = now + 120f, duration = duration, subColor = BlockArmadaPixelArt.Hex(0xffe98f)
     });
 
     private static void MakeGreen(Word word)

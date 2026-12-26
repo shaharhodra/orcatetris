@@ -1,10 +1,15 @@
 using UnityEngine;
 
-// The time bar of Pirate mode, painted as the HTML game paints it: water running out towards the
-// brass porthole on the right, over a striped danger stretch. All in game pixels, times in ms.
+// The two bars of Pirate mode's battle, on the board's top edge: our ship's hearts on the left, and on
+// the right the pirates' strength, red water running out towards their brass porthole. Painted in the
+// manner of the HTML game's time bar. All in game pixels, times in ms.
 public static class BlockArmadaBarArt
 {
     public const float Width = 180f, Height = 15f;
+    /// <summary>How long each of the two is.</summary>
+    public const float Side = 86f;
+    /// <summary>Where the pirates' bar starts, from ours.</summary>
+    public const float TheirsAt = Width - Side;
 
     /// <summary>The middle of the porthole, from the bar's top left.</summary>
     public static readonly Vector2 Porthole = new Vector2(Width - 11f, Height * .5f);
@@ -12,8 +17,6 @@ public static class BlockArmadaBarArt
     private static readonly Color32 Edge = BlockArmadaPixelArt.Hex(0x06142a), Rim = BlockArmadaPixelArt.Hex(0x7fd8f5);
     private static readonly Color32 SeaMid = BlockArmadaPixelArt.Hex(0x1b6fb8), SeaLow = BlockArmadaPixelArt.Hex(0x13549a);
     private static readonly Color32 Pale = BlockArmadaPixelArt.Hex(0xbfeeff);
-    private static readonly Color32[] Green = Ramp(0xf0ffe0, 0xc6f7a0, 0x9cee78, 0x6ae06a, 0x3fd277, 0x22b26a, 0x14905a, 0x0e6a4a);
-    private static readonly Color32[] Yellow = Ramp(0xfffbe0, 0xfff0a0, 0xffe066, 0xffd84a, 0xf5b01e, 0xf5a90c, 0xd98a00, 0xa86400);
     private static readonly Color32[] Red = Ramp(0xfff0ec, 0xffb8ae, 0xff8a80, 0xff6a6a, 0xf04656, 0xe0364a, 0xb8243c, 0x86142c);
 
     private static Color32[] Ramp(params int[] rgb)
@@ -25,36 +28,54 @@ public static class BlockArmadaBarArt
 
     private static float Half(float v) => BlockArmadaPixelArt.Round(v * 2f) * .5f;
 
-    /// <summary>The bar with this part of the time left (0 to 1). In danger the water and the glass are red; lit is the bright half of the blink.</summary>
-    public static void Bar(IBlockArmadaCanvas g, float x, float y, float left, bool danger, bool lit, float now)
+    private static void Glass(IBlockArmadaCanvas g, float x, float y)
     {
-        BlockArmadaPixelArt.RoundRect(g, x - 2f, y - 2f, Width + 4f, Height + 4f, 4f, Edge);
-        BlockArmadaPixelArt.RoundRect(g, x - 1f, y - 1f, Width + 2f, Height + 2f, 3.5f, Rim);
-        BlockArmadaPixelArt.RoundRect(g, x, y, Width, Height, 3f, BlockArmadaPixelArt.Hex(0x061c38), BlockArmadaPixelArt.Hex(0x0a2a52), 1.5f);
-
-        // The water's stretch: from ix to end, and on behind the porthole.
-        float ix = x + 2f, end = x + Width - 18f, span = end - ix, top = y + 2f, h = Height - 4f;
-        DangerStretch(g, end - BlockArmadaPixelArt.Round(span * .25f), end + 9f, top, h);
-        for (int q = 1; q < 4; q++)
-        {
-            float mark = Half(end - span * q * .25f);
-            g.Fill(mark, y + 1.5f, .5f, 1.5f, BlockArmadaPixelArt.Hex(0x3d6ea8));
-            g.Fill(mark, y + Height - 2.5f, .5f, 1.5f, BlockArmadaPixelArt.Hex(0x3d6ea8));
-        }
-        Water(g, ix, Half(ix + (1f - Mathf.Clamp01(left)) * span), end + 9f, top, h,
-            left > .5f ? Green : left > .25f ? Yellow : Red, danger && lit ? 2 : 0, now);
-        PortholeRing(g, x + Porthole.x, y + Porthole.y, danger);
+        BlockArmadaPixelArt.RoundRect(g, x - 2f, y - 2f, Side + 4f, Height + 4f, 4f, Edge);
+        BlockArmadaPixelArt.RoundRect(g, x - 1f, y - 1f, Side + 2f, Height + 2f, 3.5f, Rim);
+        BlockArmadaPixelArt.RoundRect(g, x, y, Side, Height, 3f, BlockArmadaPixelArt.Hex(0x061c38), BlockArmadaPixelArt.Hex(0x0a2a52), 1.5f);
     }
 
-    private static void DangerStretch(IBlockArmadaCanvas g, float from, float to, float y, float h)
+    /// <summary>Our ship's hearts, out of the most it can have; on the last one it blinks.</summary>
+    public static void Ours(IBlockArmadaCanvas g, float x, float y, int hearts, int most, bool lit)
     {
-        g.Fill(from, y, to - from, h, BlockArmadaPixelArt.Hex(0x4a1226));
-        for (float stripe = from; stripe < to + h; stripe += 4f)
-            for (int j = 0; j < h * 2f; j++)
+        Glass(g, x, y);
+        float step = (Side - 4f) / Mathf.Max(1, most);
+        for (int i = 0; i < most; i++)
+        {
+            float left = x + 2f + i * step;
+            bool full = i < hearts;
+            Color32 color = full ? hearts == 1 && lit ? BlockArmadaPixelArt.White : BlockArmadaPixelArt.Hex(0xff4a5e) : BlockArmadaPixelArt.Hex(0x1d3f6e);
+            if (step < 10f)                                    // too many for hearts: plain blocks
             {
-                float a = Mathf.Max(from, stripe - j * .5f), b = Mathf.Min(to, stripe - j * .5f + 1f);
-                g.Fill(a, y + j * .5f, b - a, .5f, BlockArmadaPixelArt.Hex(0x6e1a30));
+                g.Fill(Half(left), y + 3f, Mathf.Max(.5f, Half(step - 1f)), Height - 6f, color);
+                continue;
             }
+            Heart(g, Half(left + (step - 9f) * .5f), y + 3.5f, color, full);
+        }
+    }
+
+    private static readonly int[] HeartRows = { 0b011000110, 0b111101111, 0b111111111, 0b111111111, 0b011111110, 0b001111100, 0b000111000, 0b000010000 };
+
+    private static void Heart(IBlockArmadaCanvas g, float x, float y, Color32 color, bool full)
+    {
+        for (int r = 0; r < HeartRows.Length; r++)
+            for (int c = 0; c < 9; c++)
+                if ((HeartRows[r] >> (8 - c) & 1) != 0) g.Fill(x + c, y + r, 1f, 1f, color);
+        if (!full) return;
+        g.Fill(x + 2f, y + 1f, 1f, 2f, BlockArmadaPixelArt.Hex(0xffc9b8));
+        g.Fill(x + 6f, y + 4f, 1f, 1f, BlockArmadaPixelArt.Hex(0xb8243c));
+        g.Fill(x + 5f, y + 5f, 1f, 1f, BlockArmadaPixelArt.Hex(0xb8243c));
+    }
+
+    /// <summary>The pirates' strength (0 to 1, and as a number); their porthole is red while they aim. x is the pair's left.</summary>
+    public static void Theirs(IBlockArmadaCanvas g, float x, float y, float left, int number, bool aiming, float now)
+    {
+        float start = x + TheirsAt;
+        Glass(g, start, y);
+        float ix = start + 2f, end = x + Width - 18f;
+        Water(g, ix, Half(ix + (1f - Mathf.Clamp01(left)) * (end - ix)), end + 9f, y + 2f, Height - 4f, Red, 0, now);
+        if (number > 0) BlockArmadaPixelArt.Text(g, number.ToString(), Half((ix + end) * .5f), y + 4f, 1, BlockArmadaPixelArt.White, Edge);
+        PortholeRing(g, x + Porthole.x, y + Porthole.y, aiming);
     }
 
     // Six clean steps, deep on the right to light on the left, cut at the front.
@@ -109,22 +130,22 @@ public static class BlockArmadaBarArt
         g.Fill(x - 6f, y - 5.5f, .5f, 1f, BlockArmadaPixelArt.White);
     }
 
-    /// <summary>The whole bar lighting up in a colour, fading over 320 ms.</summary>
-    public static void Flash(IBlockArmadaCanvas g, float x, float y, Color32 color, float age)
+    /// <summary>One of the bars lighting up in a colour, fading over 320 ms. x is the bar's own left.</summary>
+    public static void Flash(IBlockArmadaCanvas g, float x, float y, float width, Color32 color, float age)
     {
         if (age < 0f || age >= 320f) return;
-        g.Fill(x + 3f, y + 2f, Width - 24f, Height - 4f, BlockArmadaPixelArt.Fade(color, .65f * (1f - age / 320f)));
+        g.Fill(x + 2f, y + 2f, width, Height - 4f, BlockArmadaPixelArt.Fade(color, .65f * (1f - age / 320f)));
     }
 
-    /// <summary>Thin red lines above and below the bar.</summary>
+    /// <summary>Thin red lines above and below our bar.</summary>
     public static void DangerLines(IBlockArmadaCanvas g, float x, float y)
     {
-        g.Fill(x + 2f, y - 1f, Width - 22f, 1f, BlockArmadaPixelArt.Hex(0xff5a5a));
-        g.Fill(x + 2f, y + Height, Width - 22f, 1f, BlockArmadaPixelArt.Hex(0xff5a5a));
+        g.Fill(x + 2f, y - 1f, Side - 4f, 1f, BlockArmadaPixelArt.Hex(0xff5a5a));
+        g.Fill(x + 2f, y + Height, Side - 4f, 1f, BlockArmadaPixelArt.Hex(0xff5a5a));
     }
 
-    /// <summary>The wave's small tag, sitting on the left end of the bar whose top left is (x, y).</summary>
-    public static void WaveTag(IBlockArmadaCanvas g, float x, float y, string text)
+    /// <summary>A small tag (our ship's level), sitting on the left end of the bar whose top left is (x, y).</summary>
+    public static void Tag(IBlockArmadaCanvas g, float x, float y, string text)
     {
         x += 2f;
         y -= 13f;

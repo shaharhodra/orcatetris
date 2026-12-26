@@ -15,7 +15,7 @@ using UnityEngine.UI;
 //       .CloseOnTap(2f, () => ...);                      // after 2 s, a tap calls this; it closes nothing itself
 //
 // Areas and points are in the canvas root's own space: AreaOf and PointOf turn world things into them.
-// One guide at a time: see Showing. It does not stop the clock or block drags; whoever opens it does.
+// One guide at a time: see Showing. It does not stop the battle or block drags; whoever opens it does.
 public class GuideOverlay : MonoBehaviour, IPointerClickHandler
 {
     private static GuideOverlay current;

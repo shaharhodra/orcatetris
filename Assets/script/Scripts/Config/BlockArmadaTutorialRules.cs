@@ -16,8 +16,9 @@ public static class BlockArmadaTutorialRules
         public Card(string title, string body, bool good) { Title = title; Body = body; Good = good; }
     }
 
-    public const string Bomb = "bomb", Anchor = "anchor", Tide = "tide", Hourglass = "time", Star = "star",
-        Chest = "chest", OrcaLetter = "orcaA", Skull = "skull", Chain = "chain", Shark = "shark";
+    public const string Bomb = "bomb", Anchor = "anchor", Tide = "tide", Hourglass = "repair", Star = "star",
+        Chest = "chest", OrcaLetter = "orcaA", Shark = "sharkHeart",
+        Battle = "battle", Shot = "shipShot";
 
     // Shown with a finger on the dimmed game instead of a card, once each: a piece goes in the save box,
     // the orca's button is tapped, and her strike is aimed.
@@ -28,13 +29,13 @@ public static class BlockArmadaTutorialRules
         { Bomb, new Card("POWDER KEG", "CLEAR ITS LINE AND IT BLOWS UP EVERYTHING AROUND IT", true) },
         { Anchor, new Card("ANCHOR", "CLEAR ITS LINE AND IT SINKS, TAKING ITS WHOLE COLUMN DOWN", true) },
         { Tide, new Card("TIDE", "CLEAR ITS LINE AND A WAVE WASHES ITS ROW AND ITS COLUMN", true) },
-        { Hourglass, new Card("HOURGLASS", "CLEAR IT TO WIN 10 EXTRA SECONDS", true) },
+        { Hourglass, new Card("HOURGLASS", "CLEAR IT TO GIVE YOUR SHIP A HEART BACK", true) },
         { OrcaLetter, new Card("ORCA LETTER", "THERE ARE 3 DIFFERENT ONES. CLEAR THEM ALL TO SPELL ORCAAA AND CALL THE ORCA. ONCE PER GAME", true) },
         { Chest, new Card("TREASURE", "CLEAR ITS LINE TO EARN A SAVE BOX. DROP A PIECE IN IT TO KEEP IT FOR LATER. ONE USE", true) },
         { Star, new Card("STARFISH", "CLEAR IT TO DOUBLE THE POINTS OF THAT MOVE", true) },
-        { Skull, new Card("CANNON SHOT", "THE PIRATES AIM AT A CELL. COVER IT BEFORE THE SHOT LANDS, OR CLEAR ITS LINE LATER", false) },
-        { Chain, new Card("CHAINED GEM", "THE PIRATES LOCK A GEM. CLEAR ITS LINE ONCE TO BREAK THE CHAIN, THEN AGAIN TO CLEAR IT", false) },
-        { Shark, new Card("SHARK BITE", "CLEAR IT BEFORE ITS COUNT HITS 0, OR IT BITES 10 SECONDS OFF YOUR TIME", false) },
+        { Battle, new Card("SEA BATTLE", "EVERY LINE YOU CLEAR FIRES AT THE PIRATES. SINK THEM AND YOUR SHIP GETS STRONGER", true) },
+        { Shot, new Card("THEY AIM AT US", "CLEAR A LINE BEFORE THEY FIRE TO STOP THE SHOT, OR YOUR SHIP LOSES A HEART", false) },
+        { Shark, new Card("SHARK BITE", "CLEAR IT BEFORE ITS COUNT HITS 0, OR IT BITES A HEART OFF YOUR SHIP", false) },
     };
 
     /// <summary>The card key for a special tile, or null if it has none.</summary>
@@ -52,7 +53,7 @@ public static class BlockArmadaTutorialRules
             case BlockArmadaSpecial.OrcaA2:
             case BlockArmadaSpecial.OrcaA3: return OrcaLetter;
             case BlockArmadaSpecial.Shark: return Shark;
-            case BlockArmadaSpecial.Skull: return Skull;
+            case BlockArmadaSpecial.Skull: return Shot;
             default: return null;
         }
     }

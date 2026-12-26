@@ -112,34 +112,27 @@ Every value the game reads from Firebase Remote Config. Generated from
 
 | Key | Default | Allowed | Notes |
 |---|---|---|---|
-| `ba_clock_seconds` | 90 | 5 – 600 | the clock's full time, in seconds |
-| `ba_wave_seconds` | 30 | 5 – 600 | seconds of play per wave |
-| `ba_max_wave` | 5 | 0 – 20 | 0-based: 5 means waves 1 to 6 |
-| `ba_drain_per_wave` | 0.1 | 0 – 2 | each wave the clock runs this much faster (0.1 = 10%) |
-| `ba_seconds_per_line` | 4 | 0 – 60 | seconds added for each cleared line |
-| `ba_board_clear_seconds` | 5 | 0 – 120 | seconds added for clearing the whole board |
-| `ba_hourglass_seconds` | 10 | 0 – 120 | seconds the hourglass adds |
+| `ba_ship_hearts` | 5 | 1 – 20 | hearts our ship starts with |
+| `ba_gold_ship_hearts` | 2 | 0 – 20 | extra hearts of the gold ship, our last level |
+| `ba_revive_hearts` | 3 | 1 – 20 | hearts a revive gives back after our ship sank |
+| `ba_foe_strength` | 1 | 0.2 – 10 | how strong the pirate ships are (2 = twice the hits to sink one) |
+| `ba_first_shot_at` | 20 | 0 – 3600 | seconds of play before the pirates first aim at our ship |
+| `ba_shot_gap_min` | 16 | 1 – 600 | seconds from a pirate shot to the next aim: at least this... |
+| `ba_shot_gap_random` | 6 | 0 – 600 | ...plus up to this much at random |
+| `ba_aim_seconds` | 7 | 1 – 60 | seconds they aim before firing: the time there is to clear a line |
 | `ba_points_per_placed_cell` | 1 | 0 – 1000 | points per block placed |
 | `ba_line_base` | 10 | 0 – 10000 | points for a line (times lines squared: 2 lines at once = 4x) |
 | `ba_streak_step` | 0.5 | 0 – 10 | streak multiplier gained per streak step |
 | `ba_max_streak_steps` | 5 | 0 – 50 | most streak steps that count |
 | `ba_points_per_extra_cell` | 3 | 0 – 1000 | points per block a special clears beyond the lines |
 | `ba_board_clear_bonus` | 50 | 0 – 100000 | bonus for clearing the whole board |
-| `ba_first_pirate_at` | 45 | 0 – 3600 | seconds of play before the first pirate shot |
-| `ba_pirate_gap_min` | 24 | 1 – 600 | seconds between pirate shots: at least this... |
-| `ba_pirate_gap_random` | 10 | 0 – 600 | ...plus up to this much at random |
 | `ba_first_shark_at` | 80 | 0 – 3600 | seconds of play before the first shark |
 | `ba_shark_gap_min` | 45 | 1 – 600 | seconds between sharks: at least this... |
 | `ba_shark_gap_random` | 15 | 0 – 600 | ...plus up to this much at random |
 | `ba_shark_retry` | 5 | 0.5 – 120 | no room for a shark: seconds before it tries again |
 | `ba_wave_speed_up` | 0.08 | 0 – 0.12 | each wave shortens enemy gaps by this fraction |
-| `ba_shot_fires_after` | 1.5 | 0.1 – 10 | seconds from the warning to the shot |
-| `ba_shot_lands_after` | 2.15 | 0.1 – 10 | seconds from the warning to the hit (more than fires-after) |
-| `ba_chain_min_gems` | 8 | 0 – 64 | blocks on the board needed for a chain shot |
-| `ba_chain_chance` | 0.4 | 0 – 1 | chance a shot is chains rather than a cannonball (0-1) |
 | `ba_shark_min_gems` | 4 | 0 – 64 | blocks on the board needed for a shark |
 | `ba_blocked_points` | 20 | 0 – 10000 | points for each shot the player blocks |
-| `ba_bite_seconds` | 10 | 0 – 120 | seconds a shark bite takes off the clock |
 | `ba_force_chest_tray` | 7 | 1 – 100 | trays without a chest before one is forced |
 | `ba_first_special_tray` | 3 | 0 – 100 | first tray that can hold special tiles |
 | `ba_special_chance` | 0.25 | 0 – 1 | chance a tray gets a special tile (0-1) |
@@ -149,7 +142,6 @@ Every value the game reads from Firebase Remote Config. Generated from
 | `ba_orca_points_per_block` | 20 | 0 – 10000 | points per block the orca eats |
 | `ba_orca_strike_bonus` | 100 | 0 – 100000 | bonus for an orca strike |
 | `ba_alert_seconds` | 2.1 | 0.3 – 10 | how long an alert banner stays |
-| `ba_close_call_seconds` | 6 | 0 – 60 | clock seconds left that count as a close call |
 | `ba_tutorial_min_show` | 1.2 | 0 – 5 | seconds after a tutorial card appears before a tap can close it |
 | `ba_new_per_game` | 2 | 1 – 20 | most tiles and enemies a player meets for the first time in one game |
 | `ba_new_gap_seconds` | 40 | 0 – 600 | seconds of play between one new thing and the next |

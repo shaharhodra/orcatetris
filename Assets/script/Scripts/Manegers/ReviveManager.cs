@@ -134,8 +134,8 @@ public class ReviveManager : MonoBehaviour
             return;
         }
 
-        // Pirate mode's clock ran out: the game is over, with no revive.
-        if (BlockArmadaTimer.Current != null && BlockArmadaTimer.Current.Over)
+        // Our ship sank: that has its own offer (RequestShipRevive).
+        if (BlockArmadaBattleRun.Current != null && BlockArmadaBattleRun.Current.Over)
         {
             return;
         }
@@ -146,6 +146,24 @@ public class ReviveManager : MonoBehaviour
             return;
         }
 
+        Offer();
+    }
+
+    /// <summary>Pirate mode: our ship sank. A revive raises it again, whether or not there are moves left.</summary>
+    public void RequestShipRevive()
+    {
+        if (IsPopupOpen) return;
+        shipSank = true;
+        Offer();
+    }
+
+    private bool shipSank;
+
+    /// <summary>The offer is about our sunk ship, not about having no moves.</summary>
+    public bool ShipSank => shipSank;
+
+    private void Offer()
+    {
         // אם הגענו למספר המקסימלי של ריבייבים שהוגדר באינספקטור, סיים את המשחק.
         if (usedRevives >= maxRevives)
         {
@@ -175,17 +193,6 @@ public class ReviveManager : MonoBehaviour
             StopCoroutine(reviveCountdownCoroutine);
 
         reviveCountdownCoroutine = StartCoroutine(ReviveCountdownRoutine());
-    }
-
-    /// <summary>
-    /// Block Armada's clock ran out (Classic): the game ends at once,
-    /// with no revive, as in Block Armada.
-    /// </summary>
-    public void EndGameOutOfTime()
-    {
-        if (IsPopupOpen)
-            return;
-        TriggerGameOver();
     }
 
     public void ConfirmRevive()
@@ -352,6 +359,18 @@ public class ReviveManager : MonoBehaviour
             return;
         }
 
+        // Our ship is raised; the board is cleared only if it is stuck too.
+        if (shipSank)
+        {
+            shipSank = false;
+            if (BlockArmadaBattleRun.Current != null) BlockArmadaBattleRun.Current.Refloat();
+            if (shapeTrayManager == null || shapeTrayManager.HasAnyMoveAvailable())
+            {
+                usedRevives++;
+                return;
+            }
+        }
+
         // Perform revive: increment counter and actually clear space on the board
         // using SmartRevive (clears the most-occupied row/column) so the player can
         // continue. Game over only happens if revives run out and there is still no move.
@@ -430,6 +449,7 @@ public class ReviveManager : MonoBehaviour
     {
         Debug.Log("[ReviveManager] TriggerGameOver called");
         SavedGameKeeper.End();
+        shipSank = false;
 
         if (SoundManager.instance != null)
             SoundManager.instance.PlayGameOver();
@@ -496,6 +516,7 @@ public class ReviveManager : MonoBehaviour
     public void ResetRevives()
     {
         usedRevives = 0;
+        shipSank = false;
         // Debug.Log("[ResetRevives] Revives reset to 0");
     }
 

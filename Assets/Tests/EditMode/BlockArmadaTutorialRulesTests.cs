@@ -16,7 +16,7 @@ namespace OrcaTetris.Adventure.Tests
                 Assert.IsNotNull(key, s + " has no card");
                 Assert.IsTrue(BlockArmadaTutorialRules.Cards.ContainsKey(key), s + " has no card text");
             }
-            Assert.IsTrue(BlockArmadaTutorialRules.Cards.ContainsKey(BlockArmadaTutorialRules.Chain));
+            Assert.IsTrue(BlockArmadaTutorialRules.Cards.ContainsKey(BlockArmadaTutorialRules.Battle));
         }
 
         [Test]
@@ -24,7 +24,7 @@ namespace OrcaTetris.Adventure.Tests
         {
             Assert.IsTrue(BlockArmadaTutorialRules.Cards[BlockArmadaTutorialRules.Bomb].Good);
             Assert.IsFalse(BlockArmadaTutorialRules.Cards[BlockArmadaTutorialRules.Shark].Good);
-            Assert.IsFalse(BlockArmadaTutorialRules.Cards[BlockArmadaTutorialRules.Chain].Good);
+            Assert.IsFalse(BlockArmadaTutorialRules.Cards[BlockArmadaTutorialRules.Shot].Good);
         }
 
         [Test]
@@ -34,13 +34,13 @@ namespace OrcaTetris.Adventure.Tests
             var queue = new BlockArmadaTutorialRules.CardQueue(seen);
             Assert.IsTrue(queue.Teach("bomb"));
             Assert.IsFalse(queue.Teach("bomb"));        // already waiting
-            Assert.IsTrue(queue.Teach("shark"));
+            Assert.IsTrue(queue.Teach(BlockArmadaTutorialRules.Shark));
             Assert.IsFalse(queue.Teach("nothing"));     // no such card
             Assert.AreEqual("bomb", queue.Next());
             Assert.IsFalse(queue.Teach("bomb"));        // already shown
-            Assert.AreEqual("shark", queue.Next());
+            Assert.AreEqual(BlockArmadaTutorialRules.Shark, queue.Next());
             Assert.IsNull(queue.Next());
-            CollectionAssert.AreEquivalent(new[] { "bomb", "shark" }, seen);
+            CollectionAssert.AreEquivalent(new[] { "bomb", BlockArmadaTutorialRules.Shark }, seen);
         }
 
         [Test]

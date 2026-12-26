@@ -28,42 +28,42 @@ public static class BlockArmadaFxArt
         }
     }
 
-    // ---- the pirates' shot ----
+    // ---- the ships' shots ----
 
-    /// <summary>Brackets closing on the cell a shot is aimed at, with a ! in it when the cell is empty and a ball is coming.</summary>
-    public static void Aim(IBlockArmadaCanvas g, int col, int row, bool ball, bool empty, float age)
+    /// <summary>A cannonball from ship to ship, this high at its middle; fire shot burns. t goes 0 to 1, age is from the firing.</summary>
+    public static void Shell(IBlockArmadaCanvas g, Vector2 from, Vector2 to, float height, float t, float age, bool fire)
     {
-        int o = Mathf.FloorToInt(age / 140f) % 2;
-        Color32 c = o != 0 ? BlockArmadaPixelArt.White : Hex(ball ? 0xff5a5a : 0xffcf33);
-        float a = col * Cell - 1f - o, b = col * Cell + 19f + o, t = row * Cell - 1f - o, u = row * Cell + 19f + o;
-        for (int i = 0; i < 4; i++)
+        for (int i = 1; i < 6; i++)
         {
-            bool right = i % 2 != 0, low = i > 1;
-            g.Fill(right ? b - 4f : a, low ? u : t, 5f, 1f, c);
-            g.Fill(right ? b : a, low ? u - 4f : t, 1f, 5f, c);
+            Vector2 p = Arc(from, to, height, Mathf.Max(0f, t - i * .035f));
+            float w = fire && i < 4 ? 2f : 1f;
+            g.Fill(Round(p.x), Round(p.y), w, w, Hex(!fire ? 0xe2e8f4 : i < 3 ? 0xffd84a : 0xff7a28));
         }
-        if (!ball || !empty || o == 0) return;
-        g.Fill(col * Cell + 8f, row * Cell + 5f, 3f, 6f, c);
-        g.Fill(col * Cell + 8f, row * Cell + 12f, 3f, 2f, c);
+        Vector2 at = Arc(from, to, height, t);
+        if (fire) Disc(g, at.x, at.y, 4f, Hex(0xff7a28), 1f, Mathf.FloorToInt(age / 40f));
+        Disc(g, at.x, at.y, 2.5f, Hex(fire ? 0xffe98f : 0x1b2233));
+        g.Fill(Round(at.x - 1f), Round(at.y - 1f), 1f, 1f, fire ? BlockArmadaPixelArt.White : Hex(0x8c98b0));
+        if (age < 90f) BlockArmadaPixelArt.Dot(g, Round(from.x), Round(from.y), 3, Hex(0xffe98f));
     }
 
-    /// <summary>The shot on its way from the pirates' gun to the middle of a cell; t goes 0 to 1, age is from the firing.</summary>
-    public static void Ball(IBlockArmadaCanvas g, Vector2 gun, Vector2 to, bool ball, float t, float age)
+    /// <summary>The pirates' aim closing on our ship, with the seconds left to stop it; closed goes 0 to 1.</summary>
+    public static void AimAtShip(IBlockArmadaCanvas g, Vector2 at, float closed, int seconds, float age)
     {
-        for (int i = 1; i < 4; i++)
+        float r = Round(26f - 11f * closed), blinkMs = closed > .6f ? 90f : 180f;
+        Color32 c = Mathf.FloorToInt(age / blinkMs) % 2 != 0 ? BlockArmadaPixelArt.White : Hex(0xff5a5a);
+        float x = Round(at.x), y = Round(at.y);
+        for (int pass = 0; pass < 2; pass++)                    // a dark edge, then the brackets
         {
-            Vector2 p = Arc(gun, to, 46f, Mathf.Max(0f, t - i * .05f));
-            g.Fill(Round(p.x), Round(p.y), 1f, 1f, Hex(0x8c98b0));
+            float o = pass == 0 ? 1f : 0f;
+            Color32 color = pass == 0 ? Hex(0x06142a) : c;
+            for (int i = 0; i < 4; i++)
+            {
+                float sx = i % 2 != 0 ? x + r - 7f : x - r, sy = i > 1 ? y + r - 1f : y - r;
+                g.Fill(sx - o, sy - o, 8f + 2f * o, 2f + 2f * o, color);
+                g.Fill((i % 2 != 0 ? x + r - 1f : x - r) - o, (i > 1 ? y + r - 7f : y - r) - o, 2f + 2f * o, 8f + 2f * o, color);
+            }
         }
-        Disc(g, to.x, to.y + 2f, 2f + 7f * t, Hex(0x021226, .25f + .35f * t), 0f, 0, true);     // its shadow, growing on the cell
-        Vector2 at = Arc(gun, to, 46f, t);
-        int size = t < .35f ? 3 : t < .7f ? 4 : 5;
-        Disc(g, at.x, at.y, size / 2f + .5f, Hex(ball ? 0x1b2233 : 0x5a6a82));
-        float shine = Mathf.Max(1, Round(size / 3f));
-        g.Fill(Round(at.x - size / 4f), Round(at.y - size / 4f), shine, shine, Hex(ball ? 0x5a6a82 : 0xd6deec));
-        if (age >= 200f) return;
-        float k = age / 200f;                                                                      // the gun's flash, then its smoke
-        BlockArmadaPixelArt.Dot(g, Round(gun.x) - Round(k * 5f), Round(gun.y) - Round(k * 3f), k < .4f ? 3 : 2, Hex(k < .4f ? 0xffe98f : 0xe2e8f4));
+        if (seconds > 0) BlockArmadaPixelArt.Text(g, seconds.ToString(), x, y - 7f, 2, BlockArmadaPixelArt.White, Hex(0x7a1020));
     }
 
     /// <summary>A place on a throw from one point to another, this high at its middle.</summary>

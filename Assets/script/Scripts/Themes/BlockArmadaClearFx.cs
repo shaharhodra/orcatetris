@@ -155,7 +155,8 @@ public class BlockArmadaClearFx : MonoBehaviour
     private void Fire(bool row, int index, int cells, int line)
     {
         shots.Add(new Shot { row = row, index = index, cells = cells, at = planStart + BlockArmadaClearRules.LineStart(line) - BlockArmadaClearRules.ShotLeadMs });
-        if (BlockArmadaShips.Current != null) BlockArmadaShips.Current.Fire(line, line * BlockArmadaClearRules.LineGapMs / 1000f);
+        // In Pirate mode the guns go off a moment later, at the pirates (BlockArmadaBattleRun).
+        if (BlockArmadaShips.Current != null && BlockArmadaBattleRun.Current == null) BlockArmadaShips.Current.Fire(line, line * BlockArmadaClearRules.LineGapMs / 1000f);
     }
 
     /// <summary>Seconds until the cell (board terms) goes in the clear under way; 0 if it is not in it.</summary>

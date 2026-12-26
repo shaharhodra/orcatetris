@@ -8,7 +8,7 @@ namespace OrcaTetris.Adventure.Tests
         [Test]
         public void ReasonReadsAsInBlockArmada()
         {
-            Assert.AreEqual("OUT OF TIME", BlockArmadaEndRules.ReasonText(BlockArmadaEndRules.Reason.OutOfTime));
+            Assert.AreEqual("SHIP SUNK", BlockArmadaEndRules.ReasonText(BlockArmadaEndRules.Reason.ShipSunk));
             Assert.AreEqual("BOARD FULL", BlockArmadaEndRules.ReasonText(BlockArmadaEndRules.Reason.BoardFull));
         }
 

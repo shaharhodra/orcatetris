@@ -11,7 +11,7 @@ public static class BlockArmadaFx
     private static ReviveManager revive;
     private static int cachedFor = -1;
 
-    /// <summary>A popup, the revive offer or the settings panel is up: the clock and the enemies wait.</summary>
+    /// <summary>A popup, the revive offer or the settings panel is up: the battle waits.</summary>
     public static bool PopupShowing()
     {
         int frameScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().handle;

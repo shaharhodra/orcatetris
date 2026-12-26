@@ -16,7 +16,7 @@ public class BlockArmadaFirstMove : MonoBehaviour
 
     private static BlockArmadaFirstMove current;
 
-    /// <summary>The player has not placed a first piece yet: the clock, the enemies and the other tutorials wait.</summary>
+    /// <summary>The player has not placed a first piece yet: the battle, the shark and the other tutorials wait.</summary>
     public static bool Showing => current != null;
 
     private struct Part { public RectTransform rt; public Vector2 offset, size; }

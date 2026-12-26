@@ -8,9 +8,9 @@ public enum BlockArmadaSpecial
     Anchor = 2,  // clears its whole column
     Tide = 3,    // clears its whole row and column
     Star = 4,    // starfish: doubles the points of the move that clears it
-    Hourglass = 5, // gives 10 s back (dealt only when the timer is on)
-    Shark = 6,   // enemy: bites 10 s off the clock when its count runs out (never dealt)
-    Skull = 7,   // enemy: a cannonball that landed on an empty cell, a plain block (never dealt)
+    Hourglass = 5, // gives our ship a heart back (dealt only in the battle)
+    Shark = 6,   // enemy: bites a heart off our ship when its count runs out (never dealt)
+    Skull = 7,   // the pirates' cannonball: only its picture is used now, as a sign (never dealt)
     Chest = 8,   // treasure chest: clearing it opens the save box (Classic, chest and hold switch)
     OrcaA1 = 9,  // the three A tiles: clear all three to spell ORCAAA and call the orca (orca switch)
     OrcaA2 = 10,
@@ -38,17 +38,17 @@ public static class BlockArmadaSpecialRules
         BlockArmadaSpecial.Tide, BlockArmadaSpecial.Star,
     };
 
-    /// <summary>The pool when the timer is on too: hourglasses come as often as bombs, as in the HTML game.</summary>
-    public static readonly BlockArmadaSpecial[] DealPoolWithTimer =
+    /// <summary>The pool with the battle on: hourglasses come as often as bombs, as in the HTML game.</summary>
+    public static readonly BlockArmadaSpecial[] DealPoolWithHourglass =
     {
         BlockArmadaSpecial.Bomb, BlockArmadaSpecial.Bomb, BlockArmadaSpecial.Hourglass, BlockArmadaSpecial.Hourglass,
         BlockArmadaSpecial.Anchor, BlockArmadaSpecial.Tide, BlockArmadaSpecial.Star,
     };
 
     /// <summary>The pool when the chest and hold box is on: two chests, as in the HTML game.</summary>
-    public static BlockArmadaSpecial[] Pool(bool withTimer, bool withChest)
+    public static BlockArmadaSpecial[] Pool(bool withHourglass, bool withChest)
     {
-        var pool = new List<BlockArmadaSpecial>(withTimer ? DealPoolWithTimer : DealPool);
+        var pool = new List<BlockArmadaSpecial>(withHourglass ? DealPoolWithHourglass : DealPool);
         if (withChest) { pool.Add(BlockArmadaSpecial.Chest); pool.Add(BlockArmadaSpecial.Chest); }
         return pool.ToArray();
     }
@@ -58,9 +58,9 @@ public static class BlockArmadaSpecialRules
         trayNumber >= FirstTrayWithSpecials && roll < DealChance;
 
     /// <summary>The special for a roll in [0, 1).</summary>
-    public static BlockArmadaSpecial Pick(double roll, bool withTimer = false, bool withChest = false)
+    public static BlockArmadaSpecial Pick(double roll, bool withHourglass = false, bool withChest = false)
     {
-        var pool = withChest ? Pool(withTimer, true) : withTimer ? DealPoolWithTimer : DealPool;
+        var pool = withChest ? Pool(withHourglass, true) : withHourglass ? DealPoolWithHourglass : DealPool;
         int i = (int)(roll * pool.Length);
         if (i < 0) i = 0;
         if (i >= pool.Length) i = pool.Length - 1;

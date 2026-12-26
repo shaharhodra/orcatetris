@@ -246,7 +246,7 @@ public static class BlockArmadaPixelArt
         Dot(g, Round(x + 3 - k * 6f), Round(y + 2 - k * 18f), Round(1f + k * 3f), Fade(Hex(0xc8d2e0), alpha));
     }
 
-    /// <summary>The red ! over the pirates when time is short; 9 x 11 px and a dark edge.</summary>
+    /// <summary>The red ! over the pirates while they aim at us; 9 x 11 px and a dark edge.</summary>
     public static void WarningMark(IBlockArmadaCanvas g, float x, float y)
     {
         Rounded(g, x - 1, y - 1, 11, 13, Hex(0x06142a));

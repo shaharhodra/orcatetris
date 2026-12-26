@@ -118,13 +118,14 @@ public static class RemoteConfigKeys
     public const string DragStartPixels = "drag_start_pixels";           // finger travel before a drag starts (lower = the piece reacts sooner)
 
     // ---- Block Armada rules (Classic) ----------------------------------------------------------
-    public const string BaClockSeconds = "ba_clock_seconds"; // the clock's full time, in seconds
-    public const string BaWaveSeconds = "ba_wave_seconds"; // seconds of play per wave
-    public const string BaMaxWave = "ba_max_wave";                       // 0-based: 5 means waves 1 to 6
-    public const string BaDrainPerWave = "ba_drain_per_wave"; // each wave the clock runs this much faster (0.1 = 10%)
-    public const string BaSecondsPerLine = "ba_seconds_per_line"; // seconds added for each cleared line
-    public const string BaBoardClearSeconds = "ba_board_clear_seconds"; // seconds added for clearing the whole board
-    public const string BaHourglassSeconds = "ba_hourglass_seconds"; // seconds the hourglass adds
+    public const string BaShipHearts = "ba_ship_hearts"; // hearts our ship starts with
+    public const string BaGoldShipHearts = "ba_gold_ship_hearts"; // extra hearts of the gold ship, our last level
+    public const string BaReviveHearts = "ba_revive_hearts"; // hearts a revive gives back after our ship sank
+    public const string BaFoeStrength = "ba_foe_strength"; // how strong the pirate ships are (2 = twice the hits to sink one)
+    public const string BaFirstShotAt = "ba_first_shot_at"; // seconds of play before the pirates first aim at our ship
+    public const string BaShotGapMin = "ba_shot_gap_min"; // seconds from a pirate shot to the next aim: at least this...
+    public const string BaShotGapRandom = "ba_shot_gap_random"; // ...plus up to this much at random
+    public const string BaAimSeconds = "ba_aim_seconds"; // seconds they aim before firing: the time there is to clear a line
 
     public const string BaPointsPerPlacedCell = "ba_points_per_placed_cell"; // points per block placed
     public const string BaLineBase = "ba_line_base"; // points for a line (times lines squared: 2 lines at once = 4x)
@@ -133,21 +134,13 @@ public static class RemoteConfigKeys
     public const string BaPointsPerExtraCell = "ba_points_per_extra_cell"; // points per block a special clears beyond the lines
     public const string BaBoardClearBonus = "ba_board_clear_bonus"; // bonus for clearing the whole board
 
-    public const string BaFirstPirateAt = "ba_first_pirate_at"; // seconds of play before the first pirate shot
-    public const string BaPirateGapMin = "ba_pirate_gap_min"; // seconds between pirate shots: at least this...
-    public const string BaPirateGapRandom = "ba_pirate_gap_random"; // ...plus up to this much at random
     public const string BaFirstSharkAt = "ba_first_shark_at"; // seconds of play before the first shark
     public const string BaSharkGapMin = "ba_shark_gap_min"; // seconds between sharks: at least this...
     public const string BaSharkGapRandom = "ba_shark_gap_random"; // ...plus up to this much at random
     public const string BaSharkRetry = "ba_shark_retry"; // no room for a shark: seconds before it tries again
     public const string BaWaveSpeedUp = "ba_wave_speed_up";              // each wave shortens enemy gaps by this fraction
-    public const string BaShotFiresAfter = "ba_shot_fires_after"; // seconds from the warning to the shot
-    public const string BaShotLandsAfter = "ba_shot_lands_after"; // seconds from the warning to the hit (more than fires-after)
-    public const string BaChainMinGems = "ba_chain_min_gems"; // blocks on the board needed for a chain shot
-    public const string BaChainChance = "ba_chain_chance"; // chance a shot is chains rather than a cannonball (0-1)
     public const string BaSharkMinGems = "ba_shark_min_gems"; // blocks on the board needed for a shark
     public const string BaBlockedPoints = "ba_blocked_points"; // points for each shot the player blocks
-    public const string BaBiteSeconds = "ba_bite_seconds"; // seconds a shark bite takes off the clock
 
     public const string BaForceChestTray = "ba_force_chest_tray"; // trays without a chest before one is forced
     public const string BaFirstSpecialTray = "ba_first_special_tray"; // first tray that can hold special tiles
@@ -158,7 +151,6 @@ public static class RemoteConfigKeys
     public const string BaOrcaPointsPerBlock = "ba_orca_points_per_block"; // points per block the orca eats
     public const string BaOrcaStrikeBonus = "ba_orca_strike_bonus"; // bonus for an orca strike
     public const string BaAlertSeconds = "ba_alert_seconds"; // how long an alert banner stays
-    public const string BaCloseCallSeconds = "ba_close_call_seconds"; // clock seconds left that count as a close call
     public const string BaTutorialMinShow = "ba_tutorial_min_show"; // seconds after a tutorial card appears before a tap can close it
     public const string BaNewPerGame = "ba_new_per_game"; // most tiles and enemies a player meets for the first time in one game
     public const string BaNewGapSeconds = "ba_new_gap_seconds"; // seconds of play between one new thing and the next
@@ -220,34 +212,27 @@ public static class RemoteConfigKeys
         { DragFollowGain, (0.5, 3) },
         { DragStartPixels, (0, 50) },
 
-        { BaClockSeconds, (5, 600) },
-        { BaWaveSeconds, (5, 600) },
-        { BaMaxWave, (0, 20) },
-        { BaDrainPerWave, (0, 2) },
-        { BaSecondsPerLine, (0, 60) },
-        { BaBoardClearSeconds, (0, 120) },
-        { BaHourglassSeconds, (0, 120) },
+        { BaShipHearts, (1, 20) },
+        { BaGoldShipHearts, (0, 20) },
+        { BaReviveHearts, (1, 20) },
+        { BaFoeStrength, (0.2, 10) },
+        { BaFirstShotAt, (0, 3600) },
+        { BaShotGapMin, (1, 600) },
+        { BaShotGapRandom, (0, 600) },
+        { BaAimSeconds, (1, 60) },
         { BaPointsPerPlacedCell, (0, 1000) },
         { BaLineBase, (0, 10000) },
         { BaStreakStep, (0, 10) },
         { BaMaxStreakSteps, (0, 50) },
         { BaPointsPerExtraCell, (0, 1000) },
         { BaBoardClearBonus, (0, 100000) },
-        { BaFirstPirateAt, (0, 3600) },
-        { BaPirateGapMin, (1, 600) },
-        { BaPirateGapRandom, (0, 600) },
         { BaFirstSharkAt, (0, 3600) },
         { BaSharkGapMin, (1, 600) },
         { BaSharkGapRandom, (0, 600) },
         { BaSharkRetry, (0.5, 120) },
         { BaWaveSpeedUp, (0, 0.12) },
-        { BaShotFiresAfter, (0.1, 10) },
-        { BaShotLandsAfter, (0.1, 10) },
-        { BaChainMinGems, (0, 64) },
-        { BaChainChance, (0, 1) },
         { BaSharkMinGems, (0, 64) },
         { BaBlockedPoints, (0, 10000) },
-        { BaBiteSeconds, (0, 120) },
         { BaForceChestTray, (1, 100) },
         { BaFirstSpecialTray, (0, 100) },
         { BaSpecialChance, (0, 1) },
@@ -257,7 +242,6 @@ public static class RemoteConfigKeys
         { BaOrcaPointsPerBlock, (0, 10000) },
         { BaOrcaStrikeBonus, (0, 100000) },
         { BaAlertSeconds, (0.3, 10) },
-        { BaCloseCallSeconds, (0, 60) },
         { BaTutorialMinShow, (0, 5) },
         { BaNewPerGame, (1, 20) },
         { BaNewGapSeconds, (0, 600) },
@@ -349,34 +333,27 @@ public static class RemoteConfigKeys
             { DragStartPixels, 3d },
 
             // Block Armada rules: as in the HTML game.
-            { BaClockSeconds, 90d },
-            { BaWaveSeconds, 30d },
-            { BaMaxWave, 5L },
-            { BaDrainPerWave, 0.1d },
-            { BaSecondsPerLine, 4d },
-            { BaBoardClearSeconds, 5d },
-            { BaHourglassSeconds, 10d },
+            { BaShipHearts, 5L },
+            { BaGoldShipHearts, 2L },
+            { BaReviveHearts, 3L },
+            { BaFoeStrength, 1d },
+            { BaFirstShotAt, 20d },
+            { BaShotGapMin, 16d },
+            { BaShotGapRandom, 6d },
+            { BaAimSeconds, 7d },
             { BaPointsPerPlacedCell, 1L },
             { BaLineBase, 10L },
             { BaStreakStep, 0.5d },
             { BaMaxStreakSteps, 5L },
             { BaPointsPerExtraCell, 3L },
             { BaBoardClearBonus, 50L },
-            { BaFirstPirateAt, 45d },
-            { BaPirateGapMin, 24d },
-            { BaPirateGapRandom, 10d },
             { BaFirstSharkAt, 80d },
             { BaSharkGapMin, 45d },
             { BaSharkGapRandom, 15d },
             { BaSharkRetry, 5d },
             { BaWaveSpeedUp, 0.08d },
-            { BaShotFiresAfter, 1.5d },
-            { BaShotLandsAfter, 2.15d },
-            { BaChainMinGems, 8L },
-            { BaChainChance, 0.4d },
             { BaSharkMinGems, 4L },
             { BaBlockedPoints, 20L },
-            { BaBiteSeconds, 10d },
             { BaForceChestTray, 7L },
             { BaFirstSpecialTray, 3L },
             { BaSpecialChance, 0.25d },
@@ -386,7 +363,6 @@ public static class RemoteConfigKeys
             { BaOrcaPointsPerBlock, 20L },
             { BaOrcaStrikeBonus, 100L },
             { BaAlertSeconds, 2.1d },
-            { BaCloseCallSeconds, 6d },
             { BaTutorialMinShow, 1.2d },
             { BaNewPerGame, 2L },
             { BaNewGapSeconds, 40d },

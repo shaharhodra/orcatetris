@@ -8,7 +8,7 @@ public static class BlockArmadaFeatures
 {
     public static bool Scoring => InPirate;
     public static bool SpecialTiles => InPirate;
-    public static bool Timer => InPirate;
+    public static bool Battle => InPirate;
     public static bool Enemies => InPirate;
     public static bool ChestHold => InPirate;
     public static bool Orca => InPirate;

@@ -171,10 +171,10 @@ public class SavedGameKeeper : MonoBehaviour
         FindFirstObjectByType<ReviveManager>()?.Save(game);
         FindFirstObjectByType<ComboController>()?.ComboManager?.Save(game);
         FindFirstObjectByType<ComboUIBridge>()?.Save(game);
-        if (!BlockArmadaFeatures.InPirate || BlockArmadaTimer.Current == null) return game;
+        if (!BlockArmadaFeatures.InPirate || BlockArmadaBattleRun.Current == null) return game;
 
         game.pirate = true;
-        BlockArmadaTimer.Current.Save(game.armada);
+        BlockArmadaBattleRun.Current.Save(game.armada);
         BlockArmadaSpecialBlock.SaveRun(game.armada);
         BlockArmadaTutorial.Save(game.armada);
         FindFirstObjectByType<BlockArmadaEnemies>()?.Save(game.armada);
@@ -204,10 +204,10 @@ public class SavedGameKeeper : MonoBehaviour
     private void PutBack(SavedGame game)
     {
         if (ThemeManager.instance != null) ThemeManager.instance.Restore(game);     // before the colours: it dresses every block anew
-        if (game.pirate && BlockArmadaTimer.Current != null)
+        if (game.pirate && BlockArmadaBattleRun.Current != null)
         {
-            // The clock and what was met first: the signs below ask about them.
-            BlockArmadaTimer.Current.Restore(game.armada);
+            // The battle and what was met first: the signs below ask about them.
+            BlockArmadaBattleRun.Current.Restore(game.armada);
             BlockArmadaTutorial.Restore(game.armada);
             BlockArmadaSpecialBlock.RestoreRun(game.armada);
             FindFirstObjectByType<BlockArmadaEnemies>()?.Restore(game.armada);
@@ -239,8 +239,6 @@ public class SavedGameKeeper : MonoBehaviour
             if (special == BlockArmadaSpecial.Shark) sign.SetCount(b.count);
             BlockArmadaTutorial.Teach(special);
         }
-        if (!b.chained) return;
-        BlockArmadaChain.Lock(block);
-        BlockArmadaTutorial.Teach(BlockArmadaTutorialRules.Chain);
+        if (b.chained) BlockArmadaChain.Lock(block);
     }
 }

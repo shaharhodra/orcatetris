@@ -66,29 +66,6 @@ namespace OrcaTetris.Adventure.Tests
         }
 
         [Test]
-        public void ClosingInComesOnlyOnTheWayDownIntoTheLastQuarter()
-        {
-            Assert.AreEqual(0, BlockArmadaAlertRules.Zone(0.6f));
-            Assert.AreEqual(1, BlockArmadaAlertRules.Zone(0.5f));
-            Assert.AreEqual(2, BlockArmadaAlertRules.Zone(0.25f));
-            Assert.IsTrue(BlockArmadaAlertRules.EntersDanger(1, 2));
-            Assert.IsTrue(BlockArmadaAlertRules.EntersDanger(0, 2));
-            Assert.IsFalse(BlockArmadaAlertRules.EntersDanger(2, 2));
-            Assert.IsFalse(BlockArmadaAlertRules.EntersDanger(0, 1));
-            Assert.IsFalse(BlockArmadaAlertRules.EntersDanger(2, 1));
-        }
-
-        [Test]
-        public void ACloseCallIsAClearWithSixSecondsOrLess()
-        {
-            Assert.IsTrue(BlockArmadaAlertRules.IsCloseCall(1, 6f));
-            Assert.IsTrue(BlockArmadaAlertRules.IsCloseCall(2, 0.5f));
-            Assert.IsFalse(BlockArmadaAlertRules.IsCloseCall(1, 6.1f));
-            Assert.IsFalse(BlockArmadaAlertRules.IsCloseCall(0, 3f));
-            Assert.IsFalse(BlockArmadaAlertRules.IsCloseCall(1, 0f));
-        }
-
-        [Test]
         public void EveryKindHasALookAndItsSoundExists()
         {
             foreach (Kind k in System.Enum.GetValues(typeof(Kind)))

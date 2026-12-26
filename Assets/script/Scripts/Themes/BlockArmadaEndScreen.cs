@@ -8,8 +8,8 @@ using UnityEngine.UI;
 // Block Armada's pause screen and end screen in Pirate mode. The gear opens the pause screen: RESUME, RESTART, home, and the music and
 // vibration switches. In the plain Classic and in Adventure only the gear panel is used (settingsOnly):
 // the same look, titled SETTINGS, with the music and vibration switches and RESUME; no end screen. When the run ends (after the revive offer, as before), the end screen
-// counts up the run: why it ended (BOARD FULL or OUT OF TIME), lines, best combo, powers used,
-// shots blocked, the score, the coins and the best. The clock and the pirates wait while either
+// counts up the run: why it ended (BOARD FULL or SHIP SUNK), lines, best combo, powers used,
+// shots blocked, the score, the coins and the best. The pirates wait while either
 // is up. Built by BlockArmadaHud. See BlockArmadaEndRules.
 public class BlockArmadaEndScreen : MonoBehaviour
 {
@@ -129,10 +129,10 @@ public class BlockArmadaEndScreen : MonoBehaviour
 
     // ---- called by the rest of the game ----
 
-    /// <summary>The clock ran out: the end screen says OUT OF TIME.</summary>
-    public static void MarkOutOfTime()
+    /// <summary>Our ship sank, and the end screen will say so, or a revive raised it again.</summary>
+    public static void MarkSunk(bool sunk)
     {
-        if (Current != null) Current.reason = BlockArmadaEndRules.Reason.OutOfTime;
+        if (Current != null) Current.reason = sunk ? BlockArmadaEndRules.Reason.ShipSunk : BlockArmadaEndRules.Reason.BoardFull;
     }
 
     /// <summary>The orca struck.</summary>
@@ -477,7 +477,7 @@ public class BlockArmadaEndScreen : MonoBehaviour
             rowIcons[i] = Icon(panel, icons[i], tints[i]);
             rowIcons[i].enabled = false;
         }
-        reasonIcon = reason == BlockArmadaEndRules.Reason.OutOfTime ? Icon(panel, decor != null ? decor.iconClock : null, new Color32(255, 138, 138, 255)) : null;
+        reasonIcon = reason == BlockArmadaEndRules.Reason.ShipSunk ? Icon(panel, decor != null ? decor.iconSkull : null, new Color32(255, 138, 138, 255)) : null;
 
         // PLAY AGAIN and home.
         buttons = Place(panel, "Buttons", 0f, -90f, 175f, 29f);

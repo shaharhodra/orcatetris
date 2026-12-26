@@ -9,8 +9,8 @@ using Kind = BlockArmadaAlertRules.Kind;
 // screen glow in its colour. The plate, the round badge and its icon are drawn pixel by pixel as
 // the HTML game draws them, in game pixels (the screen is 195 wide). Built by BlockArmadaHud.
 //
-// Raised here: CLOSING IN! when the clock drops into its last quarter, and CLOSE CALL! when lines
-// clear with 6 s or less left (both need the timer switch). BlockArmadaOrca raises ORCA IS HERE!.
+// Raised here: LAST HEART! when one more hit sinks our ship. BlockArmadaBattleRun raises CLOSE CALL!
+// and BlockArmadaOrca ORCA IS HERE!.
 public class BlockArmadaAlerts : MonoBehaviour
 {
     public static BlockArmadaAlerts Current { get; private set; }
@@ -28,10 +28,8 @@ public class BlockArmadaAlerts : MonoBehaviour
     private readonly BlockArmadaAlertRules.Queue queue = new BlockArmadaAlertRules.Queue();
     private RectTransform root;
     private TMP_FontAsset font;
-    private GridPlacer placer;
     private ReviveManager revive;
-    private int zone;
-    private float leftLastFrame = BlockArmadaClock.Total;
+    private bool wasInDanger;
 
     // What is on screen for the banner showing now.
     private RectTransform banner, flash, shine;
@@ -53,16 +51,13 @@ public class BlockArmadaAlerts : MonoBehaviour
 
     private void Start()
     {
-        placer = FindFirstObjectByType<GridPlacer>();
         revive = FindFirstObjectByType<ReviveManager>();
-        if (placer != null) placer.OnLinesCleared += HandleLinesCleared;
         if (GameManager.instance != null) GameManager.instance.OnLevelRestartedEvent += HandleRestart;
     }
 
     private void OnDestroy()
     {
         if (Current == this) Current = null;
-        if (placer != null) placer.OnLinesCleared -= HandleLinesCleared;
         if (GameManager.instance != null) GameManager.instance.OnLevelRestartedEvent -= HandleRestart;
         DropBanner();
         foreach (Object o in made) if (o != null) Destroy(o);
@@ -73,20 +68,13 @@ public class BlockArmadaAlerts : MonoBehaviour
     {
         queue.Clear();
         DropBanner();
-        zone = 0;
-        leftLastFrame = BlockArmadaClock.Total;
-    }
-
-    private void HandleLinesCleared(LineClearResult result)
-    {
-        if (BlockArmadaTimer.Current == null) return;
-        if (BlockArmadaAlertRules.IsCloseCall(result.LinesCleared, leftLastFrame)) queue.Raise(Kind.Close);
+        wasInDanger = false;
     }
 
     private void Update()
     {
-        BlockArmadaTimer timer = BlockArmadaTimer.Current;
-        bool gameOver = (timer != null && timer.Clock.IsOut) || (revive != null && revive.IsPopupOpen);
+        BlockArmadaBattleRun run = BlockArmadaBattleRun.Current;
+        bool gameOver = (run != null && run.Over) || (revive != null && revive.IsPopupOpen);
         if (gameOver)
         {
             queue.Clear();
@@ -94,12 +82,9 @@ public class BlockArmadaAlerts : MonoBehaviour
             return;
         }
 
-        if (timer != null)
-        {
-            int z = BlockArmadaAlertRules.Zone(timer.Clock.Fraction);
-            if (BlockArmadaAlertRules.EntersDanger(zone, z)) queue.Raise(Kind.Shark);
-            zone = z;
-        }
+        bool inDanger = run != null && run.InDanger;
+        if (inDanger && !wasInDanger) queue.Raise(Kind.Shark);
+        wasInDanger = inDanger;
 
         float now = Time.unscaledTime;
         Kind? started = queue.Tick(now);
@@ -110,11 +95,6 @@ public class BlockArmadaAlerts : MonoBehaviour
         bool covered = BlockArmadaFx.PopupShowing() || BlockArmadaEndScreen.Showing || BlockArmadaTutorial.Showing;
         if (banner != null) banner.gameObject.SetActive(!covered);
         Animate(covered ? -1f : (now - queue.ShownAt) * 1000f);
-    }
-
-    private void LateUpdate()
-    {
-        if (BlockArmadaTimer.Current != null) leftLastFrame = BlockArmadaTimer.Current.Clock.Left;
     }
 
     // ---- building one banner ----

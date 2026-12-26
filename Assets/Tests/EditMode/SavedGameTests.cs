@@ -17,7 +17,10 @@ namespace OrcaTetris.Adventure.Tests
         {
             SavedGame game = Classic();
             game.pirate = true;
-            game.armada.timeLeft = 21.5f;
+            game.armada.battle = true;
+            game.armada.hearts = 3;
+            game.armada.foeLeft = 7;
+            game.armada.nextShot = 21.5f;
             game.blocks[0].special = (int)BlockArmadaSpecial.Shark;
             game.blocks[0].count = 4;
             game.armada.boxed.Add(new SavedPiece { name = "cross" });
@@ -42,7 +45,9 @@ namespace OrcaTetris.Adventure.Tests
             Assert.AreEqual(2, back.tray[0].slot);
             Assert.IsTrue(back.tray[0].gift);
             Assert.AreEqual(5, back.targets[0].left);
-            Assert.AreEqual(21.5f, back.armada.timeLeft);
+            Assert.AreEqual(3, back.armada.hearts);
+            Assert.AreEqual(7, back.armada.foeLeft);
+            Assert.AreEqual(21.5f, back.armada.nextShot);
             Assert.AreEqual("cross", back.armada.boxed[0].name);
             Assert.AreEqual(game.ToJson(), back.ToJson());
         }
@@ -67,23 +72,13 @@ namespace OrcaTetris.Adventure.Tests
             noPieces.tray.Clear();
             Assert.IsNull(SavedGame.Parse(noPieces.ToJson()));
 
-            SavedGame outOfTime = Pirate();
-            outOfTime.armada.timeLeft = 0f;
-            Assert.IsNull(SavedGame.Parse(outOfTime.ToJson()));
-        }
+            SavedGame withTheOldClock = Pirate();
+            withTheOldClock.armada.battle = false;
+            Assert.IsNull(SavedGame.Parse(withTheOldClock.ToJson()));
 
-        [Test]
-        public void TheClockGoesOnFromWhereItStood()
-        {
-            var clock = new BlockArmadaClock();
-            clock.Resume(20f, BlockArmadaClock.WaveSeconds + 5f, 1);
-            Assert.AreEqual(20f, clock.Left);
-            Assert.IsFalse(clock.Tick(1f));         // still wave 2: it does not begin again
-            Assert.AreEqual(1, clock.Wave);
-            Assert.AreEqual(20f - (1f + BlockArmadaClock.DrainPerWave), clock.Left, 0.001f);
-
-            clock.Resume(BlockArmadaClock.Total + 100f, 0f, 0);
-            Assert.AreEqual(BlockArmadaClock.Total, clock.Left);        // the clock was made shorter meanwhile
+            SavedGame sunk = Pirate();              // the revive offer comes again
+            sunk.armada.hearts = 0;
+            Assert.IsNotNull(SavedGame.Parse(sunk.ToJson()));
         }
 
         [Test]

@@ -6,7 +6,7 @@ namespace OrcaTetris.Adventure.Tests
     /// <summary>Pirate mode brings new things in gently: few a game, and play between them.</summary>
     public class BlockArmadaPaceTests
     {
-        private static readonly BlockArmadaSpecial[] Pool = BlockArmadaSpecialRules.Pool(withTimer: true, withChest: true);
+        private static readonly BlockArmadaSpecial[] Pool = BlockArmadaSpecialRules.Pool(withHourglass: true, withChest: true);
 
         private static HashSet<string> Everything() => new HashSet<string>(BlockArmadaTutorialRules.Cards.Keys);
 

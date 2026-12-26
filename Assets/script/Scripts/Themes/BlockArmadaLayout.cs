@@ -9,7 +9,7 @@ public static class BlockArmadaLayout
     public const float W = 195f, H = 422f;
 
     // ---- where the board goes ----
-    // Pirate mode has the HTML game's layout: the board's frame 162 px down, the time bar lying on
+    // Pirate mode has the HTML game's layout: the board's frame 162 px down, the ships' bars lying on
     // its top edge and the ships above that, the tray under it and the save box at the bottom. On a
     // screen too short for all of it the board moves up. The other modes keep Remote Config's top.
 
@@ -31,10 +31,10 @@ public static class BlockArmadaLayout
         }
     }
 
-    /// <summary>The top of the time bar with its porthole and wave tag, in game px from the top of the screen.</summary>
+    /// <summary>The top of the ships' bars with their porthole and level tag, in game px from the top of the screen.</summary>
     public static float BarTop => BoardTop - 35f;
 
-    /// <summary>How far above the board's frame the ships' waterline is, in game px: room for the time bar.</summary>
+    /// <summary>How far above the board's frame the ships' waterline is, in game px: room for the ships' bars.</summary>
     public static float WaterAboveBoard =>
         BlockArmadaFeatures.InPirate ? Mathf.Lerp(26f, 45f, Mathf.InverseLerp(92f, PirateBoardTop, BoardTop)) : 0f;
 

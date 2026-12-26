@@ -117,15 +117,12 @@ public class BlockArmadaHud : MonoBehaviour
                 gameObject.AddComponent<BlockArmadaScoreStars>().Init(CanvasRoot(box), r.scoreText, star);
         }
 
-        // Timer on (Classic): the clock takes the best box's place, as in Block Armada's top bar,
-        // and the time bar goes on the board's top edge. The best score is still kept, just not shown.
-        bool timed = BlockArmadaFeatures.Timer && r.bestText != null;
-        if (timed)
-        {
-            BuildTimer(r, decor);
-        }
+        // Pirate mode: the two ships' battle, with their bars on the board's top edge.
+        bool battle = BlockArmadaFeatures.Battle && r.bestText != null;
+        if (battle) BuildBattle(CanvasRoot(r.bestText.transform), decor);
+
         // Best: a box with a small BEST label and the number.
-        else if (r.bestText != null)
+        if (r.bestText != null)
         {
             RectTransform box = MakeBox(CanvasRoot(r.bestText.transform), "BA_BestBox", decor.hudBox, BestRect,
                                         r.bestText.transform.parent);
@@ -140,7 +137,7 @@ public class BlockArmadaHud : MonoBehaviour
         }
 
         // Coins: their own box between the ships, coin icon on the left.
-        if (r.coinsText != null && timed)
+        if (r.coinsText != null && battle)
         {
             r.coinsText.gameObject.SetActive(false);
             if (r.oldCoinImage != null) r.oldCoinImage.enabled = false;
@@ -169,7 +166,7 @@ public class BlockArmadaHud : MonoBehaviour
         if (r.adventureTargets != null)
             BuildGoals(r.adventureTargets, decor);
 
-        // Enemies (Classic): the pirates and the shark.
+        // Enemies (Classic): the shark.
         if (BlockArmadaFeatures.Enemies && r.scoreText != null)
             gameObject.AddComponent<BlockArmadaEnemies>();
 
@@ -203,7 +200,7 @@ public class BlockArmadaHud : MonoBehaviour
         if (BlockArmadaFeatures.TutorialCards && r.scoreText != null)
             gameObject.AddComponent<BlockArmadaTutorial>().Init(CanvasRoot(r.scoreText.transform), r.scoreText.font);
 
-        // Alert banners (Classic, alert banners switch): CLOSING IN!, CLOSE CALL!, ORCA IS HERE!.
+        // Alert banners (Classic, alert banners switch): LAST HEART!, CLOSE CALL!, ORCA IS HERE!.
         if (BlockArmadaFeatures.Alerts && r.scoreText != null)
             gameObject.AddComponent<BlockArmadaAlerts>().Init(CanvasRoot(r.scoreText.transform), r.scoreText.font);
 
@@ -225,23 +222,10 @@ public class BlockArmadaHud : MonoBehaviour
         gameObject.AddComponent<BlockArmadaOrca>().Init(root, plaque, button, r.scoreText.font);
     }
 
-    private void BuildTimer(Refs r, BlockArmadaDecor decor)
+    private void BuildBattle(RectTransform root, BlockArmadaDecor decor)
     {
-        RectTransform root = CanvasRoot(r.bestText.transform);
-
-        // The clock: a box with the clock icon and m:ss.
-        RectTransform box = MakeBox(root, "BA_ClockBox", decor.hudBox, BestRect, r.bestText.transform.parent);
-        MakeIcon(box, "Clock", decor.clockIcon, new Rect(5f, 7f, 10f, 11f), BestRect);
-        var clockText = new GameObject("ClockText", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
-        clockText.font = r.bestText.font;
-        clockText.raycastTarget = false;
-        FitText(clockText, box, 17f, 5f, Color.white);
-        r.bestText.gameObject.SetActive(false);
-
-        // The time bar lies on the board's top edge.
-        gameObject.AddComponent<BlockArmadaTimeBar>().Init(root, decor.pirateHat, decor.pirateHatDanger);
-
-        gameObject.AddComponent<BlockArmadaTimer>().Init(clockText, root, r.bestText.font);
+        gameObject.AddComponent<BlockArmadaHullBars>().Init(root, decor.pirateHat, decor.pirateHatDanger);
+        gameObject.AddComponent<BlockArmadaBattleRun>();
         gameObject.AddComponent<BlockArmadaStuck>();
     }
 

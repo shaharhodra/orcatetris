@@ -6,14 +6,14 @@ using UnityEngine.UI;
 
 // Block Armada's orca in Classic: clear the three A tiles to
 // spell ORCAAA and call her, once per game. Tap the ORCA! button, then pick a spot on the
-// board: she smashes two rows and two columns there. The clock stands still while you aim.
+// board: she smashes two rows and two columns there. The battle stands still while you aim.
 // BlockArmadaHud places the plaque and the button; this fills them in.
 // See BlockArmadaOrcaRules.
 public class BlockArmadaOrca : MonoBehaviour
 {
     public static BlockArmadaOrca Current { get; private set; }
 
-    /// <summary>Aiming or striking: the clock and the enemies wait.</summary>
+    /// <summary>Aiming or striking: the battle waits.</summary>
     public static bool Busy => Current != null && (Current.aiming || Current.striking);
 
     public int Collected { get; private set; }
@@ -521,15 +521,14 @@ public class BlockArmadaOrca : MonoBehaviour
             Stage.Text("+" + points, at - new Vector2(0f, 7f), 16f, 0xffe98f, 0x4a2a08, 2, 1000f, HoldMs + 100f);
             Stage.After(250f, () =>
             {
-                Vector2 hat = BlockArmadaTimeBar.PortholeOnBoard;
+                Vector2 hat = BlockArmadaHullBars.PortholeOnBoard;
                 Stage.Ring(hat, 40f, 0x8dffb0, 420f);
                 Stage.Burst(hat, 16, new[] { 0xffffff, 0x8dffb0, 0xbfeeff }, .04f, .11f, 1, 2, 600f, .06f);
             });
         }
 
-        // She fills the clock, sends the pirates away, and a chest she hits still opens the box.
-        if (BlockArmadaTimer.Current != null) BlockArmadaTimer.Current.Refill();
-        FindFirstObjectByType<BlockArmadaEnemies>()?.ScareAway();
+        // She mends our ship, spoils the pirates' aim, and a chest she hits still opens the box.
+        if (BlockArmadaBattleRun.Current != null) BlockArmadaBattleRun.Current.OrcaHelps();
         if (BlockArmadaHold.Current != null) BlockArmadaHold.Current.Cleared(result);
     }
 

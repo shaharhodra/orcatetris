@@ -8,15 +8,15 @@ using UnityEngine.UI;
 // background is raised until its waterline meets the top of the board, and the
 // ships shrink if needed to stay clear of the HUD.
 // The sea around them is alive too: foam on the waves and along the hulls, glints and bubbles.
-// In Pirate mode the pirates close in on us as the time runs out, as in the HTML game, and our
-// guns flash when a line is cleared.
+// In Pirate mode the two fight (BlockArmadaBattleRun): our ship's looks and guns go by its level, each
+// pirate ship is another one, and they are shaken by hits, sink, and the next one sails in.
 // ThemeManager adds this only while the Block Armada themes are on.
 public class BlockArmadaShips : MonoBehaviour
 {
     private const float BgW = 195f, BgH = 422f;
     private const float WaterLine = 117f;          // the ships are clipped here, as in Block Armada
     // Game px kept free at the top of the screen for the HUD (Pirate mode has no coins row under it).
-    private static float HudBottom => BlockArmadaFeatures.Timer ? 30f : 38f;
+    private static float HudBottom => BlockArmadaFeatures.Battle ? 30f : 38f;
     private const float BoardFrameWorld = 0.12f;   // the board frame reaches this far above the top cells
 
     private static readonly Rect HeroRect = new Rect(7f, 32f, 78f, 87f);
@@ -34,8 +34,9 @@ public class BlockArmadaShips : MonoBehaviour
 
     public static BlockArmadaShips Current { get; private set; }
 
-    // Pirate mode: where the pirates are with all the time left, and the gap left when it is out.
-    private const float PirateFarX = 167f, PirateGap = 4f, DangerFraction = 0.25f;
+    // Pirate mode: the whole pirate ship is on the screen, this far from its edge; the first is a small one.
+    private const float PirateFromEdge = 2f, HitTime = 0.3f, TiltAsSinking = 24f;
+    private static readonly Rect SloopRect = new Rect(137f, 67f, 52f, 53f);
     private const float SeaRedrawTime = 0.05f, BubbleTick = 0.09f;
 
     private struct Bubble { public float x, y, v; public int size; }
@@ -44,8 +45,10 @@ public class BlockArmadaShips : MonoBehaviour
     private readonly Bubble[] bubbles = new Bubble[12];
     private readonly System.Collections.Generic.List<Gun> guns = new System.Collections.Generic.List<Gun>();
     private BlockArmadaPixelLayer sea, front;      // behind and in front of the ships
-    private float timeShown = 1f;                  // the time left, sliding rather than jumping
-    private float outFor;                          // seconds since the time ran out
+    private Rect heroNow = HeroRect, pirateNow = PirateRect;    // as drawn: scaled, in background px
+    private float oursHitAt = float.NegativeInfinity, piratesHitAt = float.NegativeInfinity;
+    private float piratesSinkSince = -1f;          // under 0: afloat
+    private float piratesComeAt = float.NegativeInfinity, piratesComeTime = 1f;
     private float seaDrawnAt = -1f;
 
     // ---- the orca in the sea by our ship (Pirate mode) ----
@@ -87,10 +90,75 @@ public class BlockArmadaShips : MonoBehaviour
     private float sinksSince = -1f;                // unscaled seconds; under 0: afloat
 
     /// <summary>Our ship goes down, or is afloat again.</summary>
-    public void Sink(bool sinks) => sinksSince = sinks ? Time.unscaledTime : -1f;
+    public void Sink(bool sinks)
+    {
+        if (!sinks) sinksSince = -1f;
+        else if (sinksSince < 0f) sinksSince = Time.unscaledTime;
+    }
 
     // How far down our ship is, in game px.
     private float Sunk => sinksSince < 0f ? 0f : Mathf.Min(SunkAt, Mathf.Round((Time.unscaledTime - sinksSince) * SinkPxPerSecond));
+
+    // ---- the battle (Pirate mode) ----
+
+    private static BlockArmadaBattleRun Run => BlockArmadaBattleRun.Current;
+
+    /// <summary>A place on our ship, on the screen in its pixels; parts of the ship from its top left.</summary>
+    public Vector2 OnOurs(float fx, float fy) => OnScreen(new Vector2(heroNow.x + heroNow.width * fx, heroNow.y + heroNow.height * fy));
+    /// <summary>A place on the pirates' ship, likewise.</summary>
+    public Vector2 OnPirates(float fx, float fy) => OnScreen(new Vector2(pirateNow.x + pirateNow.width * fx, pirateNow.y + pirateNow.height * fy));
+    /// <summary>The gun that fires shot number n of a volley.</summary>
+    public Vector2 OurGun(int n) => OnScreen(GunAt(PortFor(n)));
+
+    public void OursHit() => oursHitAt = Time.time;
+    public void PiratesHit() => piratesHitAt = Time.time;
+    public void PiratesSink() => piratesSinkSince = Time.time;
+
+    /// <summary>The next pirate ship sails in from the right.</summary>
+    public void PiratesCome(float seconds)
+    {
+        piratesSinkSince = -1f;
+        piratesComeAt = Time.time;
+        piratesComeTime = Mathf.Max(.01f, seconds);
+    }
+
+    /// <summary>A new run: they are in their place at once.</summary>
+    public void PiratesAreHere()
+    {
+        piratesSinkSince = -1f;
+        piratesComeAt = piratesHitAt = oursHitAt = float.NegativeInfinity;
+    }
+
+    // Without a battle the guns take turns from the middle; in one, the ship's bow gun is its first.
+    private static int PortFor(int n)
+    {
+        if (Run == null) return GunOrder[n % GunOrder.Length];
+        return 2 - n % BlockArmadaBattle.GunsAt(Run.Battle.Level);
+    }
+
+    private Vector2 GunAt(int port) => new Vector2(heroNow.x + (20f + port * 16f) * shipScale, heroNow.y + 64f * shipScale);
+
+    // A ship that was just hit jolts to and fro.
+    private static float Jolt(float hitAt)
+    {
+        float age = Time.time - hitAt;
+        return age < 0f || age > HitTime ? 0f : Mathf.Round(3f * (1f - age / HitTime) * Mathf.Cos(age * 55f));
+    }
+
+    private Sprite[] OurFrames()
+    {
+        Sprite[] frames = Run != null ? BlockArmadaFleet.Ours(Run.Battle.Level) : null;
+        return frames ?? decor.heroShip;
+    }
+
+    private Sprite[] PirateFrames()
+    {
+        if (Run == null) return decor.pirateShip;
+        if (SmallPirate) return decor.pirateShipHome;
+        return BlockArmadaFleet.Pirates(Run.Battle.FoeKind) ?? decor.pirateShip;
+    }
+
+    private bool SmallPirate => Run != null && Run.Battle.FoeKind == 0 && decor.pirateShipHome != null && decor.pirateShipHome.Length > 0;
 
     // A place on the background, in its pixels, as a place on the screen.
     private Vector2 OnScreen(Vector2 at)
@@ -210,7 +278,7 @@ public class BlockArmadaShips : MonoBehaviour
     }
 
     /// <summary>One of our guns goes off after the delay (seconds), for line number i of a clear.</summary>
-    public void Fire(int i, float delay) => guns.Add(new Gun { at = Time.time + delay, port = GunOrder[i % GunOrder.Length] });
+    public void Fire(int i, float delay) => guns.Add(new Gun { at = Time.time + delay, port = PortFor(i) });
 
     private static readonly int[] GunOrder = { 1, 0, 2 };
 
@@ -254,7 +322,7 @@ public class BlockArmadaShips : MonoBehaviour
     private static float HudFraction() =>
         1f - BlockArmadaLayout.GameToScreen(new Rect(0f, 0f, BgW, HudBottom)).yMin / Mathf.Max(1, Screen.height);
 
-    // The waterline: the top edge of the board (Pirate mode: a little above it, over the time bar), as a fraction of the screen height measured
+    // The waterline: the top edge of the board (Pirate mode: a little above it, over the ships' bars), as a fraction of the screen height measured
     // from the top; NaN if it cannot be found.
     private float BoardTopFromScreenTop()
     {
@@ -289,11 +357,11 @@ public class BlockArmadaShips : MonoBehaviour
         float t = Time.unscaledTime;
         float frameTime = Mathf.Max(0.02f, decor.frameTime);
 
-        SetFrame(hero, decor.heroShip, Mathf.FloorToInt(t / frameTime));
-        SetFrame(pirate, decor.pirateShip, Mathf.FloorToInt(t / frameTime) + 3);
+        SetFrame(hero, OurFrames(), Mathf.FloorToInt(t / frameTime));
+        SetFrame(pirate, PirateFrames(), Mathf.FloorToInt(t / frameTime) + 3);
 
         // A one-pixel swell, the pirate a little out of step with us; our ship kicks back as it fires.
-        Rect heroAt = HeroRect, pirateAt = PirateRect;
+        Rect heroAt = HeroRect, pirateAt = SmallPirate ? SloopRect : PirateRect;
         float heroDy = Mathf.Round(Mathf.Sin(t * 2.4f)), pirateDy = Mathf.Round(Mathf.Sin(t * 2.4f + 2.1f));
         for (int i = guns.Count - 1; i >= 0; i--)
         {
@@ -301,11 +369,28 @@ public class BlockArmadaShips : MonoBehaviour
             if (age >= 0f && age < 0.12f) heroAt.x = HeroRect.x - 1f;
             if (age > 0.7f) guns.RemoveAt(i);
         }
-        pirateAt.x = PirateX(out bool danger);
+        float tilt = 0f;
+        bool danger = Run != null && Run.Aiming;
+        if (Run != null)
+        {
+            heroAt.x += Jolt(oursHitAt);
+            pirateAt.x = Mathf.Round(BgW - pirateAt.width * shipScale - PirateFromEdge) + Jolt(piratesHitAt);
+            float coming = (Time.time - piratesComeAt) / piratesComeTime;
+            if (coming < 1f) pirateAt.x += Mathf.Round(Mathf.Pow(1f - Mathf.Clamp01(coming), 2f) * 90f);
+            if (piratesSinkSince >= 0f)
+            {
+                float sinking = Time.time - piratesSinkSince;
+                pirateDy += Mathf.Min(90f, Mathf.Round(sinking * SinkPxPerSecond * 1.3f));
+                tilt = -TiltAsSinking * Mathf.Clamp01(sinking / 1.2f);
+            }
+        }
 
         Place(heroRt, heroAt, heroDy + Sunk);
         Place(pirateRt, pirateAt, pirateDy);
-        gun = new Vector2(pirateAt.x + 4f * shipScale, pirateAt.yMax + pirateDy - (pirateAt.height - 49f) * shipScale);
+        pirateRt.localRotation = Quaternion.Euler(0f, 0f, tilt);
+        heroNow = Drawn(heroAt, heroDy);
+        pirateNow = Drawn(pirateAt, pirateDy);
+        gun = new Vector2(pirateNow.x + 4f * shipScale, pirateNow.y + pirateNow.height * (49f / 77f));
         MoveOrca(heroDy);
 
         MoveBubbles();
@@ -316,25 +401,9 @@ public class BlockArmadaShips : MonoBehaviour
         }
     }
 
-    // The pirates' place across the sea: nearer the less time is left. Without the timer they keep their distance.
-    private float PirateX(out bool danger)
-    {
-        danger = false;
-        BlockArmadaTimer timer = BlockArmadaTimer.Current;
-        if (timer == null) return PirateRect.x;
-
-        timeShown = Mathf.MoveTowards(timeShown, timer.Clock.Fraction, Mathf.Max(0.05f, Mathf.Abs(timer.Clock.Fraction - timeShown) * 3f) * Time.deltaTime);
-        float near = HeroRect.x + HeroRect.width * shipScale + PirateGap;
-        float x = Mathf.Round(Mathf.Lerp(near, PirateFarX, timeShown));
-        if (timer.Clock.IsOut)
-        {
-            outFor += Time.deltaTime;
-            return x - Mathf.Round(Mathf.Clamp01(outFor / 0.6f) * 8f);      // they reach us
-        }
-        outFor = 0f;
-        danger = timer.Clock.Fraction <= DangerFraction;
-        return danger && Mathf.FloorToInt(Time.unscaledTime / BubbleTick) % 4 < 2 ? x + 1f : x;
-    }
+    // A ship's place once it is scaled about its bottom left corner.
+    private Rect Drawn(Rect r, float dy) =>
+        new Rect(r.x, r.yMax + dy - r.height * shipScale, r.width * shipScale, r.height * shipScale);
 
     private void MoveBubbles()
     {
@@ -366,19 +435,25 @@ public class BlockArmadaShips : MonoBehaviour
                 front.Fill(heroAt.x + (21f + i * 7f) * shipScale, Mathf.Round(WaterLine - 1f - Mathf.Repeat(ms / 300f + i / 6f, 1f) * 10f), 2f, 2f, BlockArmadaPixelArt.Hex(0xd8f6ff));
         else if (hero != null && hero.enabled)
             BlockArmadaPixelArt.HullFoam(front, heroAt.x + 12f * shipScale, heroAt.x + 58f * shipScale, ms, WaterLine - 1f, 0.6f * shipScale, 1);
-        if (pirate != null && pirate.enabled)
-            BlockArmadaPixelArt.HullFoam(front, pirateAt.x + 17f * shipScale, pirateAt.x + 64f * shipScale, ms + 400f, WaterLine - 1f, 0.55f * shipScale, -1);
+        if (pirate != null && pirate.enabled && piratesSinkSince < 0f)
+            BlockArmadaPixelArt.HullFoam(front, pirateAt.x + pirateAt.width * (17f / 76f) * shipScale, pirateAt.x + pirateAt.width * (64f / 76f) * shipScale, ms + 400f, WaterLine - 1f, 0.55f * shipScale, -1);
 
-        float heroTop = heroAt.yMax + heroDy - heroAt.height * shipScale;
         foreach (Gun gun in guns)
-            BlockArmadaPixelArt.Muzzle(front, heroAt.x + (20f + gun.port * 16f) * shipScale, heroTop + 64f * shipScale, (Time.time - gun.at) * 1000f);
+        {
+            Vector2 at = GunAt(gun.port);
+            BlockArmadaPixelArt.Muzzle(front, at.x, at.y, (Time.time - gun.at) * 1000f);
+        }
+
+        if (piratesSinkSince >= 0f && Time.time - piratesSinkSince < 1.7f)
+            for (int i = 0; i < 7; i++)
+                front.Fill(pirateAt.x + pirateAt.width * (.2f + i * .1f) * shipScale, Mathf.Round(WaterLine - 1f - Mathf.Repeat(ms / 300f + i / 7f, 1f) * 10f), 2f, 2f, BlockArmadaPixelArt.Hex(0xd8f6ff));
 
         if (danger && Mathf.FloorToInt(ms / 220f) % 2 != 0)
         {
             // Over the pirates' mast, but never up under the HUD.
             float pirateTop = pirateAt.yMax + pirateDy - pirateAt.height * shipScale;
             float hud = (HudFraction() + bgRaise) / (1f + bgRaise) * BgH;
-            BlockArmadaPixelArt.WarningMark(front, Mathf.Round(pirateAt.x + 35f * shipScale), Mathf.Round(Mathf.Max(hud + 2f, pirateTop - 5f)));
+            BlockArmadaPixelArt.WarningMark(front, Mathf.Round(pirateAt.x + (pirateAt.width * .5f - 3f) * shipScale), Mathf.Round(Mathf.Max(hud + 2f, pirateTop - 5f)));
         }
         DrawWink(ms);
         front.End();

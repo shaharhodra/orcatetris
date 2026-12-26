@@ -15,6 +15,7 @@ public static class BlockArmadaSound
     private static readonly Dictionary<string, string> full = new Dictionary<string, string>
     {
         { "bomb", "cannon_3" }, { "orcaStrike", "broadside" }, { "shotFire", "cannon_far" }, { "shotLand", "cannon_1" },
+        { "gun0", "cannon_1" }, { "gun1", "cannon_2" }, { "gun2", "cannon_3" }, { "shipGrows", "next_level" },
         { "tide", "splash" }, { "orcaDive", "splash" }, { "chest", "coins" }, { "wave", "bell" },
         { "rise1", "combo_2" }, { "rise2", "combo_3" }, { "rise3", "combo_4" }, { "rise4", "combo_5" }, { "rise5", "combo_6" },
         { "rise6", "combo_7" }, { "rise7", "combo_8" }, { "rise8", "combo_top_1" }, { "rise9", "combo_top_2" }, { "rise10", "combo_top_3" },

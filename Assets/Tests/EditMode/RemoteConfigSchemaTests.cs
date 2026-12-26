@@ -142,16 +142,16 @@ namespace OrcaTetris.Adventure.Tests
                 GameSettings.StageRemoteValues(new Dictionary<string, object>
                 {
                     { RemoteConfigKeys.ClassicBoardWidth, 50L },   // too big
-                    { RemoteConfigKeys.BaClockSeconds, -5d },      // negative
+                    { RemoteConfigKeys.BaAimSeconds, -5d },      // negative
                     { RemoteConfigKeys.ClassicBoardHeight, 10L },  // fine
                 });
                 UnityEngine.TestTools.LogAssert.ignoreFailingMessages = true;
                 GameSettings.ApplyPending();
 
                 Assert.AreEqual(8, GameSettings.GetInt(RemoteConfigKeys.ClassicBoardWidth));
-                Assert.AreEqual(90f, GameSettings.GetFloat(RemoteConfigKeys.BaClockSeconds));
+                Assert.AreEqual(7f, GameSettings.GetFloat(RemoteConfigKeys.BaAimSeconds));
                 Assert.AreEqual(10, GameSettings.GetInt(RemoteConfigKeys.ClassicBoardHeight));
-                Assert.AreEqual(90f, BlockArmadaClock.Total);
+                Assert.AreEqual(7f, BlockArmadaBattle.AimSeconds);
             }
             finally
             {

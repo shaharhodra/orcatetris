@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // The light on the board itself in Pirate mode, as in the HTML game: the gold bulbs round it after a
-// combo, the white front of a new wave's colours crossing it, and, when time is short, a good move
+// combo, the white front of a new wave's colours crossing it, and, when our ship is in danger, a good move
 // marked with marching dashes. Built by BlockArmadaHud.
 public class BlockArmadaBoardShow : MonoBehaviour
 {
@@ -125,11 +125,11 @@ public class BlockArmadaBoardShow : MonoBehaviour
         return false;
     }
 
-    // While time is short: the best place for any of the tray's pieces, looked for a few times a second.
+    // While the pirates aim at us, or on our last heart: the best place for any of the tray's pieces, looked for a few times a second.
     private void ThinkOfAMove()
     {
-        BlockArmadaTimer timer = BlockArmadaTimer.Current;
-        bool low = timer != null && !timer.Over && timer.Clock.Fraction <= BlockArmadaClock.DangerFraction;
+        BlockArmadaBattleRun run = BlockArmadaBattleRun.Current;
+        bool low = run != null && !run.Over && (run.InDanger || run.Aiming);
         if (!low || tray == null || placer == null)
         {
             HintPiece = null;

@@ -77,14 +77,14 @@ public class BlockArmadaSpecialBlock : MonoBehaviour
         if (type == BlockArmadaSpecial.None && chests)
         {
             type = BlockArmadaHoldRules.Deal(traysDealt, TestEveryTray ? 0.0 : Random.value, Random.value,
-                specials, BlockArmadaFeatures.Timer, chestAllowed, chestDealt, chestTray);
+                specials, BlockArmadaFeatures.Battle, chestAllowed, chestDealt, chestTray);
             if (!TestEveryTray && specials) type = BlockArmadaTutorial.Settle(type, chestAllowed);
             if (type == BlockArmadaSpecial.Chest) chestDealt = true;
         }
         else if (type == BlockArmadaSpecial.None && specials)
         {
             if (!BlockArmadaSpecialRules.ShouldDeal(traysDealt, Random.value) && !TestEveryTray) return;
-            type = BlockArmadaSpecialRules.Pick(Random.value, BlockArmadaFeatures.Timer);
+            type = BlockArmadaSpecialRules.Pick(Random.value, BlockArmadaFeatures.Battle);
         }
         if (type == BlockArmadaSpecial.None) return;
 
