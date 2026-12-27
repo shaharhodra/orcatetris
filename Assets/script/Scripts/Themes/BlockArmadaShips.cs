@@ -51,9 +51,11 @@ public class BlockArmadaShips : MonoBehaviour
     private float piratesComeAt = float.NegativeInfinity, piratesComeTime = 1f;
     private float seaDrawnAt = -1f;
 
-    // ---- the orca in the sea by our ship (Pirate mode) ----
+    // ---- the orca in the sea between the ships, in front of them (Pirate mode) ----
 
-    private const float OrcaX = 4f, OrcaW = 38f, OrcaH = 41f, WinkMs = 1150f, LeapMs = 700f;
+    private const float OrcaW = 38f, OrcaH = 41f, WinkMs = 1150f, LeapMs = 700f;
+    // Her left edge: she is in the middle of the water between our bow and the pirates', where no ship hides her.
+    private float OrcaX => Mathf.Round((HeroRect.x + HeroRect.width * shipScale + BgW - PirateRect.width * shipScale - PirateFromEdge - OrcaW * shipScale) * .5f);
     private Image orca, winking;
     private RectTransform orcaRt, winkingRt;
     private bool orcaHere;
@@ -65,7 +67,7 @@ public class BlockArmadaShips : MonoBehaviour
     /// <summary>Where the orca leaps out of the sea and dives back in, on the screen, in its pixels.</summary>
     public Vector2 OrcaPlace => OnScreen(new Vector2(OrcaX + OrcaW * .5f * shipScale, WaterLine - 17f * shipScale));
 
-    /// <summary>She leaps out of the water and stays by our ship.</summary>
+    /// <summary>She leaps out of the water and stays between the ships.</summary>
     public void OrcaComes()
     {
         orcaHere = true;
@@ -245,10 +247,10 @@ public class BlockArmadaShips : MonoBehaviour
         ships.decor = decor;
         ships.background = background;
         ships.board = board;
-        ships.orca = ships.MakeShip("Orca", new[] { decor.orcaSwim }, out ships.orcaRt);
         ships.hero = ships.MakeShip("HeroShip", decor.heroShip, out ships.heroRt);
         ships.pirate = ships.MakeShip("PirateShip", decor.pirateShip, out ships.pirateRt);
 
+        ships.orca = ships.MakeShip("Orca", new[] { decor.orcaSwim }, out ships.orcaRt);     // after the ships: in front of them
         ships.winking = ships.MakeShip("OrcaWink", new[] { decor.orcaFrontSmall }, out ships.winkingRt);
         ships.orca.enabled = ships.winking.enabled = false;
 
