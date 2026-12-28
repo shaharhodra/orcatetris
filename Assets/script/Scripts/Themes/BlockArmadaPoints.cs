@@ -75,27 +75,12 @@ public class BlockArmadaPoints : MonoBehaviour
         float first = now + BlockArmadaClearRules.FirstPopMs;
         int points = ScoreManager.instance != null ? ScoreManager.instance.BlockArmadaRules.LastClearPoints : 0;
         Vector2 centre = BlockArmadaClearFx.Current != null ? BlockArmadaClearFx.Current.Centre : new Vector2(88f, 88f);
-        if (!BlockArmadaFeatures.InPirate)
-        {
-            int earned = ScoreManager.instance != null ? ScoreManager.instance.ClassicClearPoints : 0;
-            if (earned > 0)
-                popups.Add(new Popup
-                {
-                    text = "+" + earned, at = centre + new Vector2(0f, -4f), rise = 16f, start = first + 100f, life = 800f, size = 1,
-                    color = BlockArmadaPixelArt.Hex(0xffe98f), outline = BlockArmadaPixelArt.Hex(0x4a2a08)
-                });
-            return;
-        }
-        // The points rise from the lines; when a big word comes there, they go right under it instead.
-        int streak = ScoreManager.instance != null ? ScoreManager.instance.BlockArmadaRules.Streak : 1;
-        BlockArmadaWordRules.ForMove(result.LinesCleared, streak, out string word, out _);
-        bool underWord = word != null;
+        if (!BlockArmadaFeatures.InPirate) points = ScoreManager.instance != null ? ScoreManager.instance.ClassicClearPoints : 0;
+        // The points rise from the lines, small: they are the only text on the board.
         if (points > 0)
             popups.Add(new Popup
             {
-                text = "+" + points, rise = underWord ? 4f : 16f,
-                at = underWord ? new Vector2(88f, BlockArmadaBigWords.WordY(centre.y) + 32f) : centre + new Vector2(0f, -7f),
-                start = first + 100f, life = 1000f, size = 2,
+                text = "+" + points, at = centre + new Vector2(0f, -4f), rise = 16f, start = first + 100f, life = 800f, size = 1,
                 color = BlockArmadaPixelArt.Hex(0xffe98f), outline = BlockArmadaPixelArt.Hex(0x4a2a08)
             });
     }

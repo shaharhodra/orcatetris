@@ -1,32 +1,32 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// The big pixel words over the board in Pirate mode, each on a ragged star, as in the HTML game:
-// GREAT!, AMAZING!, COMBO n, CLEAN SWEEP! (with confetti), WAVE n and NEW BEST!. One at a time.
+// Pirate mode's pixel words, each on a ragged star: GREAT!, AMAZING!, COMBO n, CLEAN SWEEP! (with
+// confetti), WAVE n and NEW BEST!. One at a time (BlockArmadaWordQueue), and on the water between the
+// ships, not over the board as in the HTML game: there they were in a fast player's way.
 // They take the place of the COMBO and AMAZING pictures (ComboUIBridge). Built by BlockArmadaHud.
 public class BlockArmadaBigWords : MonoBehaviour
 {
     public static BlockArmadaBigWords Current { get; private set; }
 
-    private class Word
+    private class Word : BlockArmadaWordQueue.Slot
     {
         public string text, sub;
         public Color32[] letters = BlockArmadaPixelArt.Gold;
         public Color32 shadow = BlockArmadaPixelArt.Hex(0x7a0c1e), star = BlockArmadaPixelArt.Hex(0xffd84a), subColor = BlockArmadaPixelArt.White;
-        public float at, duration, y;
         public bool said;
     }
     private struct Paper { public Vector2 p, v; public float life, phase; public Color32 color; }
 
     private const float MaxWidth = 186f, WordDelay = 160f;
 
-    private readonly List<Word> words = new List<Word>();
+    private readonly BlockArmadaWordQueue words = new BlockArmadaWordQueue();
     private readonly List<Paper> confetti = new List<Paper>();
     private RectTransform root;
     private GridBoard board;
     private GridPlacer placer;
     private BlockArmadaPixelLayer layer;
-    private float now, queuedUntil;                       // ms
+    private float now;                                    // ms
     private int bestBefore;
     private bool bestBeaten;
 
@@ -55,15 +55,17 @@ public class BlockArmadaBigWords : MonoBehaviour
     {
         words.Clear();
         confetti.Clear();
-        queuedUntil = now;
         bestBeaten = false;
         if (layer != null) layer.Wipe();
     }
 
     // ---- what is said ----
 
-    /// <summary>The middle of a move's word, for a clear whose middle is this far down the board.</summary>
-    public static float WordY(float clearCentre) => Mathf.Clamp(clearCentre - 28f, 30f, 150f);
+    /// <summary>The middle of the words, in game px from the top of the screen: right above the ships' bars, with room for the small line under them.</summary>
+    public static float ScreenY => Mathf.Max(BlockArmadaLayout.BarTop - 26f, 45f);
+
+    // The same place in the board's own pixels: its cells start 4 px under the top of its frame.
+    private static float WordY => ScreenY - BlockArmadaLayout.BoardTop - 4f;
 
     private void HandleLinesCleared(LineClearResult result)
     {
@@ -72,7 +74,7 @@ public class BlockArmadaBigWords : MonoBehaviour
         {
             Say(new Word
             {
-                text = "CLEAN SWEEP!", y = 88f, at = now + first + 250f, duration = 1700f, star = BlockArmadaPixelArt.Hex(0x7cf0a2),
+                text = "CLEAN SWEEP!", news = true, at = now + first + 250f, duration = 1700f, star = BlockArmadaPixelArt.Hex(0x7cf0a2),
                 sub = "+" + BlockArmadaScoreRules.BoardClearBonus + "  +1 HEART",
                 subColor = BlockArmadaPixelArt.Hex(0xffe98f)
             });
@@ -84,8 +86,7 @@ public class BlockArmadaBigWords : MonoBehaviour
         BlockArmadaWordRules.ForMove(result.LinesCleared, streak, out string text, out string sub);
         BlockArmadaSound.Play(ComboLadder.StepSound(streak));
         if (text == null) return;
-        float centre = BlockArmadaClearFx.Current != null ? BlockArmadaClearFx.Current.Centre.y : 102f;
-        var word = new Word { text = text, sub = sub, y = WordY(centre), at = now + first + WordDelay };
+        var word = new Word { text = text, sub = sub, at = now + first + WordDelay };
         if (streak >= 2)
         {
             word.duration = 1100f;
@@ -111,14 +112,14 @@ public class BlockArmadaBigWords : MonoBehaviour
     /// <summary>WAVE n, with the name of its sea under it.</summary>
     public void Wave(int number, string sea) => Say(new Word
     {
-        text = "WAVE " + number, sub = string.IsNullOrEmpty(sea) ? null : sea.ToUpperInvariant(), y = 70f, at = now + 120f, duration = 1600f,
+        text = "WAVE " + number, sub = string.IsNullOrEmpty(sea) ? null : sea.ToUpperInvariant(), news = true, at = now + 120f, duration = 1600f,
         subColor = BlockArmadaPixelArt.Hex(0xbfe9ff)
     });
 
     /// <summary>News of the battle, with a line under it.</summary>
     public void Tell(string text, string sub, float duration) => Say(new Word
     {
-        text = text, sub = sub, y = 70f, at = now + 120f, duration = duration, subColor = BlockArmadaPixelArt.Hex(0xffe98f)
+        text = text, sub = sub, news = true, at = now + 120f, duration = duration, subColor = BlockArmadaPixelArt.Hex(0xffe98f)
     });
 
     private static void MakeGreen(Word word)
@@ -128,13 +129,7 @@ public class BlockArmadaBigWords : MonoBehaviour
         word.star = BlockArmadaPixelArt.Hex(0x8dffb0);
     }
 
-    // One word at a time, never two on top of each other.
-    private void Say(Word word)
-    {
-        word.at = Mathf.Max(word.at, queuedUntil);
-        queuedUntil = word.at + word.duration - 200f;
-        words.Add(word);
-    }
+    private void Say(Word word) => words.Add(word, now);
 
     /// <summary>Goes on with a game left in the middle: NEW BEST! comes once a game.</summary>
     public void Restore(SavedGame game)
@@ -155,7 +150,7 @@ public class BlockArmadaBigWords : MonoBehaviour
         }
         if (bestBeaten || bestBefore <= 0 || score.Score <= bestBefore) return;
         bestBeaten = true;
-        var word = new Word { text = "NEW BEST!", y = 64f, at = now + 450f, duration = 1200f };
+        var word = new Word { text = "NEW BEST!", news = true, at = now + 450f, duration = 1200f };
         MakeGreen(word);
         Say(word);
     }
@@ -181,7 +176,7 @@ public class BlockArmadaBigWords : MonoBehaviour
         float dt = Mathf.Min(Time.deltaTime, 0.05f) * 1000f;
         now += dt;
         WatchBest();
-        foreach (Word w in words)
+        foreach (Word w in words.Slots)
         {
             if (w.said || now < w.at) continue;
             w.said = true;
@@ -189,10 +184,10 @@ public class BlockArmadaBigWords : MonoBehaviour
         }
         if (layer == null) return;
 
-        words.RemoveAll(w => now - w.at >= w.duration);
+        words.Tidy(now);
         // Out of sight while a popup, the pause or end screen or a tutorial card is up.
         bool covered = BlockArmadaFx.PopupShowing() || BlockArmadaEndScreen.Showing || BlockArmadaTutorial.Showing;
-        if (covered || words.Count + confetti.Count == 0)
+        if (covered || words.Slots.Count + confetti.Count == 0)
         {
             layer.Wipe();
             return;
@@ -214,8 +209,9 @@ public class BlockArmadaBigWords : MonoBehaviour
             bool flat = Mathf.Sin(now / 90f + c.phase) > 0f;
             layer.Fill(BlockArmadaPixelArt.Round(c.p.x), BlockArmadaPixelArt.Round(c.p.y), flat ? 2 : 1, flat ? 1 : 2, c.color);
         }
-        foreach (Word w in words)
-            BlockArmadaPixelArt.BigWord(layer, w.text, w.sub, 88f, w.y, MaxWidth, w.letters, w.shadow, w.star, w.subColor, now - w.at, w.duration);
+        if (!BlockArmadaAlerts.OverWords)
+            foreach (Word w in words.Slots)
+                BlockArmadaPixelArt.BigWord(layer, w.text, w.sub, 88f, WordY, MaxWidth, w.letters, w.shadow, w.star, w.subColor, now - w.at, w.duration);
         layer.End();
     }
 }

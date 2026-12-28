@@ -426,11 +426,11 @@ public static class BlockArmadaPixelArt
     {
         if (age < 0f || age >= duration) return;
         if (age > duration - 220f && Mathf.FloorToInt(age / 55f) % 2 != 0) return;
-        int k = age < 70f ? 5 : age < 140f ? 4 : 3;
+        int k = age < 70f ? 4 : age < 140f ? 3 : 2;
         while (k > 1 && BlockArmadaPixelFont.Width(word, k) > maxWidth) k--;
         if (age < 560f)
         {
-            float r = 24f + 4f * k + Mathf.Min(10f, age / 14f), turn = age / 900f;
+            float r = 12f + 3f * k + Mathf.Min(6f, age / 24f), turn = age / 900f;
             Star(g, cx, cy, r, r * .55f, 14, turn, star, 7);
             Star(g, cx, cy, r * .7f, r * .4f, 14, -turn, White, 9);
         }

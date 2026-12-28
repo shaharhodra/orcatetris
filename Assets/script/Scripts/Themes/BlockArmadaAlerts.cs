@@ -36,6 +36,10 @@ public class BlockArmadaAlerts : MonoBehaviour
     private Image glowL, glowR, glowT, glowB;
     private float plateW;
     private bool hot;
+    private float restsAt;
+
+    /// <summary>A banner lies where the words show, on a short screen: the words give way.</summary>
+    public static bool OverWords => Current != null && Current.banner != null && Current.restsAt + PlateH > BlockArmadaBigWords.ScreenY - 5f;
     private Color accent;
 
     private readonly List<Object> made = new List<Object>();
@@ -196,8 +200,9 @@ public class BlockArmadaAlerts : MonoBehaviour
         // Where it rests: lower when the orca's plaque or her button is showing.
         BlockArmadaOrca orca = BlockArmadaOrca.Current;
         float rest = orca != null && orca.Ready ? 66f : orca != null && orca.PlaqueShowing ? 52f : 30f;
-        // On a short screen there is no room for it over the ships: it comes over the board's top rows instead.
-        if (BlockArmadaLayout.BarTop < BannerNeeds) rest = BlockArmadaLayout.BoardTop + 8f;
+        // On a short screen it stays right above the ships' bars, never over the board.
+        if (BlockArmadaLayout.BarTop < BannerNeeds) rest = Mathf.Min(rest, BlockArmadaLayout.BarTop - PlateH - 2f);
+        restsAt = rest;
         float y = age < 320f ? -34f + (rest + 34f) * BackOut(age / 320f)
             : age > 1900f ? rest - 70f * Mathf.Pow((age - 1900f) / 200f, 2f)
             : rest + Mathf.FloorToInt(age / 420f) % 2;
