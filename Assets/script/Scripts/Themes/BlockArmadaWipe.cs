@@ -39,6 +39,7 @@ public class BlockArmadaWipe : MonoBehaviour
         var canvas = go.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = short.MaxValue;
+        PhoneFrame.KeepWhole(canvas);
         var shield = new GameObject("Shield", typeof(RectTransform)).AddComponent<Image>();
         shield.transform.SetParent(go.transform, false);
         shield.color = Color.clear;
@@ -99,8 +100,8 @@ public class BlockArmadaWipe : MonoBehaviour
         int block = blockSizes[Mathf.Clamp(Mathf.FloorToInt(strength * (blockSizes.Length - .01f)), 0, blockSizes.Length - 1)];
         if (block <= 1) return;
         int sw = Screen.width, sh = Screen.height;
-        float px = sw / BlockArmadaLayout.W;                // screen pixels to a game pixel
-        int w = Mathf.CeilToInt(BlockArmadaLayout.W / block), h = Mathf.CeilToInt(sh / px / block);
+        float px = PhoneFrame.Area.width / BlockArmadaLayout.W;                // screen pixels to a game pixel
+        int w = Mathf.CeilToInt(sw / px / block), h = Mathf.CeilToInt(sh / px / block);
 
         RenderTexture onto = RenderTexture.active;
         RenderTexture shot = RenderTexture.GetTemporary(sw, sh, 0);

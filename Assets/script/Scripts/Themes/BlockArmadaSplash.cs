@@ -48,6 +48,7 @@ public class BlockArmadaSplash : MonoBehaviour
         canvas = GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = short.MaxValue - 1;
+        PhoneFrame.KeepWhole(canvas);              // the sea goes on over the sides
         group = GetComponent<CanvasGroup>();
 
         back = BlockArmadaLayout.MakeImage(transform, "Back", decor.splashBackground, raycast: true);
@@ -97,11 +98,12 @@ public class BlockArmadaSplash : MonoBehaviour
 
     private void Show(float t)
     {
-        float unit = Screen.width / W / Mathf.Max(.0001f, canvas.scaleFactor), high = Screen.height / Mathf.Max(.0001f, canvas.scaleFactor);
+        float unit = PhoneFrame.Area.width / W / Mathf.Max(.0001f, canvas.scaleFactor), high = Screen.height / Mathf.Max(.0001f, canvas.scaleFactor);
         float water = high * Water / H;                                    // from the top
+        float side = PhoneFrame.Area.x / PhoneFrame.Area.width * W;        // left of the opening on a wide screen
 
         // The background covers the screen.
-        float cover = Mathf.Max(unit, high / H);
+        float cover = Mathf.Max(unit * (W + 2f * side) / W, high / H);
         RectTransform b = back.rectTransform;
         b.anchorMin = b.anchorMax = new Vector2(.5f, .5f);
         b.sizeDelta = new Vector2(W, H) * cover;
@@ -125,20 +127,20 @@ public class BlockArmadaSplash : MonoBehaviour
         Put(l, LogoLeft + LogoWidth * .5f, LogoTop + logoHeight * .5f + (1f - EaseOut((t - .2f) / 1.2f)) * 10f);
         logo.fillAmount = Mathf.Clamp01((x - W * .08f) / (W * .84f));
 
-        DrawFoam(t, x, unit, water);
-        DrawSea(t, unit, water, high);
+        DrawFoam(t, x, unit, water, side);
+        DrawSea(t, unit, water, high, side);
 
         void Put(RectTransform rt, float px, float py)
         {
             rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
-            rt.anchoredPosition = new Vector2(px * unit, -water - py * unit);
+            rt.anchoredPosition = new Vector2((side + px) * unit, -water - py * unit);
         }
     }
 
     // The dashed wake behind the fin, and the spray as it dives.
-    private void DrawFoam(float t, float finX, float unit, float water)
+    private void DrawFoam(float t, float finX, float unit, float water, float side)
     {
-        foam.Begin(unit, water);
+        foam.Begin(unit, water, side);
         float alpha = .9f * Mathf.Clamp01(t / .3f) * (1f - Mathf.Clamp01((t - 2.4f) / .5f));
         float length = 170f * Mathf.Clamp01(t / .5f) * (1f - Mathf.Clamp01((t - 2.25f) / .6f));
         const float step = 2f;
@@ -164,27 +166,28 @@ public class BlockArmadaSplash : MonoBehaviour
         }
     }
 
-    private void DrawSea(float t, float unit, float water, float high)
+    private void DrawSea(float t, float unit, float water, float high, float side)
     {
         const float step = 6f;
         Color deep = BlockArmadaPixelArt.Fade(BlockArmadaPixelArt.Hex(0x0b3557), .55f), line = BlockArmadaPixelArt.Fade(BlockArmadaPixelArt.Hex(0xbfe9ff), .7f);
-        sea.Begin(unit, water);
+        sea.Begin(unit, water, side);
         float bottom = (high - water) / unit;
-        for (float x = 0f; x < W; x += step)
+        for (float x = -side; x < W + side; x += step)
         {
             Vector2 a = new Vector2(x, Wave(x, t)), b = new Vector2(x + step, Wave(x + step, t));
             sea.Quad(a, b, new Vector2(b.x, bottom), new Vector2(a.x, bottom), deep);
         }
-        for (float x = 0f; x < W; x += step) sea.Line(new Vector2(x, Wave(x, t)), new Vector2(x + step, Wave(x + step, t)), 2.5f, line);
+        for (float x = -side; x < W + side; x += step) sea.Line(new Vector2(x, Wave(x, t)), new Vector2(x + step, Wave(x + step, t)), 2.5f, line);
         sea.End();
     }
 
     // Smooth shapes on one mesh, in the opening's own units from the left end of the water line, y down.
+    // On a wide screen that end is not the screen's: the sea goes on past it, to negative x.
     private class Sheet : MaskableGraphic
     {
         private readonly List<Vector2> corners = new List<Vector2>();
         private readonly List<Color32> colors = new List<Color32>();         // one to a quad
-        private float unit = 1f, water;
+        private float unit = 1f, water, side;
 
         public static Sheet Create(Transform parent, string name)
         {
@@ -198,10 +201,11 @@ public class BlockArmadaSplash : MonoBehaviour
             return sheet;
         }
 
-        public void Begin(float unitSize, float waterLine)
+        public void Begin(float unitSize, float waterLine, float left)
         {
             unit = unitSize;
             water = waterLine;
+            side = left;
             corners.Clear();
             colors.Clear();
         }
@@ -240,7 +244,7 @@ public class BlockArmadaSplash : MonoBehaviour
             vh.Clear();
             Rect r = rectTransform.rect;
             for (int i = 0; i < corners.Count; i++)
-                vh.AddVert(new Vector3(r.xMin + corners[i].x * unit, r.yMax - water - corners[i].y * unit), colors[i / 4], Vector4.zero);
+                vh.AddVert(new Vector3(r.xMin + (side + corners[i].x) * unit, r.yMax - water - corners[i].y * unit), colors[i / 4], Vector4.zero);
             for (int v = 0; v < corners.Count; v += 4)
             {
                 vh.AddTriangle(v, v + 1, v + 2);

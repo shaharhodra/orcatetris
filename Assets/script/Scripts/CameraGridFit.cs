@@ -29,8 +29,7 @@ public class CameraGridFit : MonoBehaviour
     [SerializeField] private float maxOrthoSize = 14f;
 
     private Camera cam;
-    private int lastScreenWidth;
-    private int lastScreenHeight;
+    private Vector3Int laidOutFor;
     private int lastGridColumns = -1;
     private int lastGridRows = -1;
 
@@ -69,7 +68,7 @@ public class CameraGridFit : MonoBehaviour
 
     private void LateUpdate()
     {
-        bool screenChanged = Screen.width != lastScreenWidth || Screen.height != lastScreenHeight;
+        bool screenChanged = laidOutFor != PhoneFrame.Stamp;
         bool gridChanged = gridBoard != null && (gridBoard.Columns != lastGridColumns || gridBoard.Rows != lastGridRows);
 
         if (screenChanged || gridChanged)
@@ -133,8 +132,7 @@ public class CameraGridFit : MonoBehaviour
         Vector3 center = bounds.center;
         transform.position = new Vector3(center.x, center.y, transform.position.z);
 
-        lastScreenWidth = Screen.width;
-        lastScreenHeight = Screen.height;
+        laidOutFor = PhoneFrame.Stamp;
         if (gridBoard != null)
         {
             lastGridColumns = gridBoard.Columns;
@@ -193,8 +191,7 @@ public class CameraGridFit : MonoBehaviour
         float camY = frameTop - ortho + topShare * 2f * ortho;
         transform.position = new Vector3(boardCentreX, camY, transform.position.z);
 
-        lastScreenWidth = Screen.width;
-        lastScreenHeight = Screen.height;
+        laidOutFor = PhoneFrame.Stamp;
         lastGridColumns = gridBoard.Columns;
         lastGridRows = gridBoard.Rows;
         return true;

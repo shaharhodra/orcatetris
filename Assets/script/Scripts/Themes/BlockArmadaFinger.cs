@@ -15,7 +15,7 @@ using UnityEngine.UI;
 //   finger.Leave();                     // fades out and is gone
 public class BlockArmadaFinger : MonoBehaviour
 {
-    private const float GameWidth = 195f;      // the screen is this many game pixels across
+    private const float GameWidth = 195f;      // the game is this many game pixels across
     private const float FadeSeconds = 0.25f;
     private const int SortingOrder = 100;      // over the HUD
     private const float Dot = 2f;              // one pixel of the finger, in game pixels
@@ -48,6 +48,7 @@ public class BlockArmadaFinger : MonoBehaviour
         var canvas = go.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = SortingOrder;
+        PhoneFrame.KeepWhole(canvas);              // everything on it is placed in screen pixels
 
         var finger = go.AddComponent<BlockArmadaFinger>();
         finger.group = go.AddComponent<CanvasGroup>();
@@ -78,7 +79,7 @@ public class BlockArmadaFinger : MonoBehaviour
         leaving = true;
     }
 
-    private Vector2 GameSize() => new Vector2(GameWidth, GameWidth * Screen.height / Mathf.Max(1, Screen.width));
+    private Vector2 GameSize() => new Vector2(Screen.width, Screen.height) * (GameWidth / Mathf.Max(1f, PhoneFrame.Area.width));
 
     private void LateUpdate()
     {

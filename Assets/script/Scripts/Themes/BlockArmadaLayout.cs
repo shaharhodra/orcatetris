@@ -25,7 +25,7 @@ public static class BlockArmadaLayout
         {
             float top = GameSettings.GetFloat(RemoteConfigKeys.LayoutBoardTop);
             if (!BlockArmadaFeatures.InPirate) return top;
-            float s = Mathf.Max(0.0001f, Mathf.Max(Screen.width / W, Screen.height / H));
+            float s = Mathf.Max(0.0001f, Mathf.Max(PhoneFrame.Area.width / W, Screen.height / H));
             float room = Screen.height / s - (FrameHeight + FrameToTray + TrayToBox + BoxToBottom);
             return Mathf.Clamp(room, Mathf.Min(top, PirateBoardTop), PirateBoardTop);
         }
@@ -53,8 +53,9 @@ public static class BlockArmadaLayout
     // menu buttons), so nothing that matters is cut off.
     public static Rect GameToScreen(Rect r, bool fromBottom = false)
     {
-        float s = Mathf.Max(Screen.width / W, Screen.height / H);
-        float offX = (Screen.width - W * s) * 0.5f;
+        Rect area = PhoneFrame.Area;
+        float s = Mathf.Max(area.width / W, Screen.height / H);
+        float offX = area.x + (area.width - W * s) * 0.5f;
         float spare = Screen.height - H * s;                                    // negative when cropping
         float offY = spare < 0f ? (fromBottom ? spare : 0f) : spare * 0.5f;    // measured down from the top
         float x = offX + r.x * s;

@@ -26,7 +26,7 @@ public class BlockArmadaLobby : MonoBehaviour
     private Image background, back, titleBox, panel;
     private TextMeshProUGUI title;
     private RectTransform grid;
-    private Vector2Int laidOutFor;
+    private Vector3Int laidOutFor;
     private int framesSinceBuild;
     private readonly HashSet<Object> styled = new HashSet<Object>();
 
@@ -170,7 +170,7 @@ public class BlockArmadaLobby : MonoBehaviour
 
     private void Layout()
     {
-        laidOutFor = new Vector2Int(Screen.width, Screen.height);
+        laidOutFor = PhoneFrame.Stamp;
         if (background != null) BlockArmadaLayout.Place(background.rectTransform, FullRect);
         if (back != null) BlockArmadaLayout.Place(back.rectTransform, HomeRect);
         if (titleBox != null)
@@ -352,7 +352,7 @@ public class BlockArmadaLobby : MonoBehaviour
     private void LateUpdate()
     {
         if (decor == null) return;
-        if (framesSinceBuild++ < 5 || laidOutFor.x != Screen.width || laidOutFor.y != Screen.height)
+        if (framesSinceBuild++ < 5 || laidOutFor != PhoneFrame.Stamp)
             Layout();
 
         foreach (LobbyLevelCell cell in cells)

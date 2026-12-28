@@ -43,7 +43,7 @@ public class BlockArmadaHud : MonoBehaviour
 
     private struct Placed { public RectTransform rt; public Rect rect; public bool center; }
     private readonly System.Collections.Generic.List<Placed> placed = new System.Collections.Generic.List<Placed>();
-    private Vector2Int laidOutFor;
+    private Vector3Int laidOutFor;
 
     public static BlockArmadaHud Attach(Refs refs)
     {
@@ -425,7 +425,7 @@ public class BlockArmadaHud : MonoBehaviour
     // top left of its canvas. Run again whenever the screen size changes.
     private void Layout()
     {
-        laidOutFor = new Vector2Int(Screen.width, Screen.height);
+        laidOutFor = PhoneFrame.Stamp;
         foreach (Placed p in placed) PlaceOne(p);
         goalsSignature = GoalsSignature();
         LayoutGoals();
@@ -476,7 +476,7 @@ public class BlockArmadaHud : MonoBehaviour
         // The canvases may not have their final size on the first frames, so
         // lay out again for a few frames, then only when the screen changes,
         // and the goal counters whenever a level shows a different set.
-        if (framesSinceBuild++ < 5 || laidOutFor.x != Screen.width || laidOutFor.y != Screen.height)
+        if (framesSinceBuild++ < 5 || laidOutFor != PhoneFrame.Stamp)
             Layout();
         else if (goalItems != null && GoalsSignature() != goalsSignature)
         {

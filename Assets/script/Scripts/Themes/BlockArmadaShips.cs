@@ -28,7 +28,7 @@ public class BlockArmadaShips : MonoBehaviour
     private Image hero, pirate;
     private RectTransform heroRt, pirateRt;
     private float shipScale = 1f;
-    private Vector2Int laidOutFor;
+    private Vector3Int laidOutFor;
     private float laidOutBoardTop = float.NaN;
     private float bgRaise;                         // how far the background's top is above the screen, in screen heights
 
@@ -300,7 +300,7 @@ public class BlockArmadaShips : MonoBehaviour
     // picks a ship size that fits between the HUD and the board.
     private void Layout()
     {
-        laidOutFor = new Vector2Int(Screen.width, Screen.height);
+        laidOutFor = PhoneFrame.Stamp;
         float boardTop = BoardTopFromScreenTop();
         laidOutBoardTop = boardTop;
 
@@ -352,7 +352,7 @@ public class BlockArmadaShips : MonoBehaviour
     {
         if (decor == null) return;
 
-        if (laidOutFor.x != Screen.width || laidOutFor.y != Screen.height ||
+        if (laidOutFor != PhoneFrame.Stamp ||
             Mathf.Abs(BoardTopFromScreenTop() - laidOutBoardTop) > 0.002f)
             Layout();
 

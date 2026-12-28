@@ -151,7 +151,8 @@ public class BlockArmadaStage : MonoBehaviour
     {
         get
         {
-            Vector2 a = FromScreen(new Vector2(0f, Screen.height)), b = FromScreen(new Vector2(Screen.width, 0f));
+            Rect area = PhoneFrame.Area;
+            Vector2 a = FromScreen(new Vector2(area.xMin, area.yMax)), b = FromScreen(new Vector2(area.xMax, area.yMin));
             return new Rect(a, b - a);
         }
     }

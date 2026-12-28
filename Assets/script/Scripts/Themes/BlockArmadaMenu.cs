@@ -50,7 +50,7 @@ public class BlockArmadaMenu : MonoBehaviour
     private BlockArmadaPixelLayer farWater, nearWater, sparks, play, bestTag;
     private Letter[] letters;
     private float cameAt, waterDrawnAt = float.NegativeInfinity;    // seconds; ms
-    private Vector2Int laidOutFor;
+    private Vector3Int laidOutFor;
     private int framesSinceBuild;
 
     private static BlockArmadaMenu current;
@@ -61,7 +61,7 @@ public class BlockArmadaMenu : MonoBehaviour
         if (current == null || badge == null) return;
         Rect at = BlockArmadaLayout.GameToScreen(BadgeRect);
         at.y = Mathf.Min(at.y, Screen.safeArea.yMax - at.height);
-        at.x = Mathf.Max(at.x, 8f);
+        at.x = Mathf.Max(at.x, PhoneFrame.Area.x + 8f);
         BlockArmadaLayout.PlaceOnScreen(badge, at);
     }
 
@@ -76,6 +76,7 @@ public class BlockArmadaMenu : MonoBehaviour
     {
         Canvas canvas = button != null ? button.GetComponentInParent<Canvas>() : null;
         Canvas on = canvas != null ? canvas.rootCanvas : null;
+        if (on != null) PhoneFrame.GiveBack(on);
         if (on == null || background == null || on.renderMode != RenderMode.ScreenSpaceOverlay) return;
         on.renderMode = RenderMode.ScreenSpaceCamera;
         on.worldCamera = background.worldCamera;
@@ -135,7 +136,7 @@ public class BlockArmadaMenu : MonoBehaviour
         flash = new GameObject("BA_Flash", typeof(RectTransform)).AddComponent<Image>();
         flash.transform.SetParent(front, false);
         flash.raycastTarget = false;
-        BlockArmadaLayout.PlaceOnScreen(flash.rectTransform, new Rect(0f, 0f, Screen.width, Screen.height));
+        BlockArmadaLayout.PlaceOnScreen(flash.rectTransform, PhoneFrame.Area);
 
         cameAt = Time.unscaledTime;
         Layout();
@@ -242,7 +243,7 @@ public class BlockArmadaMenu : MonoBehaviour
 
     private void Layout()
     {
-        laidOutFor = new Vector2Int(Screen.width, Screen.height);
+        laidOutFor = PhoneFrame.Stamp;
         BlockArmadaLayout.Place(backgroundImage.rectTransform, FullRect);
         BlockArmadaLayout.Place(sea.rectTransform, SeaRect);
         BlockArmadaLayout.Place(pirateClip, PirateClip);
@@ -264,7 +265,7 @@ public class BlockArmadaMenu : MonoBehaviour
         // The entrance waits for the opening screen, and for the first frames, which are slow.
         if (BlockArmadaSplash.Showing || framesSinceBuild < 4) cameAt = Time.unscaledTime;
         float now = Time.unscaledTime * 1000f, age = Age;
-        if (framesSinceBuild++ < 5 || laidOutFor.x != Screen.width || laidOutFor.y != Screen.height) Layout();
+        if (framesSinceBuild++ < 5 || laidOutFor != PhoneFrame.Stamp) Layout();
 
         sea.sprite = BlockArmadaLayout.Frame(decor.homeSea, now, 120f);
         pirate.sprite = BlockArmadaLayout.Frame(decor.pirateShipHome, now, 130f, 3);

@@ -68,6 +68,7 @@ public class AccountBadge : MonoBehaviour
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1080, 1920);
         scaler.matchWidthOrHeight = 0.5f;
+        PhoneFrame.Add(canvas);
         gameObject.AddComponent<GraphicRaycaster>();
 
         var buttonGo = new GameObject("Button", typeof(RectTransform));
