@@ -204,7 +204,7 @@ public class BlockArmadaClearFx : MonoBehaviour
 
     private void Update()
     {
-        float dt = Mathf.Min(Time.deltaTime, 0.05f) * 1000f;
+        float dt = Mathf.Min(Time.deltaTime, 0.05f) * 1000f * ShapeDragHandler.ClearSpeed;
         now += dt;
         if (layer == null) return;
         if (pops.Count + shots.Count + shards.Count + risers.Count + sparks.Count == 0)

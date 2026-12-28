@@ -156,6 +156,12 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     /// <summary>Held by the finger.</summary>
     public bool IsHeld => pointerDown;
 
+    // The piece picked up last.
+    private static ShapeDragHandler lastHeld;
+
+    /// <summary>How fast a line clear plays: quicker while the next piece is already in hand, so that the free cells show at once.</summary>
+    public static float ClearSpeed => lastHeld != null && lastHeld.pointerDown ? 3f : 1f;
+
     public void IBeginDragHandler_OnBeginDrag(PointerEventData eventData) {}
 
     public void OnPointerDown(PointerEventData eventData)
@@ -176,6 +182,7 @@ public class ShapeDragHandler : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         returnTween?.Kill();       // caught on its way back
         returnTween = null;
         pointerDown = true;
+        lastHeld = this;
         beganDrag = false;
 
         // Raise sorting order so dragged shape appears above grid blocks

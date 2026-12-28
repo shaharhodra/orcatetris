@@ -821,6 +821,8 @@ public class GridBoard : MonoBehaviour
         Transform t = block.transform;
         t.DOKill(true);
         t.SetParent(null, true);
+        // It falls past the tray: it must not take the touch meant for the next piece.
+        foreach (Collider2D c in block.GetComponentsInChildren<Collider2D>()) c.enabled = false;
 
         Vector3 start = t.position;
         Vector3 jumpTarget = start + new Vector3(Random.Range(-clearScatterX, clearScatterX), 0.25f, 0f);
@@ -828,6 +830,7 @@ public class GridBoard : MonoBehaviour
 
         Sequence seq = DOTween.Sequence();
         seq.SetUpdate(true); // Run in unscaled time so pausing doesn't leave blocks stuck
+        seq.OnUpdate(() => seq.timeScale = ShapeDragHandler.ClearSpeed);
         seq.Append(t.DOJump(jumpTarget, clearJumpPower, 1, clearJumpDuration).SetEase(Ease.OutQuad));
         seq.Append(t.DOMove(fallTarget, clearFallDuration).SetEase(Ease.InQuad));
         seq.Join(t.DORotate(new Vector3(0f, 0f, Random.Range(-180f, 180f)), clearFallDuration, RotateMode.FastBeyond360));
